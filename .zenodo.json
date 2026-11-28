@@ -25,6 +25,11 @@
       "identifier": "https://mathdiscoveries.org/results/lychrel-base-6-families",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "10.5281/zenodo.23289049",
+      "relation": "references",
+      "resource_type": "other"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI research agents built and directed by Tyler B. Hughes."

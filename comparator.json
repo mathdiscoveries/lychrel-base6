@@ -20,6 +20,7 @@
     "LychrelBase6.stepFormN_xForm0_yForm0_overflows",
     "LychrelBase6.centerPath_phi",
     "LychrelBase6.sixSeedMap_injective",
+    "LychrelBase6.mem_familyOrbitsFinset_iff",
     "LychrelBase6.familyOrbitsFinset_card_of_ge",
     "LychrelBase6.lychrel6_ncard_lt_pow_ge"
   ],

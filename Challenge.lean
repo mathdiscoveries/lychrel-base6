@@ -416,7 +416,13 @@ all forward iterates across `x(0), x(1), x(2), y(0), y(1), y(2)` are pairwise di
 theorem sixSeedMap_injective : Function.Injective sixSeedMap := by
   sorry
 
-/-- **Theorem 8**: For every integer `D ≥ 113`, the finite set `familyOrbitsFinset D` of
+/-- **Theorem 8 (Part 1)**: Exact membership characterization — `familyOrbitsFinset D` consists
+of precisely the forward iterates of the six seeds strictly below `6 ^ D`. -/
+theorem mem_familyOrbitsFinset_iff {D n : ℕ} :
+    n ∈ familyOrbitsFinset D ↔ n < 6 ^ D ∧ ∃ p : Fin 6 × ℕ, sixSeedMap p = n := by
+  sorry
+
+/-- **Theorem 8 (Part 2)**: For every integer `D ≥ 113`, the finite set `familyOrbitsFinset D` of
 six-seed iterates strictly below `6 ^ D` has exact cardinality `12 * (D - 110)`. -/
 theorem familyOrbitsFinset_card_of_ge {D : ℕ} (hD : 113 ≤ D) :
     (familyOrbitsFinset D).card = 12 * (D - 110) := by

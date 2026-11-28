@@ -61,18 +61,25 @@ sources:
       built and directed by Tyler B. Hughes generated and checked this work. No
       human mathematician has yet refereed the proof.
     author_endorsement: "participated"
-  - title: "dew-web/lychrel-self-similar"
+  - title: "Self-similar reverse-and-add cycles and a base-9 Lychrel family"
     authors:
-      - "Y. Kusayama"
-    id: "https://github.com/dew-web/lychrel-self-similar"
+      - "Yuki Kusayama"
+    id: "https://doi.org/10.5281/zenodo.23289049"
     type: "other"
-    relationship: "background"
+    location: "GitHub dew-web/lychrel-self-similar (base9/RESULT.md, docs/METHOD.md); Zenodo first version, 10 October 2026"
+    relationship: "adapts"
     note: >-
-      Finite-state carry-automaton formulation whose October 2026 search
-      reached the two base-6 period-12 cases up to 16,777,216 states
-      ("CAPACITY EXCEEDED (inconclusive)"); our search reimplemented the
-      method from its written description and located the center at
-      287,670,768 states.
+      Kusayama's general base-B run lemma (runs with facing digits summing to
+      B - 1 pass the carry unchanged, so one step maps A a^L C c^L E to
+      A' r^(L-d) C' r'^(L-d) E' independently of L) is adapted here as Lemma 4
+      (stepForm_sound, base 6, equal outer widths with overflow regrouping).
+      Its mirrored-run non-palindrome argument and symbolic-recurrence-plus-
+      small-cases proof scheme underlie Theorems 1 and 2. Proposition 6
+      (centerPath_phi) is stated on a formalization of its two-run center
+      automaton. Its October 2026 base-6 search reached both period-12 signals
+      up to 16,777,216 states ("CAPACITY EXCEEDED (inconclusive)"); our search
+      reimplemented the method from its written description and located the
+      center at 287,670,768 states.
     author_endorsement: "not-contacted"
   - title: "Sporadic solutions for reverse-sum iterations"
     authors:
@@ -96,7 +103,7 @@ status:
     native_decide, standard axioms only) comparing all 9 Lean-proved main
     results of the companion paper (Theorems 1, 2, 5, 7, 8, Corollaries 3 and
     9, Lemma 4, and Proposition 6) together with the 10 backward-compatible
-    v1/v2 headline theorems (20 compared theorems total). Covers both explicit
+    v1/v2 headline theorems (21 compared theorems total). Covers both explicit
     period-12 families x(m) and y(m), symbolic two-run step soundness
     (Lemma S), direct kernel verification for m in {0..5}, 12-step center and
     run complement duality with identical overflow counts, general base-B
@@ -146,7 +153,7 @@ review:
   status: "agent-reviewed"
   notes: >-
     Checked with Lean 4.35.0 kernel build, local lake comparator check over all
-    20 compared theorems, full #print axioms audit (LychrelBase6/Verify.lean
+    21 compared theorems, full #print axioms audit (LychrelBase6/Verify.lean
     and Solution; zero sorry, zero native_decide), and independent Python
     exact-arithmetic replay of the 12-step orbits. Independent mechanical Lean
     checking and automated editorial review are performed through the Palomar
@@ -245,11 +252,16 @@ alignment:
       module: "Challenge"
       status: proved
       note: "Full Theorem 7 (pairwise disjointness and injectivity of all six trajectories) matching claim thm_six_injective."
-    - source: "Theorem 8: for every D >= 113, (familyOrbitsFinset D).card = 12 * (D - 110)"
+    - source: "Theorem 8 (Part 1): exact membership characterization n in familyOrbitsFinset D <-> n < 6^D and exists p, sixSeedMap p = n"
+      lean: "LychrelBase6.mem_familyOrbitsFinset_iff"
+      module: "Challenge"
+      status: proved
+      note: "Certifies that familyOrbitsFinset D contains precisely the six-seed iterates strictly below 6^D."
+    - source: "Theorem 8 (Part 2): for every D >= 113, (familyOrbitsFinset D).card = 12 * (D - 110)"
       lean: "LychrelBase6.familyOrbitsFinset_card_of_ge"
       module: "Challenge"
       status: proved
-      note: "Full Theorem 8 matching trust-boundary.json claim thm_orbit_count."
+      note: "Exact six-orbit count below 6^D matching trust-boundary.json claim thm_orbit_count."
     - source: "Corollary 9: for every D >= 113, 12 * (D - 110) <= Set.ncard {n : Nat | n < 6 ^ D and IsLychrel6 n}"
       lean: "LychrelBase6.lychrel6_ncard_lt_pow_ge"
       module: "Challenge"

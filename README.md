@@ -10,7 +10,7 @@ under repeated base-6 reverse-and-add $T(n) = n + \operatorname{rev}_6(n)$.
 
 ## Compared results (`Challenge.lean`)
 
-All 9 Lean-proved main results of the companion paper (plus all 10 backward-compatible v1/v2 headline theorems, 20 compared theorems total):
+All 9 Lean-proved main results of the companion paper (plus all 10 backward-compatible v1/v2 headline theorems, 21 compared theorems total):
 
 ### Companion-paper main results (9 of 10 in pure-kernel Lean 4)
 
@@ -21,7 +21,7 @@ All 9 Lean-proved main results of the companion paper (plus all 10 backward-comp
 - **Theorem 5** (`LychrelBase6.stepFormN_xForm0_yForm0_duality`, `LychrelBase6.stepFormN_xForm0_yForm0_overflows`): for all $0 \le t \le 12$, the $t$-th symbolic iterate of $y$ has base-6 complemented center block and run digits relative to $x$, with identical cumulative overflow count $\lfloor t / 2 \rfloor$.
 - **Proposition 6** (`LychrelBase6.centerPath_phi`): for every base $B \ge 2$, the complement involution $\phi$ ($d \mapsto B - 1 - d$, $c \mapsto 1 - c$) preserves valid center-automaton paths bijectively.
 - **Theorem 7** (`LychrelBase6.sixSeedMap_injective`): the six-seed forward-orbit map $(i, t) \mapsto T^t(s_i)$ on $\operatorname{Fin} 6 \times \mathbb{N}$ is injective (all six trajectories are pairwise disjoint).
-- **Theorem 8** (`LychrelBase6.familyOrbitsFinset_card_of_ge`): for every $D \ge 113$, `familyOrbitsFinset D` has exact cardinality $12(D - 110)$.
+- **Theorem 8** (`LychrelBase6.mem_familyOrbitsFinset_iff` and `LychrelBase6.familyOrbitsFinset_card_of_ge`): `familyOrbitsFinset D` consists of precisely the six-seed trajectory iterates strictly below $6^D$, and for every $D \ge 113$ has exact cardinality $12(D - 110)$.
 - **Corollary 9** (`LychrelBase6.lychrel6_ncard_lt_pow_ge`): for every $D \ge 113$, at least $12(D - 110)$ natural numbers strictly below $6^D$ are base-6 Lychrel numbers.
 
 ### Preserved v1/v2 headline theorems

@@ -87,4 +87,47 @@ theorem stepFormN_xForm0_yForm0_overflows {t : ℕ} (ht : t ≤ 12) :
     (stepFormN xForm0 t).2 = t / 2 ∧ (stepFormN yForm0 t).2 = t / 2 :=
   ⟨(stepFormN_xForm0_eq ht).2, (stepFormN_yForm0_eq ht).2⟩
 
+theorem mem_familyOrbitsFinset_iff {D n : ℕ} :
+    n ∈ familyOrbitsFinset D ↔ n < 6 ^ D ∧ ∃ p : Fin 6 × ℕ, sixSeedMap p = n := by
+  constructor
+  · intro hn
+    have hp := mem_familyOrbitsFinset_properties hn
+    rcases Finset.mem_image.mp hn with ⟨p, _, hp_eq⟩
+    exact ⟨hp.2.1, ⟨p, hp_eq⟩⟩
+  · rintro ⟨hlt, ⟨s, t⟩, rfl⟩
+    have hlow : 6 ^ (sixSeedBaseLen s + t / 2 - 1) ≤ sixSeedMap (s, t) := by
+      match s with
+      | ⟨0, _⟩ =>
+          simpa [sixSeedMap, sixSeed, sixSeedBaseLen, Nat.add_sub_assoc (by omega : 1 ≤ 110)] using
+            (iterate_xFam_pow_bounds 0 t).1
+      | ⟨1, _⟩ =>
+          simpa [sixSeedMap, sixSeed, sixSeedBaseLen, Nat.add_sub_assoc (by omega : 1 ≤ 112)] using
+            (iterate_xFam_pow_bounds 1 t).1
+      | ⟨2, _⟩ =>
+          simpa [sixSeedMap, sixSeed, sixSeedBaseLen, Nat.add_sub_assoc (by omega : 1 ≤ 114)] using
+            (iterate_xFam_pow_bounds 2 t).1
+      | ⟨3, _⟩ =>
+          simpa [sixSeedMap, sixSeed, sixSeedBaseLen, Nat.add_sub_assoc (by omega : 1 ≤ 108)] using
+            (iterate_yFam_pow_bounds 0 t).1
+      | ⟨4, _⟩ =>
+          simpa [sixSeedMap, sixSeed, sixSeedBaseLen, Nat.add_sub_assoc (by omega : 1 ≤ 110)] using
+            (iterate_yFam_pow_bounds 1 t).1
+      | ⟨5, _⟩ =>
+          simpa [sixSeedMap, sixSeed, sixSeedBaseLen, Nat.add_sub_assoc (by omega : 1 ≤ 112)] using
+            (iterate_yFam_pow_bounds 2 t).1
+    have hlt_pow : 6 ^ (sixSeedBaseLen s + t / 2 - 1) < 6 ^ D := lt_of_le_of_lt hlow hlt
+    have hexp_lt : sixSeedBaseLen s + t / 2 - 1 < D :=
+      (Nat.pow_lt_pow_iff_right (by omega : 1 < 6)).mp hlt_pow
+    have hbase : 108 ≤ sixSeedBaseLen s := by
+      match s with
+      | ⟨0, _⟩ | ⟨1, _⟩ | ⟨2, _⟩ | ⟨3, _⟩ | ⟨4, _⟩ | ⟨5, _⟩ => simp [sixSeedBaseLen]
+    have ht : t < seedCount D (sixSeedBaseLen s) := by
+      have hle : sixSeedBaseLen s ≤ D := by omega
+      simp [seedCount, hle]
+      omega
+    refine Finset.mem_image.mpr ⟨(s, t), ?_, rfl⟩
+    simp only [orbitPairsFinset, Finset.mem_biUnion, Finset.mem_univ, true_and,
+      Finset.mem_map, Finset.mem_range]
+    exact ⟨s, t, ht, rfl⟩
+
 end LychrelBase6
