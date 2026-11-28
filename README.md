@@ -2,11 +2,29 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24490763.svg)](https://doi.org/10.5281/zenodo.24490763)
 
-Unconditional Lean 4 (`v4.35.0`) formalization of two explicit, strictly
+Companion paper, verification archive, and prior-work search logs: <https://mathdiscoveries.org/results/lychrel-base-6-families>.
+
+Unconditional Lean 4 (`v4.35.0`) + Mathlib formalization of two explicit, strictly
 increasing, pairwise disjoint infinite families of base-6 Lychrel numbers
 under repeated base-6 reverse-and-add $T(n) = n + \operatorname{rev}_6(n)$.
 
-## Main results (`Challenge.lean`)
+## Compared results (`Challenge.lean`)
+
+All 9 Lean-proved main results of the companion paper (plus all 10 backward-compatible v1/v2 headline theorems, 20 compared theorems total):
+
+### Companion-paper main results (9 of 10 in pure-kernel Lean 4)
+
+- **Theorem 1** (`LychrelBase6.xFam_cycle_and_no_pal`): for all $m \ge 0$, $T^{12}(x(m)) = x(m + 3)$ and $T^t(x(m))$ is not a base-6 palindrome for any $0 \le t < 12$.
+- **Theorem 2** (`LychrelBase6.yFam_cycle_and_no_pal`): for all $m \ge 0$, $T^{12}(y(m)) = y(m + 3)$ and $T^t(y(m))$ is not a base-6 palindrome for any $0 \le t < 12$.
+- **Corollary 3** (`LychrelBase6.sixSeedMap_pos_and_lychrel`): every forward iterate $T^t(s_i)$ across the six seeds $(x(0), x(1), x(2), y(0), y(1), y(2))$ satisfies $T^t(s_i) \ge 1$ and is a base-6 Lychrel number.
+- **Lemma 4 / Lemma S** (`LychrelBase6.stepForm_sound`): symbolic two-run carry-automaton step soundness for every valid `Form` $F$ and $k \ge 0$ ($k \ge 1$ on overflow).
+- **Theorem 5** (`LychrelBase6.stepFormN_xForm0_yForm0_duality`, `LychrelBase6.stepFormN_xForm0_yForm0_overflows`): for all $0 \le t \le 12$, the $t$-th symbolic iterate of $y$ has base-6 complemented center block and run digits relative to $x$, with identical cumulative overflow count $\lfloor t / 2 \rfloor$.
+- **Proposition 6** (`LychrelBase6.centerPath_phi`): for every base $B \ge 2$, the complement involution $\phi$ ($d \mapsto B - 1 - d$, $c \mapsto 1 - c$) preserves valid center-automaton paths bijectively.
+- **Theorem 7** (`LychrelBase6.sixSeedMap_injective`): the six-seed forward-orbit map $(i, t) \mapsto T^t(s_i)$ on $\operatorname{Fin} 6 \times \mathbb{N}$ is injective (all six trajectories are pairwise disjoint).
+- **Theorem 8** (`LychrelBase6.familyOrbitsFinset_card_of_ge`): for every $D \ge 113$, `familyOrbitsFinset D` has exact cardinality $12(D - 110)$.
+- **Corollary 9** (`LychrelBase6.lychrel6_ncard_lt_pow_ge`): for every $D \ge 113$, at least $12(D - 110)$ natural numbers strictly below $6^D$ are base-6 Lychrel numbers.
+
+### Preserved v1/v2 headline theorems
 
 - `LychrelBase6.infinite_lychrel6`: infinitely many base-6 Lychrel numbers exist.
 - `LychrelBase6.xValue_lychrel`, `xValue_step12`, `xValue_strictMono`, `xValue_zero_eq`:
@@ -28,9 +46,10 @@ lake env lean LychrelBase6/Verify.lean
 Every theorem uses only Lean's standard axioms (`propext`, `Quot.sound`,
 `Classical.choice`), with zero `sorry` and zero `native_decide`.
 
-Prepared for submission to the [Palomar Registry](https://submit.palomar-registry.org/).
+Prepared for submission to the [Palomar Registry](https://submit.palomar-registry.org/),
+where independent mechanical Lean checking and automated editorial review are performed.
 Companion paper, which states and proves every compared statement: <https://mathdiscoveries.org/results/lychrel-base-6-families>.
 
-Coverage by this package's Palomar comparison: of the companion paper's 10 main results, 2 are compared in Lean in full (20%; Theorems 1 and 2) and 2 in part (Corollary 3: every $x(m)$ and $y(m)$ is a base-6 Lychrel number, without its positivity and per-iterate form; Theorem 7: the two families are disjoint, without the injectivity of all six forward trajectories). Five more (Lemma 4, Theorem 5, Proposition 6, Theorem 8 and Corollary 9) are proved in this package's Lean library but not compared, though the compared statements include the infinitude of base-6 Lychrel numbers; Proposition 10 is by certificate only; Conjecture 11 is open and not counted.
+Main results: 9 of 10 in pure-kernel Lean 4 (90%, all 9 compared in Palomar: Theorems 1, 2, 5, 7, 8, Corollaries 3 and 9, Lemma 4, Proposition 6; 1 of 10 certificate-only, Proposition 10 external 287.7M-state BFS sweep; 0 written-only; Conjecture 11 open and not counted). Abstract claims: 9 of 10 in pure-kernel Lean 4 (90%, all 9 compared in Palomar; 1 of 10 certificate-only, Proposition 10; Conjecture 11 open and not counted).
 
 AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof.

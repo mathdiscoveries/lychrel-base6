@@ -4,25 +4,21 @@ version: "v0.4"
 project:
   name: "Two infinite families of base-6 Lychrel numbers"
   description: >-
-    Unconditional Lean 4 formalization of two explicit, strictly increasing,
-    pairwise disjoint infinite families x(m) and y(m) (m >= 0) of base-6
-    Lychrel numbers under repeated base-6 reverse-and-add T(n) = n + rev_6(n).
-    Family 1 has 110 + 2m base-6 digits (smallest seed x(0) with 86 decimal
-    digits) and Family 2 has 108 + 2m base-6 digits (smallest seed y(0) with
-    84 decimal digits), with middle blocks linked by base-6 digit complement d
-    |-> 5 - d. Both satisfy the exact period-12 self-similar recurrence
-    T^[12](x(m)) = x(m + 3) and T^[12](y(m)) = y(m + 3) while avoiding all
-    base-6 palindromes, proving unconditionally that infinitely many base-6
-    Lychrel numbers exist. Coverage by this package's Palomar comparison: of
-    the companion paper's 10 main results, 2 are compared in Lean in full
-    (20%; Theorems 1 and 2) and 2 in part (Corollary 3: every x(m) and y(m) is
-    a base-6 Lychrel number, without its positivity and per-iterate form;
-    Theorem 7: the two families are disjoint, without the injectivity of all
-    six forward trajectories); 5 more (Lemma 4, Theorem 5, Proposition 6,
-    Theorem 8 and Corollary 9) are proved in this package's Lean library but
-    not compared, though the compared statements include the infinitude of
-    base-6 Lychrel numbers; Proposition 10 is by certificate only; Conjecture
-    11 is open and not counted.
+    Unconditional Lean 4 + Mathlib formalization of two explicit, disjoint
+    infinite families x(m) (110+2m base-6 digits) and y(m) (108+2m digits) of
+    base-6 Lychrel numbers under T(n)=n+rev_6(n), linked by digit complement
+    d |-> 5-d. Both satisfy T^[12](x(m))=x(m+3) and T^[12](y(m))=y(m+3)
+    without palindromes, giving six disjoint trajectories with exact count
+    12(D-110) below 6^D (D>=113), symbolic carry soundness, 12-step duality,
+    and base-B (B>=2) automaton complement isomorphism. Main results: 9 of 10
+    in pure-kernel Lean 4 (90%, all 9 compared in Palomar: Theorems 1, 2, 5,
+    7, 8, Corollaries 3 and 9, Lemma 4, Proposition 6; 1 of 10
+    certificate-only, Proposition 10 external 287.7M-state BFS sweep; 0
+    written-only; Conjecture 11 open and not counted); abstract claims: 9 of
+    10 (90%). AI research agents built and directed by Tyler B. Hughes
+    generated and checked this work; no human mathematician has yet refereed
+    the proof. Companion paper, verification archive, and prior-work search
+    logs: https://mathdiscoveries.org/results/lychrel-base-6-families.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -46,20 +42,24 @@ sources:
     relationship: "formalizes"
     note: >-
       The companion paper. It states and proves in writing every compared
-      statement of this package (Theorems 1, 2 and 7, Corollaries 3 and 9, and
-      the values of x(0) and y(0) in Section 1; strict monotonicity of each
-      family is read off from the digit lengths 110 + 2m and 108 + 2m in its
-      definitions (1) and (2)), and the Lean work formalizes them; the
-      formalization presents no result that the paper does not. The external
-      sweep and search that found the center word (Proposition 10) are not
-      part of this package, and no proof here depends on them. Neither family
-      was found in the literature searches logged (reference works, OEIS
-      A060382, arXiv, academic indexes, code repositories, and a 5-query
-      Google Scholar sweep on 2026-11-22), with medium confidence, since
-      October 2026 community postings and informal or subscription channels
-      were not searched exhaustively. AI research agents built and directed by
-      Tyler B. Hughes generated and checked this work. No human mathematician
-      has yet refereed the proof.
+      statement of this package: all 9 Lean-proved main results (Theorems 1, 2,
+      5, 7, and 8, Corollaries 3 and 9, Lemma 4, and Proposition 6), the exact
+      decimal values of x(0) and y(0) in Section 1, strict monotonicity of each
+      family from the digit lengths 110 + 2m and 108 + 2m in definitions (1)
+      and (2), disjointness of x(m) and y(n), and the infinitude of base-6
+      Lychrel numbers; the formalization presents no result that the paper does
+      not. The external C sweep and breadth-first search that located the
+      98-digit center word (Proposition 10; 399 necklaces and 287,670,768
+      states) are certificate-only outside this Lean package, and no Lean proof
+      here depends on them. Conjecture 11 (whether base-6 seed 1079 = 4555_6 or
+      base-10 seed 196 is Lychrel) remains open and is not counted in the
+      denominator. Neither family was found in the literature searches logged
+      (reference works, OEIS A060382, arXiv, academic indexes, code
+      repositories, and a 5-query Google Scholar sweep on 2026-11-22), with
+      medium confidence, since October 2026 community postings and informal or
+      subscription channels were not searched exhaustively. AI research agents
+      built and directed by Tyler B. Hughes generated and checked this work. No
+      human mathematician has yet refereed the proof.
     author_endorsement: "participated"
   - title: "dew-web/lychrel-self-similar"
     authors:
@@ -92,14 +92,21 @@ related_formalizations: []
 
 status:
   scope: >-
-    Complete unconditional proof of the existence of infinitely many base-6
-    Lychrel numbers via both explicit period-12 families x(m) and y(m),
-    including the carry-automaton soundness engine (Lemma C and Lemma S),
-    direct kernel verification for small indices m in {0..5}, strict
-    monotonicity, pairwise disjointness, exact base-10 seed identities, and
-    complement duality/orbit structure in LychrelBase6.DualityAndCounting.
-    Does not resolve whether smaller base-6 Lychrel suspects (such as the
-    smallest conjectured base-6 seed) are Lychrel.
+    Unconditional Lean 4 (v4.35.0) + Mathlib formalization (zero sorry, zero
+    native_decide, standard axioms only) comparing all 9 Lean-proved main
+    results of the companion paper (Theorems 1, 2, 5, 7, 8, Corollaries 3 and
+    9, Lemma 4, and Proposition 6) together with the 10 backward-compatible
+    v1/v2 headline theorems (20 compared theorems total). Covers both explicit
+    period-12 families x(m) and y(m), symbolic two-run step soundness
+    (Lemma S), direct kernel verification for m in {0..5}, 12-step center and
+    run complement duality with identical overflow counts, general base-B
+    (B >= 2) center-automaton complement isomorphism phi, positivity and
+    Lychrel status of all six seed trajectories, global six-trajectory
+    injectivity, exact six-orbit count 12 * (D - 110) below 6^D for D >= 113,
+    and the matching quantitative lower bound on base-6 Lychrel numbers below
+    6^D. Proposition 10 (external 399-necklace C sweep and 287.7M-state BFS
+    search) is certificate-only outside Lean, and Conjecture 11 (base-6 seed
+    1079 = 4555_6 and base-10 seed 196) remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -123,64 +130,128 @@ automation:
     Tyler B. Hughes built, configured, and directed the research and verification
     agents and takes maintainer responsibility for the formalization.
 
+fidelity:
+  divergences: >-
+    None among the 9 Lean-proved main results of the companion paper
+    (Theorems 1, 2, 5, 7, 8, Corollaries 3 and 9, Lemma 4, and Proposition 6):
+    each is compared in Challenge.lean with matching quantifiers, domains, and
+    definitions (alongside the 10 backward-compatible v1/v2 statements on
+    xValue and yValue, which are definitionally equal to xFam and yFam).
+    Outside Lean: Proposition 10 (the external 399-necklace C sweep and
+    287,670,768-state BFS search) is certificate-only and not formalized in
+    Lean; Conjecture 11 (base-6 seed 1079 = 4555_6 and base-10 seed 196) is
+    open and excluded from the claim denominator.
+
 review:
   status: "agent-reviewed"
   notes: >-
-    Checked with Lean 4.35.0 kernel build, full #print axioms audit
-    (LychrelBase6/Verify.lean; zero sorry, zero native_decide), and
-    independent Python exact-arithmetic replay of the 12-step orbits. No human
-    mathematician has yet refereed the proof.
+    Checked with Lean 4.35.0 kernel build, local lake comparator check over all
+    20 compared theorems, full #print axioms audit (LychrelBase6/Verify.lean
+    and Solution; zero sorry, zero native_decide), and independent Python
+    exact-arithmetic replay of the 12-step orbits. Independent mechanical Lean
+    checking and automated editorial review are performed through the Palomar
+    submission pipeline. No human mathematician has yet refereed the proof.
 
 alignment:
   namespace: "LychrelBase6"
   statements:
-    - source: "There are infinitely many base-6 Lychrel numbers (the abstract's two infinite families; from Corollary 3 and the digit lengths in definitions (1) and (2))"
+    - source: "Infinitude of base-6 Lychrel numbers (Abstract and Section 1, from Corollary 3 and digit lengths in definitions (1) and (2))"
       lean: "LychrelBase6.infinite_lychrel6"
       module: "Challenge"
       status: proved
-      note: "The set of base-6 Lychrel numbers is infinite."
-    - source: "Corollary 3, Family x(m): every x(m) is a base-6 Lychrel number"
+      note: "The set of base-6 Lychrel numbers is infinite (v1/v2 headline theorem preserved)."
+    - source: "Section 1 / Corollary 3, Family x(m): every x(m) is a base-6 Lychrel number"
       lean: "LychrelBase6.xValue_lychrel"
       module: "Challenge"
       status: proved
-      note: "Compared without Corollary 3's positivity clause and its form for every forward iterate of the six seeds."
-    - source: "Theorem 1: T^12(x(m)) = x(m + 3) for every m >= 0"
+      note: "Every member xValue m (= xFam m) is base-6 Lychrel (v1/v2 theorem preserved; full six-seed positivity and per-iterate form is compared in sixSeedMap_pos_and_lychrel)."
+    - source: "Theorem 1, return half: T^12(x(m)) = x(m + 3) for every m >= 0"
       lean: "LychrelBase6.xValue_step12"
       module: "Challenge"
       status: proved
-      note: "The period-12 return of Theorem 1; its non-palindromicity half follows from LychrelBase6.xValue_lychrel."
+      note: "12-step return on xValue (v1/v2 theorem preserved; full Theorem 1 with non-palindromicity for t < 12 is compared in xFam_cycle_and_no_pal)."
     - source: "Family x(m) is strictly increasing (digit length 110 + 2m in definition (1))"
       lean: "LychrelBase6.xValue_strictMono"
       module: "Challenge"
       status: proved
-      note: "StrictMono xValue."
-    - source: "Section 1: the decimal value of the smallest Family 1 seed x(0) (86 digits)"
+      note: "StrictMono xValue (v1/v2 theorem preserved)."
+    - source: "Section 1: decimal value of the smallest Family 1 seed x(0) (86 decimal digits)"
       lean: "LychrelBase6.xValue_zero_eq"
       module: "Challenge"
       status: proved
-      note: "Exact natural-number identity for x(0)."
-    - source: "Corollary 3, Family y(m): every y(m) is a base-6 Lychrel number"
+      note: "Exact natural-number identity for x(0) (v1/v2 theorem preserved)."
+    - source: "Section 1 / Corollary 3, Family y(m): every y(m) is a base-6 Lychrel number"
       lean: "LychrelBase6.yValue_lychrel"
       module: "Challenge"
       status: proved
-      note: "Compared without Corollary 3's positivity clause and its form for every forward iterate of the six seeds."
-    - source: "Theorem 2: T^12(y(m)) = y(m + 3) for every m >= 0"
+      note: "Every member yValue m (= yFam m) is base-6 Lychrel (v1/v2 theorem preserved; full six-seed positivity and per-iterate form is compared in sixSeedMap_pos_and_lychrel)."
+    - source: "Theorem 2, return half: T^12(y(m)) = y(m + 3) for every m >= 0"
       lean: "LychrelBase6.yValue_step12"
       module: "Challenge"
       status: proved
-      note: "The period-12 return of Theorem 2; its non-palindromicity half follows from LychrelBase6.yValue_lychrel."
+      note: "12-step return on yValue (v1/v2 theorem preserved; full Theorem 2 with non-palindromicity for t < 12 is compared in yFam_cycle_and_no_pal)."
     - source: "Family y(m) is strictly increasing (digit length 108 + 2m in definition (2))"
       lean: "LychrelBase6.yValue_strictMono"
       module: "Challenge"
       status: proved
-      note: "StrictMono yValue."
-    - source: "Section 1: the decimal value of the smallest Family 2 seed y(0) (84 digits)"
+      note: "StrictMono yValue (v1/v2 theorem preserved)."
+    - source: "Section 1: decimal value of the smallest Family 2 seed y(0) (84 decimal digits)"
       lean: "LychrelBase6.yValue_zero_eq"
       module: "Challenge"
       status: proved
-      note: "Exact natural-number identity for y(0)."
-    - source: "The families x(m) and y(m) are disjoint (abstract; part of Theorem 7)"
+      note: "Exact natural-number identity for y(0) (v1/v2 theorem preserved)."
+    - source: "Section 1: the families x(m) and y(m) are pairwise disjoint"
       lean: "LychrelBase6.xValue_disjoint_yValue"
       module: "Challenge"
       status: proved
-      note: "x(m) != y(n) for all m and n; Theorem 7's injectivity of all six forward trajectories is in the Lean library but not compared."
+      note: "x(m) != y(n) for all m and n (v1/v2 theorem preserved; full six-trajectory injectivity is compared in sixSeedMap_injective)."
+    - source: "Theorem 1 (Family x(m)): T^12(x(m)) = x(m + 3) and T^t(x(m)) is not a base-6 palindrome for all m >= 0 and 0 <= t < 12"
+      lean: "LychrelBase6.xFam_cycle_and_no_pal"
+      module: "Challenge"
+      status: proved
+      note: "Full Theorem 1 matching trust-boundary.json claim thm_x_family."
+    - source: "Theorem 2 (Family y(m)): T^12(y(m)) = y(m + 3) and T^t(y(m)) is not a base-6 palindrome for all m >= 0 and 0 <= t < 12"
+      lean: "LychrelBase6.yFam_cycle_and_no_pal"
+      module: "Challenge"
+      status: proved
+      note: "Full Theorem 2 matching trust-boundary.json claim thm_y_family."
+    - source: "Corollary 3: for every (i, t) in Fin 6 x Nat, T^t(s_i) >= 1 and T^t(s_i) is a base-6 Lychrel number"
+      lean: "LychrelBase6.sixSeedMap_pos_and_lychrel"
+      module: "Challenge"
+      status: proved
+      note: "Full Corollary 3 (positivity and per-iterate Lychrel property on all six seed trajectories) matching claim cor_lychrel_seeds."
+    - source: "Lemma 4 (Lemma S): symbolic two-run step soundness for every valid Form F and k >= 0 (k >= 1 on overflow)"
+      lean: "LychrelBase6.stepForm_sound"
+      module: "Challenge"
+      status: proved
+      note: "Full Lemma 4 matching trust-boundary.json claim lem_step."
+    - source: "Theorem 5 (Part 1): for 0 <= t <= 12, stepFormN yForm0 t has complemented center block and run digits relative to stepFormN xForm0 t"
+      lean: "LychrelBase6.stepFormN_xForm0_yForm0_duality"
+      module: "Challenge"
+      status: proved
+      note: "12-step center-block and run complement duality matching trust-boundary.json claim thm_duality."
+    - source: "Theorem 5 (Part 2): for 0 <= t <= 12, stepFormN xForm0 t and stepFormN yForm0 t both have cumulative overflow count floor(t / 2)"
+      lean: "LychrelBase6.stepFormN_xForm0_yForm0_overflows"
+      module: "Challenge"
+      status: proved
+      note: "Completes Theorem 5's identical cumulative overflow count clause floor(t / 2)."
+    - source: "Proposition 6: for every base B >= 2, overflow schedule ov, valid nodes nd, nd', and valid column list cols, phi preserves CenterPath bijectively"
+      lean: "LychrelBase6.centerPath_phi"
+      module: "Challenge"
+      status: proved
+      note: "Full Proposition 6 matching trust-boundary.json claim prop_automaton_phi."
+    - source: "Theorem 7: the six-seed forward-orbit map (i, t) |-> T^t(s_i) on Fin 6 x Nat is injective"
+      lean: "LychrelBase6.sixSeedMap_injective"
+      module: "Challenge"
+      status: proved
+      note: "Full Theorem 7 (pairwise disjointness and injectivity of all six trajectories) matching claim thm_six_injective."
+    - source: "Theorem 8: for every D >= 113, (familyOrbitsFinset D).card = 12 * (D - 110)"
+      lean: "LychrelBase6.familyOrbitsFinset_card_of_ge"
+      module: "Challenge"
+      status: proved
+      note: "Full Theorem 8 matching trust-boundary.json claim thm_orbit_count."
+    - source: "Corollary 9: for every D >= 113, 12 * (D - 110) <= Set.ncard {n : Nat | n < 6 ^ D and IsLychrel6 n}"
+      lean: "LychrelBase6.lychrel6_ncard_lt_pow_ge"
+      module: "Challenge"
+      status: proved
+      note: "Full Corollary 9 matching trust-boundary.json claim cor_ncard_bound."

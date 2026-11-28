@@ -11,7 +11,17 @@
     "LychrelBase6.yValue_step12",
     "LychrelBase6.yValue_strictMono",
     "LychrelBase6.yValue_zero_eq",
-    "LychrelBase6.xValue_disjoint_yValue"
+    "LychrelBase6.xValue_disjoint_yValue",
+    "LychrelBase6.xFam_cycle_and_no_pal",
+    "LychrelBase6.yFam_cycle_and_no_pal",
+    "LychrelBase6.sixSeedMap_pos_and_lychrel",
+    "LychrelBase6.stepForm_sound",
+    "LychrelBase6.stepFormN_xForm0_yForm0_duality",
+    "LychrelBase6.stepFormN_xForm0_yForm0_overflows",
+    "LychrelBase6.centerPath_phi",
+    "LychrelBase6.sixSeedMap_injective",
+    "LychrelBase6.familyOrbitsFinset_card_of_ge",
+    "LychrelBase6.lychrel6_ncard_lt_pow_ge"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]

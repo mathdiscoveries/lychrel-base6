@@ -657,7 +657,8 @@ def advanceAux (B : ℕ) : List Bool → List PhaseState → ℕ → ℕ →
       let nxt := if o then st.p else q.2.2.1
       let st' : PhaseState := ⟨q.2.1, q.2.2.2, if o then q.2.2.1 else 0⟩
       (advanceAux B os sts q.1 nxt).map (fun res => (st' :: res.1, res.2)))
-  | _, _, _, _ => []
+  | [], _ :: _, _, _ => []
+  | _ :: _, [], _, _ => []
 
 /-- `advanceAux` outputs valid successor state vectors and columns `< B`. -/
 theorem mem_advanceAux_valid {B : ℕ} (hB : 2 ≤ B) :

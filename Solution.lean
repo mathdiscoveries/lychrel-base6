@@ -9,16 +9,18 @@ public import LychrelBase6
 /-!
 # Base-6 Lychrel Numbers: Proved Solution (`Solution`)
 
-Discharges every headline theorem of `Challenge.lean` from the unconditional carry-automaton
-formalization in `LychrelBase6`, using only Lean's standard axioms (`propext`, `Quot.sound`,
-`Classical.choice`).
+Discharges every theorem of `Challenge.lean` — all 10 backward-compatible v1/v2 statements
+plus all 9 Lean-proved main results of the companion paper — from the unconditional
+carry-automaton formalization in `LychrelBase6`, using only Lean's standard axioms
+(`propext`, `Quot.sound`, `Classical.choice`).
 -/
 
 @[expose] public section
 
 namespace LychrelBase6
 
-/-- Most-significant-digit-first base-6 expansion of Family 1 (`110 + 2m` digits). -/
+/-- Most-significant-digit-first base-6 expansion of Family 1 (`110 + 2m` digits):
+`133535 ++ 5^m ++ M₁ ++ 0^m ++ 003443`. -/
 def xDigits (m : ℕ) : List ℕ :=
   [1, 3, 3, 5, 3, 5] ++ List.replicate m 5 ++
     [5, 1, 2, 0, 5, 3, 3, 3, 3, 1, 1, 1, 4, 0, 1, 2, 0, 3, 1, 4, 0, 2, 3, 3, 3, 3, 4, 5, 5, 0,
@@ -31,7 +33,9 @@ def xDigits (m : ℕ) : List ℕ :=
 def xValue (m : ℕ) : ℕ :=
   Nat.ofDigits 6 (xDigits m).reverse
 
-/-- Most-significant-digit-first base-6 expansion of Family 2 (`108 + 2m` digits). -/
+/-- Most-significant-digit-first base-6 expansion of Family 2 (`108 + 2m` digits):
+`13343 ++ 0^m ++ M₂ ++ 5^m ++ 52443`, where `M₂` is the base-6 digit complement `d ↦ 5 - d`
+of `M₁`. -/
 def yDigits (m : ℕ) : List ℕ :=
   [1, 3, 3, 4, 3] ++ List.replicate m 0 ++
     [0, 4, 3, 5, 0, 2, 2, 2, 2, 4, 4, 4, 1, 5, 4, 3, 5, 2, 4, 1, 5, 3, 2, 2, 2, 2, 1, 0, 0, 5,
@@ -78,5 +82,9 @@ theorem yValue_zero_eq :
 
 theorem xValue_disjoint_yValue : ∀ m n : ℕ, xValue m ≠ yValue n :=
   xFam_disjoint_yFam
+
+theorem stepFormN_xForm0_yForm0_overflows {t : ℕ} (ht : t ≤ 12) :
+    (stepFormN xForm0 t).2 = t / 2 ∧ (stepFormN yForm0 t).2 = t / 2 :=
+  ⟨(stepFormN_xForm0_eq ht).2, (stepFormN_yForm0_eq ht).2⟩
 
 end LychrelBase6
