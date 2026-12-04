@@ -53,3 +53,9 @@ Companion paper, which states and proves every compared statement: <https://math
 Main results: 9 of 10 in pure-kernel Lean 4 (90%, all 9 compared in Palomar: Theorems 1, 2, 5, 7, 8, Corollaries 3 and 9, Lemma 4, Proposition 6; 1 of 10 certificate-only, Proposition 10 external 287.7M-state BFS sweep; 0 written-only; Conjecture 11 open and not counted). Abstract claims: 9 of 10 in pure-kernel Lean 4 (90%, all 9 compared in Palomar; 1 of 10 certificate-only, Proposition 10; Conjecture 11 open and not counted).
 
 AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof.
+
+## Prior Work and Antecedents
+
+- **Yuki Kusayama**, *"Self-similar reverse-and-add cycles and a base-9 Lychrel family"* (`https://doi.org/10.5281/zenodo.23289049`) — Kusayama's general base-B run lemma (runs with facing digits summing to B - 1 pass the carry unchanged, so one step maps A a^L C c^L E to A' r^(L-d) C' r'^(L-d) E' independently of L) is adapted here as Lemma 4 (stepForm_sound, base 6, equal outer widths...
+- **David Seal**, *"Sporadic solutions for reverse-sum iterations"* (`https://www.mathpages.com/home/dseal.htm`).
+- *"OEIS A060382: Smallest Lychrel number in base n"* (`https://oeis.org/A060382`).
