@@ -15,7 +15,7 @@ project:
     7, 8, Corollaries 3 and 9, Lemma 4, Proposition 6; 1 of 10
     certificate-only, Proposition 10 external 287.7M-state BFS sweep; 0
     written-only; Conjecture 11 open and not counted); abstract claims: 9 of
-    10 (90%). AI research agents built and directed by Tyler B. Hughes
+    10 (90%). AI systems built and directed by Tyler B. Hughes
     generated and checked this work; no human mathematician has yet refereed
     the proof. Companion paper, verification archive, and prior-work search
     logs: https://mathdiscoveries.org/results/lychrel-base-6-families.
@@ -57,7 +57,7 @@ sources:
       (reference works, OEIS A060382, arXiv, academic indexes, code
       repositories, and a 5-query Google Scholar sweep on 2026-11-22), with
       medium confidence, since October 2026 community postings and informal or
-      subscription channels were not searched exhaustively. AI research agents
+      subscription channels were not searched exhaustively. AI systems
       built and directed by Tyler B. Hughes generated and checked this work. No
       human mathematician has yet refereed the proof.
     author_endorsement: "participated"
@@ -267,3 +267,5 @@ alignment:
       module: "Challenge"
       status: proved
       note: "Full Corollary 9 matching trust-boundary.json claim cor_ncard_bound."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Yuki Kusayama, and David Seal and cited authors in sources."
