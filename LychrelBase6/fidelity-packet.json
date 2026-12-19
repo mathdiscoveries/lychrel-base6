@@ -1,0 +1,686 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "σ",
+              "type": "List LychrelBase6.PhaseState"
+            },
+            {
+              "binder": "explicit",
+              "name": "β",
+              "type": "List (ℕ × ℕ)"
+            }
+          ],
+          "name": "LychrelBase6.CenterNode.mk",
+          "type": "List LychrelBase6.PhaseState → List (ℕ × ℕ) → LychrelBase6.CenterNode"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "σ",
+          "projection": "LychrelBase6.CenterNode.σ",
+          "type": "List LychrelBase6.PhaseState"
+        },
+        {
+          "binder": "explicit",
+          "name": "β",
+          "projection": "LychrelBase6.CenterNode.β",
+          "type": "List (ℕ × ℕ)"
+        }
+      ],
+      "kind": "structure",
+      "name": "LychrelBase6.CenterNode",
+      "type": "Type"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "nd",
+              "type": "LychrelBase6.CenterNode"
+            }
+          ],
+          "name": "LychrelBase6.CenterPath.nil",
+          "type": "∀ {B : ℕ} {ov : List Bool} (nd : LychrelBase6.CenterNode), LychrelBase6.CenterPath B ov nd [] nd"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "implicit",
+              "name": "nd₁",
+              "type": "LychrelBase6.CenterNode"
+            },
+            {
+              "binder": "implicit",
+              "name": "nd₂",
+              "type": "LychrelBase6.CenterNode"
+            },
+            {
+              "binder": "implicit",
+              "name": "nd₃",
+              "type": "LychrelBase6.CenterNode"
+            },
+            {
+              "binder": "implicit",
+              "name": "κ",
+              "type": "ℕ × ℕ"
+            },
+            {
+              "binder": "implicit",
+              "name": "cols",
+              "type": "List (ℕ × ℕ)"
+            },
+            {
+              "binder": "explicit",
+              "name": null,
+              "type": "LychrelBase6.centerEdge B ov nd₁ κ nd₂"
+            },
+            {
+              "binder": "explicit",
+              "name": null,
+              "type": "LychrelBase6.CenterPath B ov nd₂ cols nd₃"
+            }
+          ],
+          "name": "LychrelBase6.CenterPath.cons",
+          "type": "∀ {B : ℕ} {ov : List Bool} {nd₁ nd₂ nd₃ : LychrelBase6.CenterNode} {κ : ℕ × ℕ} {cols : List (ℕ × ℕ)},\n  LychrelBase6.centerEdge B ov nd₁ κ nd₂ →\n    LychrelBase6.CenterPath B ov nd₂ cols nd₃ → LychrelBase6.CenterPath B ov nd₁ (κ :: cols) nd₃"
+        }
+      ],
+      "kind": "inductive",
+      "name": "LychrelBase6.CenterPath",
+      "type": "ℕ → List Bool → LychrelBase6.CenterNode → List (ℕ × ℕ) → LychrelBase6.CenterNode → Prop"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "A",
+              "type": "List ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "h",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "M",
+              "type": "List ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "l",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "Z",
+              "type": "List ℕ"
+            }
+          ],
+          "name": "LychrelBase6.Form.mk",
+          "type": "List ℕ → ℕ → List ℕ → ℕ → List ℕ → LychrelBase6.Form"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "A",
+          "projection": "LychrelBase6.Form.A",
+          "type": "List ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "h",
+          "projection": "LychrelBase6.Form.h",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "M",
+          "projection": "LychrelBase6.Form.M",
+          "type": "List ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "l",
+          "projection": "LychrelBase6.Form.l",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "Z",
+          "projection": "LychrelBase6.Form.Z",
+          "type": "List ℕ"
+        }
+      ],
+      "kind": "structure",
+      "name": "LychrelBase6.Form",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.IsLychrel6",
+      "type": "ℕ → Prop",
+      "value": "fun (n : ℕ) => ∀ (j : ℕ), ¬LychrelBase6.IsPalindrome6 (LychrelBase6.revAdd6^[j] n)"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.IsPalindrome6",
+      "type": "ℕ → Prop",
+      "value": "fun (n : ℕ) => (Nat.digits 6 n).reverse = Nat.digits 6 n"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "a",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "r",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "p",
+              "type": "ℕ"
+            }
+          ],
+          "name": "LychrelBase6.PhaseState.mk",
+          "type": "ℕ → ℕ → ℕ → LychrelBase6.PhaseState"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "a",
+          "projection": "LychrelBase6.PhaseState.a",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "r",
+          "projection": "LychrelBase6.PhaseState.r",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "p",
+          "projection": "LychrelBase6.PhaseState.p",
+          "type": "ℕ"
+        }
+      ],
+      "kind": "structure",
+      "name": "LychrelBase6.PhaseState",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.ValidCenterNode",
+      "type": "ℕ → List Bool → LychrelBase6.CenterNode → Prop",
+      "value": "fun (B : ℕ) (ov : List Bool) (nd : LychrelBase6.CenterNode) =>\n  LychrelBase6.ValidStateVec B ov nd.σ ∧ ∀ κ ∈ nd.β, κ.1 < B ∧ κ.2 < B"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.ValidForm",
+      "type": "LychrelBase6.Form → Prop",
+      "value": "fun (F : LychrelBase6.Form) =>\n  F.A.length = F.Z.length ∧\n    F.A ≠ [] ∧\n      F.A.head? ≠ some 0 ∧\n        (∀ d ∈ F.A, d < 6) ∧ F.h < 6 ∧ (∀ d ∈ F.M, d < 6) ∧ F.l < 6 ∧ (∀ d ∈ F.Z, d < 6) ∧ F.h + F.l = 5"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.ValidPhaseState",
+      "type": "ℕ → Bool → LychrelBase6.PhaseState → Prop",
+      "value": "fun (B : ℕ) (ovBit : Bool) (st : LychrelBase6.PhaseState) =>\n  st.a ≤ 1 ∧ st.r ≤ 1 ∧ if ovBit = true then st.p < B else st.p = 0"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.ValidStateVec",
+      "type": "ℕ → List Bool → List LychrelBase6.PhaseState → Prop",
+      "value": "fun (B : ℕ) (ov : List Bool) (σ : List LychrelBase6.PhaseState) => List.Forall₂ (LychrelBase6.ValidPhaseState B) ov σ"
+    },
+    {
+      "equations": [
+        {
+          "name": "LychrelBase6.addLSB6Aux.eq_1",
+          "statement": "∀ (x : ℕ), LychrelBase6.addLSB6Aux [] [] x = ([], x)"
+        },
+        {
+          "name": "LychrelBase6.addLSB6Aux.eq_2",
+          "statement": "∀ (x a : ℕ) (as : List ℕ) (b : ℕ) (bs : List ℕ), LychrelBase6.addLSB6Aux (a :: as) (b :: bs) x = ((a + b + x) % 6 :: (LychrelBase6.addLSB6Aux as bs ((a + b + x) / 6)).1, (LychrelBase6.addLSB6Aux as bs ((a + b + x) / 6)).2)"
+        },
+        {
+          "name": "LychrelBase6.addLSB6Aux.eq_3",
+          "statement": "∀ (x x_1 : List ℕ) (x_2 : ℕ), (x = [] → x_1 = [] → False) → (∀ (a : ℕ) (as : List ℕ) (b : ℕ) (bs : List ℕ), x = a :: as → x_1 = b :: bs → False) → LychrelBase6.addLSB6Aux x x_1 x_2 = ([], x_2)"
+        }
+      ],
+      "kind": "def",
+      "name": "LychrelBase6.addLSB6Aux",
+      "type": "List ℕ → List ℕ → ℕ → List ℕ × ℕ",
+      "value": "fun (x x_1 : List ℕ) (x_2 : ℕ) =>\n  List.brecOn (motive := fun (x : List ℕ) => List ℕ → ℕ → List ℕ × ℕ) x LychrelBase6.addLSB6Aux._f x_1 x_2"
+    },
+    {
+      "equations": [
+        {
+          "name": "LychrelBase6.advanceAux.eq_1",
+          "statement": "∀ (B x x_1 : ℕ), LychrelBase6.advanceAux B [] [] x x_1 = [([], x, x_1)]"
+        },
+        {
+          "name": "LychrelBase6.advanceAux.eq_2",
+          "statement": "∀ (B x x_1 : ℕ) (o : Bool) (os : List Bool) (st : LychrelBase6.PhaseState) (sts : List LychrelBase6.PhaseState),\n  LychrelBase6.advanceAux B (o :: os) (st :: sts) x x_1 =\n    List.flatMap\n      (fun (q : ℕ × ℕ × ℕ × ℕ) =>\n        have nxt := if o = true then st.p else q.2.2.1;\n        have st' := { a := q.2.1, r := q.2.2.2, p := if o = true then q.2.2.1 else 0 };\n        List.map (fun (res : List LychrelBase6.PhaseState × ℕ × ℕ) => (st' :: res.1, res.2)) (LychrelBase6.advanceAux B os sts q.1 nxt))\n      (LychrelBase6.fullColumn B st.a st.r x x_1)"
+        },
+        {
+          "name": "LychrelBase6.advanceAux.eq_3",
+          "statement": "∀ (B x x_1 : ℕ) (head : LychrelBase6.PhaseState) (tail : List LychrelBase6.PhaseState), LychrelBase6.advanceAux B [] (head :: tail) x x_1 = []"
+        },
+        {
+          "name": "LychrelBase6.advanceAux.eq_4",
+          "statement": "∀ (B x x_1 : ℕ) (head : Bool) (tail : List Bool), LychrelBase6.advanceAux B (head :: tail) [] x x_1 = []"
+        }
+      ],
+      "kind": "def",
+      "name": "LychrelBase6.advanceAux",
+      "type": "ℕ → List Bool → List LychrelBase6.PhaseState → ℕ → ℕ → List (List LychrelBase6.PhaseState × ℕ × ℕ)",
+      "value": "fun (B : ℕ) (x : List Bool) (x_1 : List LychrelBase6.PhaseState) (x_2 x_3 : ℕ) =>\n  List.brecOn (motive := fun (x : List Bool) =>\n    List LychrelBase6.PhaseState → ℕ → ℕ → List (List LychrelBase6.PhaseState × ℕ × ℕ)) x (LychrelBase6.advanceAux._f B)\n    x_1 x_2 x_3"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.centerEdge",
+      "type": "ℕ → List Bool → LychrelBase6.CenterNode → ℕ × ℕ → LychrelBase6.CenterNode → Prop",
+      "value": "fun (B : ℕ) (ov : List Bool) (nd : LychrelBase6.CenterNode) (κ : ℕ × ℕ) (nd' : LychrelBase6.CenterNode) =>\n  κ.1 < B ∧\n    κ.2 < B ∧\n      ∃ (hd : ℕ × ℕ) (tl : List (ℕ × ℕ)),\n        nd.β = hd :: tl ∧ (nd'.σ, hd) ∈ LychrelBase6.advanceAux B ov nd.σ κ.1 κ.2 ∧ nd'.β = tl ++ [κ]"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.compDigit6",
+      "type": "ℕ → ℕ",
+      "value": "fun (d : ℕ) => 5 - d"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.compList6",
+      "type": "List ℕ → List ℕ",
+      "value": "fun (ds : List ℕ) => List.map LychrelBase6.compDigit6 ds"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.evalForm",
+      "type": "LychrelBase6.Form → ℕ → List ℕ",
+      "value": "fun (F : LychrelBase6.Form) (k : ℕ) => F.A ++ List.replicate k F.h ++ F.M ++ List.replicate k F.l ++ F.Z"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.familyOrbitsFinset",
+      "type": "ℕ → Finset ℕ",
+      "value": "fun (D : ℕ) => Finset.image LychrelBase6.sixSeedMap (LychrelBase6.orbitPairsFinset D)"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.finishStepForm",
+      "type": "List ℕ → List ℕ → List ℕ → ℕ → ℕ → ℕ → LychrelBase6.Form × Bool",
+      "value": "fun (A' M' Z' : List ℕ) (h' l' x : ℕ) =>\n  match x with\n  | 0 => ({ A := A', h := h', M := M', l := l', Z := Z' }, false)\n  | n.succ => ({ A := 1 :: A', h := h', M := h' :: M', l := l', Z := l' :: Z' }, true)"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.formVal",
+      "type": "LychrelBase6.Form → ℕ → ℕ",
+      "value": "fun (F : LychrelBase6.Form) (k : ℕ) => LychrelBase6.ofDigits6MSB (LychrelBase6.evalForm F k)"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.fullColumn",
+      "type": "ℕ → ℕ → ℕ → ℕ → ℕ → List (ℕ × ℕ × ℕ × ℕ)",
+      "value": "fun (B a r lo hi : ℕ) =>\n  have s := lo + hi;\n  List.map (fun (b : ℕ) => ((s + a) % B, (s + a) / B, (s + b) % B, b))\n    (List.filter (fun (b : ℕ) => (s + b) / B == r) [0, 1])"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.ofDigits6MSB",
+      "type": "List ℕ → ℕ",
+      "value": "fun (ds : List ℕ) => Nat.ofDigits 6 ds.reverse"
+    },
+    {
+      "equations": [
+        {
+          "name": "LychrelBase6.orbitPairsFinset.eq_1",
+          "statement": "∀ (D : ℕ), LychrelBase6.orbitPairsFinset D = Finset.univ.biUnion fun (s : Fin 6) => Finset.map { toFun := fun (t : ℕ) => (s, t), inj' := ⋯ } (Finset.range (LychrelBase6.seedCount D (LychrelBase6.sixSeedBaseLen s)))"
+        }
+      ],
+      "kind": "def",
+      "name": "LychrelBase6.orbitPairsFinset",
+      "type": "ℕ → Finset (Fin 6 × ℕ)",
+      "value": "fun (D : ℕ) =>\n  Finset.univ.biUnion fun (s : Fin 6) =>\n    Finset.map { toFun := fun (t : ℕ) => (s, t), inj' := ⋯ }\n      (Finset.range (LychrelBase6.seedCount D (LychrelBase6.sixSeedBaseLen s)))"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.phiCenterNode",
+      "type": "ℕ → List Bool → LychrelBase6.CenterNode → LychrelBase6.CenterNode",
+      "value": "fun (B : ℕ) (ov : List Bool) (nd : LychrelBase6.CenterNode) =>\n  { σ := LychrelBase6.phiState B ov nd.σ, β := List.map (LychrelBase6.phiCol B) nd.β }"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.phiCol",
+      "type": "ℕ → ℕ × ℕ → ℕ × ℕ",
+      "value": "fun (B : ℕ) (κ : ℕ × ℕ) => (B - 1 - κ.1, B - 1 - κ.2)"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.phiPhase",
+      "type": "ℕ → Bool → LychrelBase6.PhaseState → LychrelBase6.PhaseState",
+      "value": "fun (B : ℕ) (ovBit : Bool) (st : LychrelBase6.PhaseState) =>\n  { a := 1 - st.a, r := 1 - st.r, p := if ovBit = true then B - 1 - st.p else 0 }"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.phiState",
+      "type": "ℕ → List Bool → List LychrelBase6.PhaseState → List LychrelBase6.PhaseState",
+      "value": "fun (B : ℕ) (ov : List Bool) (σ : List LychrelBase6.PhaseState) => List.zipWith (LychrelBase6.phiPhase B) ov σ"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.rev6",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => Nat.ofDigits 6 (Nat.digits 6 n).reverse"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.revAdd6",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => n + LychrelBase6.rev6 n"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.seedCount",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (D L₀ : ℕ) => if L₀ ≤ D then 2 * (D + 1 - L₀) else 0"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.sixSeed",
+      "type": "Fin 6 → ℕ",
+      "value": "fun (x : Fin 6) =>\n  match x with\n  | ⟨0, isLt⟩ => LychrelBase6.xFam 0\n  | ⟨1, isLt⟩ => LychrelBase6.xFam 1\n  | ⟨2, isLt⟩ => LychrelBase6.xFam 2\n  | ⟨3, isLt⟩ => LychrelBase6.yFam 0\n  | ⟨4, isLt⟩ => LychrelBase6.yFam 1\n  | ⟨5, isLt⟩ => LychrelBase6.yFam 2"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.sixSeedBaseLen",
+      "type": "Fin 6 → ℕ",
+      "value": "fun (x : Fin 6) =>\n  match x with\n  | ⟨0, isLt⟩ => 110\n  | ⟨1, isLt⟩ => 112\n  | ⟨2, isLt⟩ => 114\n  | ⟨3, isLt⟩ => 108\n  | ⟨4, isLt⟩ => 110\n  | ⟨5, isLt⟩ => 112"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.sixSeedMap",
+      "type": "Fin 6 × ℕ → ℕ",
+      "value": "fun (p : Fin 6 × ℕ) => LychrelBase6.revAdd6^[p.2] (LychrelBase6.sixSeed p.1)"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.stepForm",
+      "type": "LychrelBase6.Form → LychrelBase6.Form × Bool",
+      "value": "fun (F : LychrelBase6.Form) =>\n  match LychrelBase6.addLSB6Aux F.Z.reverse F.A 0 with\n  | (zRev, c1) =>\n    have l' := if c1 = 0 then 5 else 0;\n    match LychrelBase6.addLSB6Aux F.M.reverse F.M c1 with\n    | (mRev, c2) =>\n      have h' := if c2 = 0 then 5 else 0;\n      match LychrelBase6.addLSB6Aux F.A.reverse F.Z c2 with\n      | (aRev, c3) => LychrelBase6.finishStepForm aRev.reverse mRev.reverse zRev.reverse h' l' c3"
+    },
+    {
+      "equations": [
+        {
+          "name": "LychrelBase6.stepFormN.eq_1",
+          "statement": "∀ (F : LychrelBase6.Form), LychrelBase6.stepFormN F 0 = (F, 0)"
+        },
+        {
+          "name": "LychrelBase6.stepFormN.eq_2",
+          "statement": "∀ (F : LychrelBase6.Form) (n : ℕ), LychrelBase6.stepFormN F n.succ = ((LychrelBase6.stepForm (LychrelBase6.stepFormN F n).1).1, (LychrelBase6.stepFormN F n).2 + if (LychrelBase6.stepForm (LychrelBase6.stepFormN F n).1).2 = true then 1 else 0)"
+        }
+      ],
+      "kind": "def",
+      "name": "LychrelBase6.stepFormN",
+      "type": "LychrelBase6.Form → ℕ → LychrelBase6.Form × ℕ",
+      "value": "fun (F : LychrelBase6.Form) (x : ℕ) => Nat.brecOn x (LychrelBase6.stepFormN._f F)"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.xDigits",
+      "type": "ℕ → List ℕ",
+      "value": "fun (m : ℕ) =>\n  ([1, 3, 3, 5, 3, 5] ++ List.replicate m 5 ++\n        have y :=\n          have y :=\n            have y :=\n              have y := [3, 3, 3, 5, 0, 1, 1];\n              0 :: 3 :: 2 :: 2 :: 1 :: 3 :: y;\n            have y := 4 :: 1 :: 3 :: 1 :: 1 :: 1 :: y;\n            3 :: 4 :: 3 :: 3 :: 1 :: 5 :: y;\n          have y :=\n            have y := 2 :: 4 :: 1 :: 5 :: 5 :: 3 :: y;\n            0 :: 4 :: 3 :: 5 :: 0 :: 4 :: y;\n          have y := 2 :: 1 :: 0 :: 5 :: 4 :: 1 :: y;\n          0 :: 3 :: 0 :: 3 :: 4 :: 0 :: y;\n        have y :=\n          have y :=\n            have y := 1 :: 1 :: 1 :: 4 :: 3 :: 0 :: 3 :: y;\n            4 :: 5 :: 0 :: 4 :: 5 :: 1 :: y;\n          have y := 3 :: 3 :: 4 :: 5 :: 4 :: 4 :: y;\n          3 :: 3 :: 4 :: 5 :: 5 :: 0 :: y;\n        have y :=\n          have y := 1 :: 4 :: 0 :: 2 :: 3 :: 3 :: y;\n          4 :: 0 :: 1 :: 2 :: 0 :: 3 :: y;\n        have y := 3 :: 3 :: 3 :: 1 :: 1 :: 1 :: y;\n        5 :: 1 :: 2 :: 0 :: 5 :: 3 :: y) ++\n      List.replicate m 0 ++\n    [0, 0, 3, 4, 4, 3]"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.xFam",
+      "type": "ℕ → ℕ",
+      "value": "fun (m : ℕ) => LychrelBase6.formVal LychrelBase6.xForm0 m"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.xForm0",
+      "type": "LychrelBase6.Form",
+      "value": "{ A := [1, 3, 3, 5, 3, 5], h := 5,\n  M :=\n    have y :=\n      have y :=\n        have y :=\n          have y := [3, 3, 3, 5, 0, 1, 1];\n          0 :: 3 :: 2 :: 2 :: 1 :: 3 :: y;\n        have y := 4 :: 1 :: 3 :: 1 :: 1 :: 1 :: y;\n        3 :: 4 :: 3 :: 3 :: 1 :: 5 :: y;\n      have y :=\n        have y := 2 :: 4 :: 1 :: 5 :: 5 :: 3 :: y;\n        0 :: 4 :: 3 :: 5 :: 0 :: 4 :: y;\n      have y := 2 :: 1 :: 0 :: 5 :: 4 :: 1 :: y;\n      0 :: 3 :: 0 :: 3 :: 4 :: 0 :: y;\n    have y :=\n      have y :=\n        have y := 1 :: 1 :: 1 :: 4 :: 3 :: 0 :: 3 :: y;\n        4 :: 5 :: 0 :: 4 :: 5 :: 1 :: y;\n      have y := 3 :: 3 :: 4 :: 5 :: 4 :: 4 :: y;\n      3 :: 3 :: 4 :: 5 :: 5 :: 0 :: y;\n    have y :=\n      have y := 1 :: 4 :: 0 :: 2 :: 3 :: 3 :: y;\n      4 :: 0 :: 1 :: 2 :: 0 :: 3 :: y;\n    have y := 3 :: 3 :: 3 :: 1 :: 1 :: 1 :: y;\n    5 :: 1 :: 2 :: 0 :: 5 :: 3 :: y,\n  l := 0, Z := [0, 0, 3, 4, 4, 3] }"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.xValue",
+      "type": "ℕ → ℕ",
+      "value": "fun (m : ℕ) => Nat.ofDigits 6 (LychrelBase6.xDigits m).reverse"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.yDigits",
+      "type": "ℕ → List ℕ",
+      "value": "fun (m : ℕ) =>\n  ([1, 3, 3, 4, 3] ++ List.replicate m 0 ++\n        have y :=\n          have y :=\n            have y :=\n              have y := [2, 2, 2, 0, 5, 4, 4];\n              5 :: 2 :: 3 :: 3 :: 4 :: 2 :: y;\n            have y := 1 :: 4 :: 2 :: 4 :: 4 :: 4 :: y;\n            2 :: 1 :: 2 :: 2 :: 4 :: 0 :: y;\n          have y :=\n            have y := 3 :: 1 :: 4 :: 0 :: 0 :: 2 :: y;\n            5 :: 1 :: 2 :: 0 :: 5 :: 1 :: y;\n          have y := 3 :: 4 :: 5 :: 0 :: 1 :: 4 :: y;\n          5 :: 2 :: 5 :: 2 :: 1 :: 5 :: y;\n        have y :=\n          have y :=\n            have y := 4 :: 4 :: 4 :: 1 :: 2 :: 5 :: 2 :: y;\n            1 :: 0 :: 5 :: 1 :: 0 :: 4 :: y;\n          have y := 2 :: 2 :: 1 :: 0 :: 1 :: 1 :: y;\n          2 :: 2 :: 1 :: 0 :: 0 :: 5 :: y;\n        have y :=\n          have y := 4 :: 1 :: 5 :: 3 :: 2 :: 2 :: y;\n          1 :: 5 :: 4 :: 3 :: 5 :: 2 :: y;\n        have y := 2 :: 2 :: 2 :: 4 :: 4 :: 4 :: y;\n        0 :: 4 :: 3 :: 5 :: 0 :: 2 :: y) ++\n      List.replicate m 5 ++\n    [5, 2, 4, 4, 3]"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.yFam",
+      "type": "ℕ → ℕ",
+      "value": "fun (m : ℕ) => LychrelBase6.formVal LychrelBase6.yForm0 m"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.yForm0",
+      "type": "LychrelBase6.Form",
+      "value": "{ A := [1, 3, 3, 4, 3], h := 0,\n  M :=\n    have y :=\n      have y :=\n        have y :=\n          have y := [2, 2, 2, 0, 5, 4, 4];\n          5 :: 2 :: 3 :: 3 :: 4 :: 2 :: y;\n        have y := 1 :: 4 :: 2 :: 4 :: 4 :: 4 :: y;\n        2 :: 1 :: 2 :: 2 :: 4 :: 0 :: y;\n      have y :=\n        have y := 3 :: 1 :: 4 :: 0 :: 0 :: 2 :: y;\n        5 :: 1 :: 2 :: 0 :: 5 :: 1 :: y;\n      have y := 3 :: 4 :: 5 :: 0 :: 1 :: 4 :: y;\n      5 :: 2 :: 5 :: 2 :: 1 :: 5 :: y;\n    have y :=\n      have y :=\n        have y := 4 :: 4 :: 4 :: 1 :: 2 :: 5 :: 2 :: y;\n        1 :: 0 :: 5 :: 1 :: 0 :: 4 :: y;\n      have y := 2 :: 2 :: 1 :: 0 :: 1 :: 1 :: y;\n      2 :: 2 :: 1 :: 0 :: 0 :: 5 :: y;\n    have y :=\n      have y := 4 :: 1 :: 5 :: 3 :: 2 :: 2 :: y;\n      1 :: 5 :: 4 :: 3 :: 5 :: 2 :: y;\n    have y := 2 :: 2 :: 2 :: 4 :: 4 :: 4 :: y;\n    0 :: 4 :: 3 :: 5 :: 0 :: 2 :: y,\n  l := 5, Z := [5, 2, 4, 4, 3] }"
+    },
+    {
+      "kind": "def",
+      "name": "LychrelBase6.yValue",
+      "type": "ℕ → ℕ",
+      "value": "fun (m : ℕ) => Nat.ofDigits 6 (LychrelBase6.yDigits m).reverse"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "LychrelBase6.compDigit6",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LychrelBase6.familyOrbitsFinset_card_of_ge",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LychrelBase6.fullColumn",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LychrelBase6.fullColumn",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LychrelBase6.lychrel6_ncard_lt_pow_ge",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LychrelBase6.lychrel6_ncard_lt_pow_ge",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LychrelBase6.phiCol",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LychrelBase6.phiPhase",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LychrelBase6.seedCount",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LychrelBase6.stepFormN_xForm0_yForm0_overflows",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LychrelBase6.stepForm_sound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "LychrelBase6.centerPath_phi",
+      "statement": "∀ {B : ℕ}, 2 ≤ B → ∀ {ov : List Bool} {nd nd' : LychrelBase6.CenterNode} {cols : List (ℕ × ℕ)}, LychrelBase6.ValidCenterNode B ov nd → LychrelBase6.ValidCenterNode B ov nd' → (∀ κ ∈ cols, κ.1 < B ∧ κ.2 < B) → (LychrelBase6.CenterPath B ov nd cols nd' ↔ LychrelBase6.CenterPath B ov (LychrelBase6.phiCenterNode B ov nd) (List.map (LychrelBase6.phiCol B) cols) (LychrelBase6.phiCenterNode B ov nd'))",
+      "statement_sha256": "1737411204ec37728fb0e2b498cf79defd031fd2246af1cf080916ec59daa2bf"
+    },
+    {
+      "name": "LychrelBase6.familyOrbitsFinset_card_of_ge",
+      "statement": "∀ {D : ℕ}, 113 ≤ D → (LychrelBase6.familyOrbitsFinset D).card = 12 * (D - 110)",
+      "statement_sha256": "4f5d0c8e91272df5262b5df37e66021534e6311ba424684cbf0fd37209475697"
+    },
+    {
+      "name": "LychrelBase6.infinite_lychrel6",
+      "statement": "{n : ℕ | LychrelBase6.IsLychrel6 n}.Infinite",
+      "statement_sha256": "454bd85edb402e8d3f20b0bcaeec37012438c68e7c70c9b0a0dbccf100dbc031"
+    },
+    {
+      "name": "LychrelBase6.lychrel6_ncard_lt_pow_ge",
+      "statement": "∀ {D : ℕ}, 113 ≤ D → 12 * (D - 110) ≤ {n : ℕ | n < 6 ^ D ∧ LychrelBase6.IsLychrel6 n}.ncard",
+      "statement_sha256": "36ed0bcd81e9fcf3945ac018dcac1bff1991210b120849e0748c7a82e126d325"
+    },
+    {
+      "name": "LychrelBase6.mem_familyOrbitsFinset_iff",
+      "statement": "∀ {D n : ℕ}, n ∈ LychrelBase6.familyOrbitsFinset D ↔ n < 6 ^ D ∧ ∃ (p : Fin 6 × ℕ), LychrelBase6.sixSeedMap p = n",
+      "statement_sha256": "93be7d6932a85fad95790e0789c0d1c648d1780fe7408016aacf03a255d295a3"
+    },
+    {
+      "name": "LychrelBase6.sixSeedMap_injective",
+      "statement": "Function.Injective LychrelBase6.sixSeedMap",
+      "statement_sha256": "50310ca24de7d9ed75948fb6c98b14d9ff7ce1635d01133c758cf674d743e575"
+    },
+    {
+      "name": "LychrelBase6.sixSeedMap_pos_and_lychrel",
+      "statement": "∀ (p : Fin 6 × ℕ), 1 ≤ LychrelBase6.sixSeedMap p ∧ LychrelBase6.IsLychrel6 (LychrelBase6.sixSeedMap p)",
+      "statement_sha256": "501e31be4addc557aae3ff42baf9e23a1b2054409fae1411350491927a4588a0"
+    },
+    {
+      "name": "LychrelBase6.stepFormN_xForm0_yForm0_duality",
+      "statement": "∀ {t : ℕ}, t ≤ 12 → (LychrelBase6.stepFormN LychrelBase6.yForm0 t).1.M = LychrelBase6.compList6 (LychrelBase6.stepFormN LychrelBase6.xForm0 t).1.M ∧ (LychrelBase6.stepFormN LychrelBase6.yForm0 t).1.h = LychrelBase6.compDigit6 (LychrelBase6.stepFormN LychrelBase6.xForm0 t).1.h ∧ (LychrelBase6.stepFormN LychrelBase6.yForm0 t).1.l = LychrelBase6.compDigit6 (LychrelBase6.stepFormN LychrelBase6.xForm0 t).1.l",
+      "statement_sha256": "acca9029da1a3faadd713951fc89ac6b9d0555e3d4bd8c4557e70c08e44c9973"
+    },
+    {
+      "name": "LychrelBase6.stepFormN_xForm0_yForm0_overflows",
+      "statement": "∀ {t : ℕ}, t ≤ 12 → (LychrelBase6.stepFormN LychrelBase6.xForm0 t).2 = t / 2 ∧ (LychrelBase6.stepFormN LychrelBase6.yForm0 t).2 = t / 2",
+      "statement_sha256": "16a067319306cb56379b8d9eb0e69c7ffc9c9c050dd307f3c1a473485c6b8345"
+    },
+    {
+      "name": "LychrelBase6.stepForm_sound",
+      "statement": "∀ {F : LychrelBase6.Form}, LychrelBase6.ValidForm F → ∀ (k : ℕ), ((LychrelBase6.stepForm F).2 = true → 1 ≤ k) → LychrelBase6.revAdd6 (LychrelBase6.formVal F k) = LychrelBase6.formVal (LychrelBase6.stepForm F).1 (if (LychrelBase6.stepForm F).2 = true then k - 1 else k)",
+      "statement_sha256": "028475ea29326cd7f235f3331e7dd751fdfeed91e0aea5a0a042a0fc582b1325"
+    },
+    {
+      "name": "LychrelBase6.xFam_cycle_and_no_pal",
+      "statement": "∀ (m : ℕ), LychrelBase6.revAdd6^[12] (LychrelBase6.xFam m) = LychrelBase6.xFam (m + 3) ∧ ∀ t < 12, ¬LychrelBase6.IsPalindrome6 (LychrelBase6.revAdd6^[t] (LychrelBase6.xFam m))",
+      "statement_sha256": "60c02665eed767a2af6aeac534a83edd40aa40c75be65c6b24e31d8680a0cee9"
+    },
+    {
+      "name": "LychrelBase6.xValue_disjoint_yValue",
+      "statement": "∀ (m n : ℕ), LychrelBase6.xValue m ≠ LychrelBase6.yValue n",
+      "statement_sha256": "591bf189233316830d43868c8b5866528690d07fc930d51a128b6ae8bb320fef"
+    },
+    {
+      "name": "LychrelBase6.xValue_lychrel",
+      "statement": "∀ (m : ℕ), LychrelBase6.IsLychrel6 (LychrelBase6.xValue m)",
+      "statement_sha256": "bcdce53c4b25b8010acbe5243ddf150bad37e1e82070f7e9d9e31977e4a9cf52"
+    },
+    {
+      "name": "LychrelBase6.xValue_step12",
+      "statement": "∀ (m : ℕ), LychrelBase6.revAdd6^[12] (LychrelBase6.xValue m) = LychrelBase6.xValue (m + 3)",
+      "statement_sha256": "bd99f4360bfdfe452e435c31b7b8d71ce4c3c5089aa6cd6de004e7b6261455f6"
+    },
+    {
+      "name": "LychrelBase6.xValue_strictMono",
+      "statement": "StrictMono LychrelBase6.xValue",
+      "statement_sha256": "9a520454ed4ded499b3fcfa2488849d098c381243e67472b9b62c698671f9532"
+    },
+    {
+      "name": "LychrelBase6.xValue_zero_eq",
+      "statement": "LychrelBase6.xValue 0 = 10597199767879923759424316990930862796672101123713351165673551415976972661719017382131",
+      "statement_sha256": "47f9e52955aaa66cc60863731f7ac1b4904576b0f52b6ba510829eb5c28ac818"
+    },
+    {
+      "name": "LychrelBase6.yFam_cycle_and_no_pal",
+      "statement": "∀ (m : ℕ), LychrelBase6.revAdd6^[12] (LychrelBase6.yFam m) = LychrelBase6.yFam (m + 3) ∧ ∀ t < 12, ¬LychrelBase6.IsPalindrome6 (LychrelBase6.revAdd6^[t] (LychrelBase6.yFam m))",
+      "statement_sha256": "37d58b7e450c55b112b7bfd72b9794013bd3fa023f6a1e9e6e0010b53f125b99"
+    },
+    {
+      "name": "LychrelBase6.yValue_lychrel",
+      "statement": "∀ (m : ℕ), LychrelBase6.IsLychrel6 (LychrelBase6.yValue m)",
+      "statement_sha256": "385513efbabd9b92557bbc735e13fe7a6713dd0a7090f5148e4851e0b6c17cf6"
+    },
+    {
+      "name": "LychrelBase6.yValue_step12",
+      "statement": "∀ (m : ℕ), LychrelBase6.revAdd6^[12] (LychrelBase6.yValue m) = LychrelBase6.yValue (m + 3)",
+      "statement_sha256": "6c8fecddf3623fed5a99fa6b072ada8d069b98be72b4f711be0235d0e9ac79ac"
+    },
+    {
+      "name": "LychrelBase6.yValue_strictMono",
+      "statement": "StrictMono LychrelBase6.yValue",
+      "statement_sha256": "fb7227df55571eeee3192c91427b91379811d844c3c9d4c4e0aec5441029ece3"
+    },
+    {
+      "name": "LychrelBase6.yValue_zero_eq",
+      "statement": "LychrelBase6.yValue 0 = 293400065643122906317218502532643307621072769521307830691373332756338351497087823275",
+      "statement_sha256": "c0dd324f04db6b05f9bd419edc2ec619a32eaa6edd1f9b782020cc0cb4481196"
+    }
+  ]
+}

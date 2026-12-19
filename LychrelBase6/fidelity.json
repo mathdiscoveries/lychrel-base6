@@ -1,0 +1,257 @@
+{
+  "schema_version": 2,
+  "sources_sha256": "315d2eb09f833eb00647500fc3beea025e84d649e73bc95b1b099226d2673808",
+  "claims": [
+    {
+      "claim_id": "claim-1-infinite_lychrel6",
+      "informal_statement": "There are infinitely many base-6 Lychrel numbers: the set $\\{n \\in \\mathbb{N} : \\mathrm{IsLychrel}_6(n)\\}$ is infinite.",
+      "lean_theorem": "LychrelBase6.infinite_lychrel6",
+      "lean_statement_sha256": "454bd85edb402e8d3f20b0bcaeec37012438c68e7c70c9b0a0dbccf100dbc031",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-2-xValue_lychrel",
+      "informal_statement": "Every member $x(m)$ ($m \\ge 0$) of Family 1 is a base-6 Lychrel number.",
+      "lean_theorem": "LychrelBase6.xValue_lychrel",
+      "lean_statement_sha256": "bcdce53c4b25b8010acbe5243ddf150bad37e1e82070f7e9d9e31977e4a9cf52",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "LychrelBase6Sanity.nonvac_two_nat"
+    },
+    {
+      "claim_id": "claim-3-xValue_step12",
+      "informal_statement": "For every integer $m \\ge 0$, twelve base-6 reverse-and-add steps satisfy $T^{12}(x(m)) = x(m + 3)$.",
+      "lean_theorem": "LychrelBase6.xValue_step12",
+      "lean_statement_sha256": "bd99f4360bfdfe452e435c31b7b8d71ce4c3c5089aa6cd6de004e7b6261455f6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "LychrelBase6Sanity.nonvac_nat"
+    },
+    {
+      "claim_id": "claim-4-xValue_strictMono",
+      "informal_statement": "Family 1 is strictly increasing: $x(m) < x(n)$ whenever $m < n$.",
+      "lean_theorem": "LychrelBase6.xValue_strictMono",
+      "lean_statement_sha256": "9a520454ed4ded499b3fcfa2488849d098c381243e67472b9b62c698671f9532",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-5-xValue_zero_eq",
+      "informal_statement": "The smallest Family 1 member has exact 86-digit decimal value $x(0) = 10597199767879923759424316990930862796672101123713351165673551415976972661719017382131$.",
+      "lean_theorem": "LychrelBase6.xValue_zero_eq",
+      "lean_statement_sha256": "47f9e52955aaa66cc60863731f7ac1b4904576b0f52b6ba510829eb5c28ac818",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-6-yValue_lychrel",
+      "informal_statement": "Every member $y(m)$ ($m \\ge 0$) of Family 2 is a base-6 Lychrel number.",
+      "lean_theorem": "LychrelBase6.yValue_lychrel",
+      "lean_statement_sha256": "385513efbabd9b92557bbc735e13fe7a6713dd0a7090f5148e4851e0b6c17cf6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "LychrelBase6Sanity.nonvac_two_nat"
+    },
+    {
+      "claim_id": "claim-7-yValue_step12",
+      "informal_statement": "For every integer $m \\ge 0$, twelve base-6 reverse-and-add steps satisfy $T^{12}(y(m)) = y(m + 3)$.",
+      "lean_theorem": "LychrelBase6.yValue_step12",
+      "lean_statement_sha256": "6c8fecddf3623fed5a99fa6b072ada8d069b98be72b4f711be0235d0e9ac79ac",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "LychrelBase6Sanity.nonvac_nat"
+    },
+    {
+      "claim_id": "claim-8-yValue_strictMono",
+      "informal_statement": "Family 2 is strictly increasing: $y(m) < y(n)$ whenever $m < n$.",
+      "lean_theorem": "LychrelBase6.yValue_strictMono",
+      "lean_statement_sha256": "fb7227df55571eeee3192c91427b91379811d844c3c9d4c4e0aec5441029ece3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-9-yValue_zero_eq",
+      "informal_statement": "The smallest Family 2 member has exact 84-digit decimal value $y(0) = 293400065643122906317218502532643307621072769521307830691373332756338351497087823275$.",
+      "lean_theorem": "LychrelBase6.yValue_zero_eq",
+      "lean_statement_sha256": "c0dd324f04db6b05f9bd419edc2ec619a32eaa6edd1f9b782020cc0cb4481196",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-10-xValue_disjoint_yValue",
+      "informal_statement": "The two infinite families are pairwise disjoint: $x(m) \\ne y(n)$ for all $m, n \\in \\mathbb{N}$.",
+      "lean_theorem": "LychrelBase6.xValue_disjoint_yValue",
+      "lean_statement_sha256": "591bf189233316830d43868c8b5866528690d07fc930d51a128b6ae8bb320fef",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "LychrelBase6Sanity.nonvac_two_nat"
+    },
+    {
+      "claim_id": "claim-11-xFam_cycle_and_no_pal",
+      "informal_statement": "For every integer $m \\ge 0$, twelve base-6 reverse-and-add steps satisfy $T^{12}(x(m)) = x(m + 3)$, and for every $0 \\le t < 12$, the iterate $T^t(x(m))$ is not a base-6 palindrome.",
+      "lean_theorem": "LychrelBase6.xFam_cycle_and_no_pal",
+      "lean_statement_sha256": "60c02665eed767a2af6aeac534a83edd40aa40c75be65c6b24e31d8680a0cee9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "LychrelBase6Sanity.nonvac_nat"
+    },
+    {
+      "claim_id": "claim-12-yFam_cycle_and_no_pal",
+      "informal_statement": "For every integer $m \\ge 0$, twelve base-6 reverse-and-add steps satisfy $T^{12}(y(m)) = y(m + 3)$, and for every $0 \\le t < 12$, the iterate $T^t(y(m))$ is not a base-6 palindrome.",
+      "lean_theorem": "LychrelBase6.yFam_cycle_and_no_pal",
+      "lean_statement_sha256": "37d58b7e450c55b112b7bfd72b9794013bd3fa023f6a1e9e6e0010b53f125b99",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "LychrelBase6Sanity.nonvac_nat"
+    },
+    {
+      "claim_id": "claim-13-sixSeedMap_pos_and_lychrel",
+      "informal_statement": "For every $i \\in \\{0, \\dots, 5\\}$ and every $t \\ge 0$, the iterate $T^t(s_i)$ satisfies $T^t(s_i) \\ge 1$ and is a base-6 Lychrel number.",
+      "lean_theorem": "LychrelBase6.sixSeedMap_pos_and_lychrel",
+      "lean_statement_sha256": "501e31be4addc557aae3ff42baf9e23a1b2054409fae1411350491927a4588a0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "LychrelBase6Sanity.nonvac_seed_pair"
+    },
+    {
+      "claim_id": "claim-14-stepForm_sound",
+      "informal_statement": "For every valid two-run form $F$ and every integer $k \\ge 0$ satisfying $k \\ge 1$ whenever $(\\mathrm{stepForm}(F))_2 = \\mathrm{true}$, $T(\\mathrm{formVal}(F, k)) = \\mathrm{formVal}((\\mathrm{stepForm}(F))_1, k')$, where $k' = k - 1$ if $(\\mathrm{stepForm}(F))_2 = \\mathrm{true}$ and $k' = k$ otherwise.",
+      "lean_theorem": "LychrelBase6.stepForm_sound",
+      "lean_statement_sha256": "028475ea29326cd7f235f3331e7dd751fdfeed91e0aea5a0a042a0fc582b1325",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "LychrelBase6Sanity.nonvac_stepForm_sound"
+    },
+    {
+      "claim_id": "claim-15-stepFormN_xForm0_yForm0_duality",
+      "informal_statement": "For every $0 \\le t \\le 12$, the $t$-th symbolic iterate $\\mathrm{stepFormN}(F_y, t)$ has center block equal to the base-6 digitwise complement of the center block of $\\mathrm{stepFormN}(F_x, t)$ and complementary run digits $h$ and $l$.",
+      "lean_theorem": "LychrelBase6.stepFormN_xForm0_yForm0_duality",
+      "lean_statement_sha256": "acca9029da1a3faadd713951fc89ac6b9d0555e3d4bd8c4557e70c08e44c9973",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "LychrelBase6Sanity.nonvac_le_12"
+    },
+    {
+      "claim_id": "claim-16-stepFormN_xForm0_yForm0_overflows",
+      "informal_statement": "For every $0 \\le t \\le 12$, both $\\mathrm{stepFormN}(F_x, t)$ and $\\mathrm{stepFormN}(F_y, t)$ accumulate identical cumulative overflow count $\\lfloor t/2 \\rfloor$.",
+      "lean_theorem": "LychrelBase6.stepFormN_xForm0_yForm0_overflows",
+      "lean_statement_sha256": "16a067319306cb56379b8d9eb0e69c7ffc9c9c050dd307f3c1a473485c6b8345",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "LychrelBase6Sanity.nonvac_le_12"
+    },
+    {
+      "claim_id": "claim-17-centerPath_phi",
+      "informal_statement": "For every base $B \\ge 2$, every overflow schedule $\\mathrm{ov}$, valid center-automaton nodes $\\mathrm{nd}, \\mathrm{nd}'$, and valid digit-pair column list $\\mathrm{cols}$ ($\\kappa_1, \\kappa_2 < B$), the complement involution $\\phi$ preserves valid paths bijectively: $\\mathrm{CenterPath}_B(\\mathrm{ov}, \\mathrm{nd}, \\mathrm{cols}, \\mathrm{nd}')$ if and only if $\\mathrm{CenterPath}_B(\\mathrm{ov}, \\phi(\\mathrm{nd}), \\phi(\\mathrm{cols}), \\phi(\\mathrm{nd}'))$.",
+      "lean_theorem": "LychrelBase6.centerPath_phi",
+      "lean_statement_sha256": "1737411204ec37728fb0e2b498cf79defd031fd2246af1cf080916ec59daa2bf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "LychrelBase6Sanity.nonvac_centerPath_phi"
+    },
+    {
+      "claim_id": "claim-18-sixSeedMap_injective",
+      "informal_statement": "The six-seed forward-orbit map $(i, t) \\mapsto T^t(s_i)$ from $\\{0, \\dots, 5\\} \\times \\mathbb{N}$ to $\\mathbb{N}$ is injective.",
+      "lean_theorem": "LychrelBase6.sixSeedMap_injective",
+      "lean_statement_sha256": "50310ca24de7d9ed75948fb6c98b14d9ff7ce1635d01133c758cf674d743e575",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "claim-19-mem_familyOrbitsFinset_iff",
+      "informal_statement": "For every $D, n \\in \\mathbb{N}$, $n \\in \\mathrm{familyOrbitsFinset}(D)$ if and only if $n < 6^D$ and $n = T^t(s_i)$ for some $(i, t) \\in \\{0, \\dots, 5\\} \\times \\mathbb{N}$.",
+      "lean_theorem": "LychrelBase6.mem_familyOrbitsFinset_iff",
+      "lean_statement_sha256": "93be7d6932a85fad95790e0789c0d1c648d1780fe7408016aacf03a255d295a3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "LychrelBase6Sanity.nonvac_two_nat"
+    },
+    {
+      "claim_id": "claim-20-familyOrbitsFinset_card_of_ge",
+      "informal_statement": "For every integer $D \\ge 113$, the finite set $\\mathrm{familyOrbitsFinset}(D)$ of iterates from the six seeds strictly below $6^D$ has cardinality exactly $12(D - 110)$.",
+      "lean_theorem": "LychrelBase6.familyOrbitsFinset_card_of_ge",
+      "lean_statement_sha256": "4f5d0c8e91272df5262b5df37e66021534e6311ba424684cbf0fd37209475697",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "LychrelBase6Sanity.nonvac_ge_113"
+    },
+    {
+      "claim_id": "claim-21-lychrel6_ncard_lt_pow_ge",
+      "informal_statement": "For every integer $D \\ge 113$, at least $12(D - 110)$ natural numbers strictly below $6^D$ are base-6 Lychrel numbers.",
+      "lean_theorem": "LychrelBase6.lychrel6_ncard_lt_pow_ge",
+      "lean_statement_sha256": "36ed0bcd81e9fcf3945ac018dcac1bff1991210b120849e0748c7a82e126d325",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "LychrelBase6Sanity.nonvac_ge_113"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "division_operator",
+      "declaration": "LychrelBase6.addLSB6Aux",
+      "justification": "s / 6 with s = a + b + c is the base-6 carry of schoolbook addition (paired with s % 6 as the digit); divisor is the literal 6, never 0, and Nat floor division is exactly the carry. On digit inputs < 6 with carry ≤ 1 the carry is 0 or 1. Note: addLSB6Aux also uses s % 6, likewise safe; the kernel packet did not list either operator for this declaration."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LychrelBase6.fullColumn",
+      "justification": "(s + b) / B and (s + a) / B are the carry-out of a base-B column sum; Nat floor division is the intended carry. B = 0 would make / and % junk, but centerPath_phi, the only theorem using fullColumn, assumes 2 ≤ B, so the junk branch cannot be reached in any stated claim."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LychrelBase6.stepFormN_xForm0_yForm0_overflows",
+      "justification": "t / 2 on ℕ is ⌊t/2⌋, exactly the floor in Claim 16; divisor is the literal 2. Values verified for t = 0..12 against an independent reimplementation of stepFormN."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "LychrelBase6.lychrel6_ncard_lt_pow_ge",
+      "justification": "Set.ncard returns 0 on infinite sets. The set {n | n < 6^D ∧ IsLychrel6 n} is contained in {n | n < 6^D}, hence finite, so ncard is its real cardinality. Even if the junk value were hit, it would give 0 and the stated lower bound 12(D − 110) ≥ 36 would be false, so the junk value can only make the theorem harder, never vacuous."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "LychrelBase6.fullColumn",
+      "justification": "(s + a) % B and (s + b) % B are the base-B column digit, the intended semantics; B ≥ 2 holds in the only theorem that uses fullColumn (centerPath_phi), so the B = 0 junk case n % 0 = n is unreachable."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LychrelBase6.compDigit6",
+      "justification": "5 − d truncates only for d > 5. compDigit6 appears in stepFormN_xForm0_yForm0_duality applied to digits of the x-side forms, which are all < 6 for t ≤ 12 (checked by script; also forced since stepForm outputs digits s % 6 and h', l' ∈ {0, 5}). On 0..5 it is the true complement."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LychrelBase6.familyOrbitsFinset_card_of_ge",
+      "justification": "D − 110 under the hypothesis 113 ≤ D is the true integer difference (≥ 3), matching 12(D − 110) in Claim 20."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LychrelBase6.lychrel6_ncard_lt_pow_ge",
+      "justification": "D − 110 under 113 ≤ D is the true difference (≥ 3), so the lower bound 12(D − 110) is exactly Claim 21's."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LychrelBase6.phiCol",
+      "justification": "B − 1 − κ.i truncates only when κ.i ≥ B (or B = 0). centerPath_phi assumes 2 ≤ B and κ.1, κ.2 < B for all columns in cols and in both nodes' buffers (ValidCenterNode), so phiCol is the true base-B complement on every argument it is applied to. Brute-force check of the theorem found no mismatches."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LychrelBase6.phiPhase",
+      "justification": "1 − a, 1 − r and B − 1 − p are applied to valid phase states (a ≤ 1, r ≤ 1, p < B when ovBit, p = 0 otherwise, by ValidPhaseState inside ValidCenterNode), so none truncates and φ is an involution on valid states; with ov false p is set to 0, matching the invariant."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LychrelBase6.seedCount",
+      "justification": "2 * (D + 1 − L0) is only evaluated in the branch L0 ≤ D, where D + 1 − L0 ≥ 1 is the true difference. Whatever seedCount computes, mem_familyOrbitsFinset_iff pins familyOrbitsFinset to the honest set of seed iterates below 6^D, and the script confirmed the bound equals the count of iterates below 6^D for D = 108..120."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LychrelBase6.stepForm_sound",
+      "justification": "k − 1 is taken only in the branch (stepForm F).2 = true, where the hypothesis hk gives 1 ≤ k, so the subtraction is exact, matching Claim 14's k' = k − 1."
+    }
+  ]
+}

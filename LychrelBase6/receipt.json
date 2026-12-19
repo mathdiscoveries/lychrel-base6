@@ -1,0 +1,3368 @@
+{
+  "status": "PASS",
+  "verify_file": "LychrelBase6/Verify.lean",
+  "declarations_verified": 155,
+  "axioms_stdout_sha256": "7c93343dad6ab213406a4739b9e65d32ed3bb923a783ab22d3205fc67d4a4318",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 65,
+      "kind": "division_operator",
+      "declaration": "LychrelBase6.addLSB6Aux",
+      "snippet": "let res := addLSB6Aux as bs (s / 6)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 191,
+      "kind": "nat_truncating_sub",
+      "declaration": "LychrelBase6.compDigit6",
+      "snippet": "5 - d",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 428,
+      "kind": "nat_truncating_sub",
+      "declaration": "LychrelBase6.familyOrbitsFinset_card_of_ge",
+      "snippet": "(familyOrbitsFinset D).card = 12 * (D - 110)",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 244,
+      "kind": "division_operator",
+      "declaration": "LychrelBase6.fullColumn",
+      "snippet": "([0, 1].filter (fun b => (s + b) / B == r)).map",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "LychrelBase6.fullColumn",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 434,
+      "kind": "junk_value_api",
+      "declaration": "LychrelBase6.lychrel6_ncard_lt_pow_ge",
+      "api": "Set.ncard",
+      "snippet": "12 * (D - 110) ≤ Set.ncard {n : ℕ | n < 6 ^ D ∧ IsLychrel6 n}",
+      "details": [
+        "Set.ncard"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 434,
+      "kind": "nat_truncating_sub",
+      "declaration": "LychrelBase6.lychrel6_ncard_lt_pow_ge",
+      "snippet": "12 * (D - 110) ≤ Set.ncard {n : ℕ | n < 6 ^ D ∧ IsLychrel6 n}",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 220,
+      "kind": "nat_truncating_sub",
+      "declaration": "LychrelBase6.phiCol",
+      "snippet": "(B - 1 - κ.1, B - 1 - κ.2)",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 210,
+      "kind": "nat_truncating_sub",
+      "declaration": "LychrelBase6.phiPhase",
+      "snippet": "a := 1 - st.a",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 300,
+      "kind": "nat_truncating_sub",
+      "declaration": "LychrelBase6.seedCount",
+      "snippet": "if L₀ ≤ D then 2 * (D + 1 - L₀) else 0",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 401,
+      "kind": "division_operator",
+      "declaration": "LychrelBase6.stepFormN_xForm0_yForm0_overflows",
+      "snippet": "(stepFormN xForm0 t).2 = t / 2 ∧ (stepFormN yForm0 t).2 = t / 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 386,
+      "kind": "nat_truncating_sub",
+      "declaration": "LychrelBase6.stepForm_sound",
+      "snippet": "formVal (stepForm F).1 (if (stepForm F).2 then k - 1 else k)",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 21,
+    "exact_lean_claims": 21,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 21,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "LychrelBase6.yM_eq_complement_xM": "Eq LychrelBase6.yForm0.M (List.map (fun x => instHSub.hSub 5 x) LychrelBase6.xForm0.M)",
+      "LychrelBase6.yForm0_M_eq_compList6": "And (Eq LychrelBase6.yForm0.M (LychrelBase6.compList6 LychrelBase6.xForm0.M))   (And (Eq LychrelBase6.yForm0.h (LychrelBase6.compDigit6 LychrelBase6.xForm0.h))     (Eq LychrelBase6.yForm0.l (LychrelBase6.compDigit6 LychrelBase6.xForm0.l)))",
+      "LychrelBase6.xChain_yChain_center_duality": "And (Eq LychrelBase6.xChain.length 12)   (And (Eq LychrelBase6.yChain.length 12)     (∀ (t : Fin 12),       And         (Eq (List.instGetElemNatLtLength.getElem LychrelBase6.yChain t.val ⋯).snd.M           (LychrelBase6.compList6 (List.instGetElemNatLtLength.getElem LychrelBase6.xChain t.val ⋯).snd.M))         (And           (Eq (List.instGetElemNatLtLength.getElem LychrelBase6.yChain t.val ⋯).snd.h             (LychrelBase6.compDigit6 (List.instGetElemNatLtLength.getElem LychrelBase6.xChain t.val ⋯).snd.h))           (And             (Eq (List.instGetElemNatLtLength.getElem LychrelBase6.yChain t.val ⋯).snd.l               (LychrelBase6.compDigit6 (List.instGetElemNatLtLength.getElem LychrelBase6.xChain t.val ⋯).snd.l))             (Eq (List.instGetElemNatLtLength.getElem LychrelBase6.yChain t.val ⋯).fst               (List.instGetElemNatLtLength.getElem LychrelBase6.xChain t.val ⋯).fst)))))",
+      "LychrelBase6.IsLychrel6.no_pal_pos": "∀ {n : Nat},   LychrelBase6.IsLychrel6 n →     ∀ (j : Nat), instLENat.le 1 j → Not (LychrelBase6.IsPalindrome6 (Nat.iterate LychrelBase6.revAdd6 j n))",
+      "LychrelBase6.ValidMSB6.validLSB6_reverse": "∀ {ds : List Nat}, LychrelBase6.ValidMSB6 ds → LychrelBase6.ValidLSB6 ds.reverse",
+      "LychrelBase6.digits_ofDigits_validLSB6": "∀ {l : List Nat}, LychrelBase6.ValidLSB6 l → Eq (Nat.digits 6 (Nat.ofDigits 6 l)) l",
+      "LychrelBase6.digits_ofDigits6MSB": "∀ {ds : List Nat}, LychrelBase6.ValidMSB6 ds → Eq (Nat.digits 6 (LychrelBase6.ofDigits6MSB ds)) ds.reverse",
+      "LychrelBase6.rev6_ofDigits6MSB": "∀ {ds : List Nat}, LychrelBase6.ValidMSB6 ds → Eq (LychrelBase6.rev6 (LychrelBase6.ofDigits6MSB ds)) (Nat.ofDigits 6 ds)",
+      "LychrelBase6.isPalindrome6_ofDigits6MSB": "∀ {ds : List Nat},   LychrelBase6.ValidMSB6 ds → Iff (LychrelBase6.IsPalindrome6 (LychrelBase6.ofDigits6MSB ds)) (Eq ds.reverse ds)",
+      "LychrelBase6.ofDigits6MSB_inj": "∀ {ds₁ ds₂ : List Nat},   LychrelBase6.ValidMSB6 ds₁ →     LychrelBase6.ValidMSB6 ds₂ → Eq (LychrelBase6.ofDigits6MSB ds₁) (LychrelBase6.ofDigits6MSB ds₂) → Eq ds₁ ds₂",
+      "LychrelBase6.ofDigits6_append": "∀ (l₁ l₂ : List Nat),   Eq (Nat.ofDigits 6 (instHAppendOfAppend.hAppend l₁ l₂))     (instHAdd.hAdd (Nat.ofDigits 6 l₁) (instHMul.hMul (instHPow.hPow 6 l₁.length) (Nat.ofDigits 6 l₂)))",
+      "LychrelBase6.ofDigits6_lt_pow_length": "∀ {l : List Nat},   (∀ (d : Nat), List.instMembership.mem l d → instLTNat.lt d 6) →     instLTNat.lt (Nat.ofDigits 6 l) (instHPow.hPow 6 l.length)",
+      "LychrelBase6.pow_length_sub_one_le_ofDigits6MSB": "∀ {ds : List Nat},   LychrelBase6.ValidMSB6 ds → instLENat.le (instHPow.hPow 6 (instHSub.hSub ds.length 1)) (LychrelBase6.ofDigits6MSB ds)",
+      "LychrelBase6.ofDigits6MSB_lt_of_length_lt": "∀ {ds₁ ds₂ : List Nat},   LychrelBase6.ValidMSB6 ds₁ →     LychrelBase6.ValidMSB6 ds₂ →       instLTNat.lt ds₁.length ds₂.length → instLTNat.lt (LychrelBase6.ofDigits6MSB ds₁) (LychrelBase6.ofDigits6MSB ds₂)",
+      "LychrelBase6.ofDigits6_addLSB6Aux": "∀ (as bs : List Nat) (c : Nat),   Eq as.length bs.length →     Eq       (instHAdd.hAdd (Nat.ofDigits 6 (LychrelBase6.addLSB6Aux as bs c).fst)         (instHMul.hMul (LychrelBase6.addLSB6Aux as bs c).snd (instHPow.hPow 6 as.length)))       (instHAdd.hAdd (instHAdd.hAdd (Nat.ofDigits 6 as) (Nat.ofDigits 6 bs)) c)",
+      "LychrelBase6.addLSB6Aux_length": "∀ (as bs : List Nat) (c : Nat), Eq as.length bs.length → Eq (LychrelBase6.addLSB6Aux as bs c).fst.length as.length",
+      "LychrelBase6.addLSB6Aux_digits_lt": "∀ (as bs : List Nat) (c d : Nat), List.instMembership.mem (LychrelBase6.addLSB6Aux as bs c).fst d → instLTNat.lt d 6",
+      "LychrelBase6.addLSB6Aux_carry_le": "∀ (as bs : List Nat) (c : Nat),   Eq as.length bs.length →     (∀ (d : Nat), List.instMembership.mem as d → instLTNat.lt d 6) →       (∀ (d : Nat), List.instMembership.mem bs d → instLTNat.lt d 6) →         instLENat.le c 1 → instLENat.le (LychrelBase6.addLSB6Aux as bs c).snd 1",
+      "LychrelBase6.addLSB6Aux_append": "∀ (as₁ bs₁ as₂ bs₂ : List Nat) (c : Nat),   Eq as₁.length bs₁.length →     Eq (LychrelBase6.addLSB6Aux (instHAppendOfAppend.hAppend as₁ as₂) (instHAppendOfAppend.hAppend bs₁ bs₂) c)       (have r₁ := LychrelBase6.addLSB6Aux as₁ bs₁ c;       have r₂ := LychrelBase6.addLSB6Aux as₂ bs₂ r₁.snd;       { fst := instHAppendOfAppend.hAppend r₁.fst r₂.fst, snd := r₂.snd })",
+      "LychrelBase6.ofDigits6MSB_revAddMSB6": "∀ {ds : List Nat},   LychrelBase6.ValidMSB6 ds →     Eq (LychrelBase6.ofDigits6MSB (LychrelBase6.revAddMSB6 ds)) (LychrelBase6.revAdd6 (LychrelBase6.ofDigits6MSB ds))",
+      "LychrelBase6.revAddMSB6_valid": "∀ {ds : List Nat}, LychrelBase6.ValidMSB6 ds → LychrelBase6.ValidMSB6 (LychrelBase6.revAddMSB6 ds)",
+      "LychrelBase6.digits_revAdd6_ofDigits6MSB": "∀ {ds : List Nat},   LychrelBase6.ValidMSB6 ds →     Eq (Nat.digits 6 (LychrelBase6.revAdd6 (LychrelBase6.ofDigits6MSB ds))) (LychrelBase6.revAddMSB6 ds).reverse",
+      "LychrelBase6.revAddMSB6_iterate_valid": "∀ {ds : List Nat},   LychrelBase6.ValidMSB6 ds → ∀ (t : Nat), LychrelBase6.ValidMSB6 (Nat.iterate LychrelBase6.revAddMSB6 t ds)",
+      "LychrelBase6.revAdd6_iterate_ofDigits6MSB": "∀ {ds : List Nat},   LychrelBase6.ValidMSB6 ds →     ∀ (t : Nat),       Eq (Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.ofDigits6MSB ds))         (LychrelBase6.ofDigits6MSB (Nat.iterate LychrelBase6.revAddMSB6 t ds))",
+      "LychrelBase6.isPalindrome6_revAdd6_iterate_ofDigits6MSB": "∀ {ds : List Nat},   LychrelBase6.ValidMSB6 ds →     ∀ (t : Nat),       Iff (LychrelBase6.IsPalindrome6 (Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.ofDigits6MSB ds)))         (Eq (Nat.iterate LychrelBase6.revAddMSB6 t ds).reverse (Nat.iterate LychrelBase6.revAddMSB6 t ds))",
+      "LychrelBase6.revAdd6_1079": "Eq (LychrelBase6.revAdd6 1079) 2373",
+      "LychrelBase6.rev6_1079": "Eq (LychrelBase6.rev6 1079) 1294",
+      "LychrelBase6.digits6_2373": "Eq (Nat.digits 6 2373) (List.cons 3 (List.cons 5 (List.cons 5 (List.cons 4 (List.cons 1 List.nil)))))",
+      "LychrelBase6.revAdd6_four_196": "Eq (Nat.iterate LychrelBase6.revAdd6 4 196) 6076",
+      "LychrelBase6.isPalindrome6_revAdd6_four_196": "LychrelBase6.IsPalindrome6 (Nat.iterate LychrelBase6.revAdd6 4 196)",
+      "LychrelBase6.validForm_of_bool": "∀ {F : LychrelBase6.Form}, Eq (LychrelBase6.validFormBool F) Bool.true → LychrelBase6.ValidForm F",
+      "LychrelBase6.ValidForm.validMSB6": "∀ {F : LychrelBase6.Form}, LychrelBase6.ValidForm F → ∀ (k : Nat), LychrelBase6.ValidMSB6 (LychrelBase6.evalForm F k)",
+      "LychrelBase6.evalForm_length": "∀ (F : LychrelBase6.Form) (k : Nat),   Eq (LychrelBase6.evalForm F k).length     (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd F.A.length F.M.length) F.Z.length) (instHMul.hMul 2 k))",
+      "LychrelBase6.evalForm_reverse": "∀ (F : LychrelBase6.Form) (k : Nat),   Eq (LychrelBase6.evalForm F k).reverse     (instHAppendOfAppend.hAppend       (instHAppendOfAppend.hAppend         (instHAppendOfAppend.hAppend (instHAppendOfAppend.hAppend F.Z.reverse (List.replicate k F.l)) F.M.reverse)         (List.replicate k F.h))       F.A.reverse)",
+      "LychrelBase6.carry_pair_sum_five": "∀ {h l c : Nat},   Eq (instHAdd.hAdd h l) 5 →     instLENat.le c 1 →       And (Eq (instHMod.hMod (instHAdd.hAdd (instHAdd.hAdd h l) c) 6) (ite (Eq c 0) 5 0))         (Eq (instHDiv.hDiv (instHAdd.hAdd (instHAdd.hAdd h l) c) 6) c)",
+      "LychrelBase6.addLSB6Aux_replicate": "∀ (k : Nat) {h l c : Nat},   Eq (instHAdd.hAdd h l) 5 →     instLENat.le c 1 →       Eq (LychrelBase6.addLSB6Aux (List.replicate k l) (List.replicate k h) c)         { fst := List.replicate k (ite (Eq c 0) 5 0), snd := c }",
+      "LychrelBase6.stepForm_eval": "∀ {F : LychrelBase6.Form},   LychrelBase6.ValidForm F →     ∀ (k : Nat),       (Eq (LychrelBase6.stepForm F).snd Bool.true → instLENat.le 1 k) →         Eq (LychrelBase6.revAddMSB6 (LychrelBase6.evalForm F k))           (LychrelBase6.evalForm (LychrelBase6.stepForm F).fst             (ite (Eq (LychrelBase6.stepForm F).snd Bool.true) (instHSub.hSub k 1) k))",
+      "LychrelBase6.stepForm_sound": "∀ {F : LychrelBase6.Form},   LychrelBase6.ValidForm F →     ∀ (k : Nat),       (Eq (LychrelBase6.stepForm F).snd Bool.true → instLENat.le 1 k) →         Eq (LychrelBase6.revAdd6 (LychrelBase6.formVal F k))           (LychrelBase6.formVal (LychrelBase6.stepForm F).fst             (ite (Eq (LychrelBase6.stepForm F).snd Bool.true) (instHSub.hSub k 1) k))",
+      "LychrelBase6.form_not_palindrome": "∀ {F : LychrelBase6.Form},   LychrelBase6.ValidForm F → ∀ {k : Nat}, instLENat.le 1 k → Not (LychrelBase6.IsPalindrome6 (LychrelBase6.formVal F k))",
+      "LychrelBase6.allValidBefore_of_le": "∀ {F : LychrelBase6.Form} {t n : Nat},   instLENat.le t n → Eq (LychrelBase6.allValidBefore F n) Bool.true → Eq (LychrelBase6.allValidBefore F t) Bool.true",
+      "LychrelBase6.validForm_stepFormN_of_lt": "∀ {F : LychrelBase6.Form} {t n : Nat},   instLTNat.lt t n →     Eq (LychrelBase6.allValidBefore F n) Bool.true → LychrelBase6.ValidForm (LychrelBase6.stepFormN F t).fst",
+      "LychrelBase6.stepFormN_ov_mono": "∀ {F : LychrelBase6.Form} {t n : Nat},   instLENat.le t n → instLENat.le (LychrelBase6.stepFormN F t).snd (LychrelBase6.stepFormN F n).snd",
+      "LychrelBase6.stepFormN_sound": "∀ {F : LychrelBase6.Form} (n m : Nat),   Eq (LychrelBase6.allValidBefore F n) Bool.true →     instLENat.le (LychrelBase6.stepFormN F n).snd m →       Eq (Nat.iterate LychrelBase6.revAdd6 n (LychrelBase6.formVal F m))         (LychrelBase6.formVal (LychrelBase6.stepFormN F n).fst (instHSub.hSub m (LychrelBase6.stepFormN F n).snd))",
+      "LychrelBase6.stepFormN_no_pal": "∀ {F : LychrelBase6.Form} (n m : Nat),   Eq (LychrelBase6.allValidBefore F n) Bool.true →     (∀ (t : Nat), instLTNat.lt t n → instLENat.le (instHAdd.hAdd (LychrelBase6.stepFormN F t).snd 1) m) →       ∀ (t : Nat),         instLTNat.lt t n →           Not (LychrelBase6.IsPalindrome6 (Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.formVal F m)))",
+      "LychrelBase6.evalForm_regroup": "∀ (F F' : LychrelBase6.Form) (p q k : Nat),   Eq F'.A (instHAppendOfAppend.hAppend F.A (List.replicate p F.h)) →     Eq F'.h F.h →       Eq F'.M           (instHAppendOfAppend.hAppend (instHAppendOfAppend.hAppend (List.replicate q F.h) F.M)             (List.replicate q F.l)) →         Eq F'.l F.l →           Eq F'.Z (instHAppendOfAppend.hAppend (List.replicate p F.l) F.Z) →             Eq (LychrelBase6.evalForm F' k) (LychrelBase6.evalForm F (instHAdd.hAdd (instHAdd.hAdd p k) q))",
+      "LychrelBase6.formVal_regroup": "∀ (F F' : LychrelBase6.Form) (p q k : Nat),   Eq F'.A (instHAppendOfAppend.hAppend F.A (List.replicate p F.h)) →     Eq F'.h F.h →       Eq F'.M           (instHAppendOfAppend.hAppend (instHAppendOfAppend.hAppend (List.replicate q F.h) F.M)             (List.replicate q F.l)) →         Eq F'.l F.l →           Eq F'.Z (instHAppendOfAppend.hAppend (List.replicate p F.l) F.Z) →             Eq (LychrelBase6.formVal F' k) (LychrelBase6.formVal F (instHAdd.hAdd (instHAdd.hAdd p k) q))",
+      "LychrelBase6.checkSymbolicPattern_sound": "∀ (pat : List Bool) (F Ftarget : LychrelBase6.Form) (m : Nat),   Eq (LychrelBase6.checkSymbolicPattern pat F Ftarget) Bool.true →     instLENat.le (List.count Bool.true pat) m →       (∀ (t : Nat),           instLTNat.lt t pat.length → instLENat.le (instHAdd.hAdd (List.count Bool.true (List.take t pat)) 1) m) →         And           (Eq (Nat.iterate LychrelBase6.revAdd6 pat.length (LychrelBase6.formVal F m))             (LychrelBase6.formVal Ftarget (instHSub.hSub m (List.count Bool.true pat))))           (∀ (t : Nat),             instLTNat.lt t pat.length →               Not (LychrelBase6.IsPalindrome6 (Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.formVal F m))))",
+      "LychrelBase6.checkSymbolicPattern_of_chain": "∀ (chain : List (Prod Bool LychrelBase6.Form)) (F Ftarget : LychrelBase6.Form),   Eq (LychrelBase6.checkSymbolicChain chain F Ftarget) Bool.true →     Eq (LychrelBase6.checkSymbolicPattern (List.map Prod.fst chain) F Ftarget) Bool.true",
+      "LychrelBase6.checkDirectCycleAux_sound": "∀ (n : Nat) (ds dsTarget : List Nat),   LychrelBase6.ValidMSB6 ds →     Eq (LychrelBase6.checkDirectCycleAux n ds dsTarget) Bool.true →       And (Eq (Nat.iterate LychrelBase6.revAdd6 n (LychrelBase6.ofDigits6MSB ds)) (LychrelBase6.ofDigits6MSB dsTarget))         (∀ (t : Nat),           instLTNat.lt t n →             Not (LychrelBase6.IsPalindrome6 (Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.ofDigits6MSB ds))))",
+      "LychrelBase6.directCycle_sound": "∀ {ds dsTarget : List Nat},   LychrelBase6.ValidMSB6 ds →     Eq (LychrelBase6.checkDirectCycle ds dsTarget) Bool.true →       And (Eq (Nat.iterate LychrelBase6.revAdd6 12 (LychrelBase6.ofDigits6MSB ds)) (LychrelBase6.ofDigits6MSB dsTarget))         (∀ (t : Nat),           instLTNat.lt t 12 →             Not (LychrelBase6.IsPalindrome6 (Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.ofDigits6MSB ds))))",
+      "LychrelBase6.lychrel6_of_period_shift": "∀ {f : Nat → Nat} {P δ : Nat},   instLTNat.lt 0 P →     (∀ (m : Nat), Eq (Nat.iterate LychrelBase6.revAdd6 P (f m)) (f (instHAdd.hAdd m δ))) →       (∀ (m t : Nat), instLTNat.lt t P → Not (LychrelBase6.IsPalindrome6 (Nat.iterate LychrelBase6.revAdd6 t (f m)))) →         ∀ (m : Nat), LychrelBase6.IsLychrel6 (f m)",
+      "LychrelBase6.overflowPattern12_prefix_count": "∀ (t : Nat),   instLTNat.lt t LychrelBase6.overflowPattern12.length →     instLENat.le (instHAdd.hAdd (List.count Bool.true (List.take t LychrelBase6.overflowPattern12)) 1) 6",
+      "LychrelBase6.xForm0_valid": "LychrelBase6.ValidForm LychrelBase6.xForm0",
+      "LychrelBase6.xFam_digits_length": "∀ (m : Nat), Eq (LychrelBase6.evalForm LychrelBase6.xForm0 m).length (instHAdd.hAdd 110 (instHMul.hMul 2 m))",
+      "LychrelBase6.xForm0_symbolic_cert": "Eq   (LychrelBase6.checkSymbolicPattern LychrelBase6.overflowPattern12 LychrelBase6.xForm0     (LychrelBase6.regroupTarget63 LychrelBase6.xForm0))   Bool.true",
+      "LychrelBase6.xFam_symbolic": "∀ {m : Nat},   instLENat.le 6 m →     And (Eq (Nat.iterate LychrelBase6.revAdd6 12 (LychrelBase6.xFam m)) (LychrelBase6.xFam (instHAdd.hAdd m 3)))       (∀ (t : Nat),         instLTNat.lt t 12 → Not (LychrelBase6.IsPalindrome6 (Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.xFam m))))",
+      "LychrelBase6.xFam_cycle_and_no_pal": "∀ (m : Nat),   And (Eq (Nat.iterate LychrelBase6.revAdd6 12 (LychrelBase6.xFam m)) (LychrelBase6.xFam (instHAdd.hAdd m 3)))     (∀ (t : Nat),       instLTNat.lt t 12 → Not (LychrelBase6.IsPalindrome6 (Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.xFam m))))",
+      "LychrelBase6.xFam_step12": "∀ (m : Nat), Eq (Nat.iterate LychrelBase6.revAdd6 12 (LychrelBase6.xFam m)) (LychrelBase6.xFam (instHAdd.hAdd m 3))",
+      "LychrelBase6.xFam_no_pal_lt12": "∀ (m t : Nat),   instLTNat.lt t 12 → Not (LychrelBase6.IsPalindrome6 (Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.xFam m)))",
+      "LychrelBase6.xFam_lychrel": "∀ (m : Nat), LychrelBase6.IsLychrel6 (LychrelBase6.xFam m)",
+      "LychrelBase6.xFam_lychrel_pos": "∀ (m j : Nat), GE.ge j 1 → Not (LychrelBase6.IsPalindrome6 (Nat.iterate LychrelBase6.revAdd6 j (LychrelBase6.xFam m)))",
+      "LychrelBase6.xFam_strictMono": "StrictMono LychrelBase6.xFam",
+      "LychrelBase6.xFam_zero_eq": "Eq (LychrelBase6.xFam 0) 10597199767879923759424316990930862796672101123713351165673551415976972661719017382131",
+      "LychrelBase6.yForm0_valid": "LychrelBase6.ValidForm LychrelBase6.yForm0",
+      "LychrelBase6.yFam_digits_length": "∀ (m : Nat), Eq (LychrelBase6.evalForm LychrelBase6.yForm0 m).length (instHAdd.hAdd 108 (instHMul.hMul 2 m))",
+      "LychrelBase6.yForm0_symbolic_cert": "Eq   (LychrelBase6.checkSymbolicPattern LychrelBase6.overflowPattern12 LychrelBase6.yForm0     (LychrelBase6.regroupTarget63 LychrelBase6.yForm0))   Bool.true",
+      "LychrelBase6.yFam_symbolic": "∀ {m : Nat},   instLENat.le 6 m →     And (Eq (Nat.iterate LychrelBase6.revAdd6 12 (LychrelBase6.yFam m)) (LychrelBase6.yFam (instHAdd.hAdd m 3)))       (∀ (t : Nat),         instLTNat.lt t 12 → Not (LychrelBase6.IsPalindrome6 (Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.yFam m))))",
+      "LychrelBase6.yFam_cycle_and_no_pal": "∀ (m : Nat),   And (Eq (Nat.iterate LychrelBase6.revAdd6 12 (LychrelBase6.yFam m)) (LychrelBase6.yFam (instHAdd.hAdd m 3)))     (∀ (t : Nat),       instLTNat.lt t 12 → Not (LychrelBase6.IsPalindrome6 (Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.yFam m))))",
+      "LychrelBase6.yFam_step12": "∀ (m : Nat), Eq (Nat.iterate LychrelBase6.revAdd6 12 (LychrelBase6.yFam m)) (LychrelBase6.yFam (instHAdd.hAdd m 3))",
+      "LychrelBase6.yFam_no_pal_lt12": "∀ (m t : Nat),   instLTNat.lt t 12 → Not (LychrelBase6.IsPalindrome6 (Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.yFam m)))",
+      "LychrelBase6.yFam_lychrel": "∀ (m : Nat), LychrelBase6.IsLychrel6 (LychrelBase6.yFam m)",
+      "LychrelBase6.yFam_lychrel_pos": "∀ (m j : Nat), GE.ge j 1 → Not (LychrelBase6.IsPalindrome6 (Nat.iterate LychrelBase6.revAdd6 j (LychrelBase6.yFam m)))",
+      "LychrelBase6.yFam_strictMono": "StrictMono LychrelBase6.yFam",
+      "LychrelBase6.yFam_zero_eq": "Eq (LychrelBase6.yFam 0) 293400065643122906317218502532643307621072769521307830691373332756338351497087823275",
+      "LychrelBase6.xFam_disjoint_yFam": "∀ (m n : Nat), Ne (LychrelBase6.xFam m) (LychrelBase6.yFam n)",
+      "LychrelBase6.infinite_lychrel6": "(Set.ofPred fun n => LychrelBase6.IsLychrel6 n).Infinite",
+      "LychrelBase6.compDigit6_lt_six": "∀ (d : Nat), instLTNat.lt (LychrelBase6.compDigit6 d) 6",
+      "LychrelBase6.compDigit6_involutive": "∀ {d : Nat}, instLTNat.lt d 6 → Eq (LychrelBase6.compDigit6 (LychrelBase6.compDigit6 d)) d",
+      "LychrelBase6.compList6_length": "∀ (ds : List Nat), Eq (LychrelBase6.compList6 ds).length ds.length",
+      "LychrelBase6.compList6_digits_lt": "∀ (ds : List Nat) (d : Nat), List.instMembership.mem (LychrelBase6.compList6 ds) d → instLTNat.lt d 6",
+      "LychrelBase6.compList6_involutive": "∀ {ds : List Nat},   (∀ (d : Nat), List.instMembership.mem ds d → instLTNat.lt d 6) →     Eq (LychrelBase6.compList6 (LychrelBase6.compList6 ds)) ds",
+      "LychrelBase6.compList6_append": "∀ (ds₁ ds₂ : List Nat),   Eq (LychrelBase6.compList6 (instHAppendOfAppend.hAppend ds₁ ds₂))     (instHAppendOfAppend.hAppend (LychrelBase6.compList6 ds₁) (LychrelBase6.compList6 ds₂))",
+      "LychrelBase6.compList6_reverse": "∀ (ds : List Nat), Eq (LychrelBase6.compList6 ds).reverse (LychrelBase6.compList6 ds.reverse)",
+      "LychrelBase6.compList6_replicate": "∀ (k d : Nat), Eq (LychrelBase6.compList6 (List.replicate k d)) (List.replicate k (LychrelBase6.compDigit6 d))",
+      "LychrelBase6.compList6_runs_swap": "∀ (m : Nat),   And (Eq (LychrelBase6.compList6 (List.replicate m 5)) (List.replicate m 0))     (Eq (LychrelBase6.compList6 (List.replicate m 0)) (List.replicate m 5))",
+      "LychrelBase6.runDigit_of_comp_carry": "∀ {c : Nat}, instLENat.le c 1 → Eq (ite (Eq (instHSub.hSub 1 c) 0) 5 0) (LychrelBase6.compDigit6 (ite (Eq c 0) 5 0))",
+      "LychrelBase6.column_complement_duality": "∀ {a b c : Nat},   instLTNat.lt a 6 →     instLTNat.lt b 6 →       instLENat.le c 1 →         And           (Eq             (instHAdd.hAdd (instHAdd.hAdd (LychrelBase6.compDigit6 a) (LychrelBase6.compDigit6 b)) (instHSub.hSub 1 c))             (instHSub.hSub 11 (instHAdd.hAdd (instHAdd.hAdd a b) c)))           (And             (Eq               (instHMod.hMod                 (instHAdd.hAdd (instHAdd.hAdd (LychrelBase6.compDigit6 a) (LychrelBase6.compDigit6 b))                   (instHSub.hSub 1 c))                 6)               (LychrelBase6.compDigit6 (instHMod.hMod (instHAdd.hAdd (instHAdd.hAdd a b) c) 6)))             (Eq               (instHDiv.hDiv                 (instHAdd.hAdd (instHAdd.hAdd (LychrelBase6.compDigit6 a) (LychrelBase6.compDigit6 b))                   (instHSub.hSub 1 c))                 6)               (instHSub.hSub 1 (instHDiv.hDiv (instHAdd.hAdd (instHAdd.hAdd a b) c) 6))))",
+      "LychrelBase6.addLSB6Aux_compList6": "∀ (as bs : List Nat) (c : Nat),   Eq as.length bs.length →     (∀ (d : Nat), List.instMembership.mem as d → instLTNat.lt d 6) →       (∀ (d : Nat), List.instMembership.mem bs d → instLTNat.lt d 6) →         instLENat.le c 1 →           Eq (LychrelBase6.addLSB6Aux (LychrelBase6.compList6 as) (LychrelBase6.compList6 bs) (instHSub.hSub 1 c))             { fst := LychrelBase6.compList6 (LychrelBase6.addLSB6Aux as bs c).fst,               snd := instHSub.hSub 1 (LychrelBase6.addLSB6Aux as bs c).snd }",
+      "LychrelBase6.center_block_complement_duality": "∀ {M : List Nat} {c₁ : Nat},   (∀ (d : Nat), List.instMembership.mem M d → instLTNat.lt d 6) →     instLENat.le c₁ 1 →       Eq (LychrelBase6.addLSB6Aux (LychrelBase6.compList6 M).reverse (LychrelBase6.compList6 M) (instHSub.hSub 1 c₁))         { fst := LychrelBase6.compList6 (LychrelBase6.addLSB6Aux M.reverse M c₁).fst,           snd := instHSub.hSub 1 (LychrelBase6.addLSB6Aux M.reverse M c₁).snd }",
+      "LychrelBase6.ValidForm.carries_le_one": "∀ {F : LychrelBase6.Form},   LychrelBase6.ValidForm F →     And (instLENat.le (LychrelBase6.lowCarry F) 1)       (And (instLENat.le (LychrelBase6.highCarry F) 1) (instLENat.le (LychrelBase6.topCarry F) 1))",
+      "LychrelBase6.stepForm_center_duality": "∀ {F₁ F₂ : LychrelBase6.Form},   LychrelBase6.ValidForm F₁ →     Eq F₂.M (LychrelBase6.compList6 F₁.M) →       Eq (LychrelBase6.lowCarry F₂) (instHSub.hSub 1 (LychrelBase6.lowCarry F₁)) →         Eq (LychrelBase6.stepForm F₂).snd (LychrelBase6.stepForm F₁).snd →           And (Eq (LychrelBase6.highCarry F₂) (instHSub.hSub 1 (LychrelBase6.highCarry F₁)))             (And (Eq (LychrelBase6.stepForm F₂).fst.M (LychrelBase6.compList6 (LychrelBase6.stepForm F₁).fst.M))               (And (Eq (LychrelBase6.stepForm F₂).fst.h (LychrelBase6.compDigit6 (LychrelBase6.stepForm F₁).fst.h))                 (Eq (LychrelBase6.stepForm F₂).fst.l (LychrelBase6.compDigit6 (LychrelBase6.stepForm F₁).fst.l))))",
+      "LychrelBase6.stepFormN_eq_of_chain": "∀ (dflt : LychrelBase6.Form) (chain : List (Prod Bool LychrelBase6.Form)) (F Ftarget : LychrelBase6.Form),   Eq (LychrelBase6.checkSymbolicChain chain F Ftarget) Bool.true →     ∀ (t : Nat),       instLENat.le t chain.length →         And (Eq (LychrelBase6.stepFormN F t).fst ((List.cons F (List.map Prod.snd chain)).getD t dflt))           (Eq (LychrelBase6.stepFormN F t).snd (List.count Bool.true (List.take t (List.map Prod.fst chain))))",
+      "LychrelBase6.xChain_check": "Eq   (LychrelBase6.checkSymbolicChain LychrelBase6.xChain LychrelBase6.xForm0     (LychrelBase6.regroupTarget63 LychrelBase6.xForm0))   Bool.true",
+      "LychrelBase6.yChain_check": "Eq   (LychrelBase6.checkSymbolicChain LychrelBase6.yChain LychrelBase6.yForm0     (LychrelBase6.regroupTarget63 LychrelBase6.yForm0))   Bool.true",
+      "LychrelBase6.stepFormN_xForm0_eq": "∀ {t : Nat},   instLENat.le t 12 →     And (Eq (LychrelBase6.stepFormN LychrelBase6.xForm0 t).fst (LychrelBase6.xForms13.getD t LychrelBase6.xForm0))       (Eq (LychrelBase6.stepFormN LychrelBase6.xForm0 t).snd (instHDiv.hDiv t 2))",
+      "LychrelBase6.stepFormN_yForm0_eq": "∀ {t : Nat},   instLENat.le t 12 →     And (Eq (LychrelBase6.stepFormN LychrelBase6.yForm0 t).fst (LychrelBase6.yForms13.getD t LychrelBase6.yForm0))       (Eq (LychrelBase6.stepFormN LychrelBase6.yForm0 t).snd (instHDiv.hDiv t 2))",
+      "LychrelBase6.stepFormN_xForm0_yForm0_duality": "∀ {t : Nat},   instLENat.le t 12 →     And       (Eq (LychrelBase6.stepFormN LychrelBase6.yForm0 t).fst.M         (LychrelBase6.compList6 (LychrelBase6.stepFormN LychrelBase6.xForm0 t).fst.M))       (And         (Eq (LychrelBase6.stepFormN LychrelBase6.yForm0 t).fst.h           (LychrelBase6.compDigit6 (LychrelBase6.stepFormN LychrelBase6.xForm0 t).fst.h))         (Eq (LychrelBase6.stepFormN LychrelBase6.yForm0 t).fst.l           (LychrelBase6.compDigit6 (LychrelBase6.stepFormN LychrelBase6.xForm0 t).fst.l)))",
+      "LychrelBase6.xForms_yForms_carry_signals": "And   (Eq (List.map (fun t => LychrelBase6.lowCarry (LychrelBase6.xForms13.getD t LychrelBase6.xForm0)) (List.range 12))     LychrelBase6.carrySignal01)   (And     (Eq (List.map (fun t => LychrelBase6.lowCarry (LychrelBase6.yForms13.getD t LychrelBase6.yForm0)) (List.range 12))       LychrelBase6.carrySignal10)     (And       (Eq         (List.map (fun t => LychrelBase6.highCarry (LychrelBase6.xForms13.getD t LychrelBase6.xForm0)) (List.range 12))         LychrelBase6.carrySignal10)       (And         (Eq           (List.map (fun t => LychrelBase6.highCarry (LychrelBase6.yForms13.getD t LychrelBase6.yForm0))             (List.range 12))           LychrelBase6.carrySignal01)         (And           (Eq             (List.map (fun t => LychrelBase6.topCarry (LychrelBase6.xForms13.getD t LychrelBase6.xForm0))               (List.range 12))             LychrelBase6.carrySignal01)           (Eq             (List.map (fun t => LychrelBase6.topCarry (LychrelBase6.yForms13.getD t LychrelBase6.yForm0))               (List.range 12))             LychrelBase6.carrySignal01)))))",
+      "LychrelBase6.stepFormN_carries_duality": "∀ {t : Nat},   instLTNat.lt t 12 →     And       (Eq (LychrelBase6.lowCarry (LychrelBase6.stepFormN LychrelBase6.yForm0 t).fst)         (instHSub.hSub 1 (LychrelBase6.lowCarry (LychrelBase6.stepFormN LychrelBase6.xForm0 t).fst)))       (And         (Eq (LychrelBase6.highCarry (LychrelBase6.stepFormN LychrelBase6.yForm0 t).fst)           (instHSub.hSub 1 (LychrelBase6.highCarry (LychrelBase6.stepFormN LychrelBase6.xForm0 t).fst)))         (Eq (LychrelBase6.topCarry (LychrelBase6.stepFormN LychrelBase6.yForm0 t).fst)           (LychrelBase6.topCarry (LychrelBase6.stepFormN LychrelBase6.xForm0 t).fst)))",
+      "LychrelBase6.sum_complement_div_mod": "∀ {B v : Nat},   instLENat.le 2 B →     instLTNat.lt v (instHMul.hMul 2 B) →       And         (Eq (instHDiv.hDiv (instHSub.hSub (instHSub.hSub (instHMul.hMul 2 B) 1) v) B)           (instHSub.hSub 1 (instHDiv.hDiv v B)))         (Eq (instHMod.hMod (instHSub.hSub (instHSub.hSub (instHMul.hMul 2 B) 1) v) B)           (instHSub.hSub (instHSub.hSub B 1) (instHMod.hMod v B)))",
+      "LychrelBase6.phiPhase_valid_and_involutive": "∀ {B : Nat},   instLENat.le 2 B →     ∀ (ovBit : Bool) {st : LychrelBase6.PhaseState},       LychrelBase6.ValidPhaseState B ovBit st →         And (LychrelBase6.ValidPhaseState B ovBit (LychrelBase6.phiPhase B ovBit st))           (Eq (LychrelBase6.phiPhase B ovBit (LychrelBase6.phiPhase B ovBit st)) st)",
+      "LychrelBase6.phiCol_valid_and_involutive": "∀ {B : Nat} {κ : Prod Nat Nat},   And (instLTNat.lt κ.fst B) (instLTNat.lt κ.snd B) →     And (And (instLTNat.lt (LychrelBase6.phiCol B κ).fst B) (instLTNat.lt (LychrelBase6.phiCol B κ).snd B))       (Eq (LychrelBase6.phiCol B (LychrelBase6.phiCol B κ)) κ)",
+      "LychrelBase6.phiState_valid_and_involutive": "∀ {B : Nat},   instLENat.le 2 B →     ∀ {ov : List Bool} {σ : List LychrelBase6.PhaseState},       LychrelBase6.ValidStateVec B ov σ →         And (LychrelBase6.ValidStateVec B ov (LychrelBase6.phiState B ov σ))           (Eq (LychrelBase6.phiState B ov (LychrelBase6.phiState B ov σ)) σ)",
+      "LychrelBase6.phiCenterNode_valid_and_involutive": "∀ {B : Nat},   instLENat.le 2 B →     ∀ {ov : List Bool} {nd : LychrelBase6.CenterNode},       LychrelBase6.ValidCenterNode B ov nd →         And (LychrelBase6.ValidCenterNode B ov (LychrelBase6.phiCenterNode B ov nd))           (Eq (LychrelBase6.phiCenterNode B ov (LychrelBase6.phiCenterNode B ov nd)) nd)",
+      "LychrelBase6.startCenterNode_phi": "∀ {B : Nat},   instLENat.le 2 B →     ∀ {ov : List Bool} {cin : List Nat},       Ne cin List.nil →         (∀ (c : Nat), List.instMembership.mem cin c → instLENat.le c 1) →           Eq (LychrelBase6.phiCenterNode B ov (LychrelBase6.startCenterNode B ov cin))             (LychrelBase6.startCenterNode B ov (List.map (fun x => instHSub.hSub 1 x) cin))",
+      "LychrelBase6.mem_fullColumn_bounds": "∀ {B a r lo hi : Nat},   instLENat.le 2 B →     instLENat.le a 1 →       instLTNat.lt lo B →         instLTNat.lt hi B →           ∀ {q : Prod Nat (Prod Nat (Prod Nat Nat))},             List.instMembership.mem (LychrelBase6.fullColumn B a r lo hi) q →               And (instLTNat.lt q.fst B)                 (And (instLENat.le q.snd.fst 1) (And (instLTNat.lt q.snd.snd.fst B) (instLENat.le q.snd.snd.snd 1)))",
+      "LychrelBase6.mem_fullColumn_phi_imp": "∀ {B a r lo hi : Nat},   instLENat.le 2 B →     instLENat.le a 1 →       instLENat.le r 1 →         instLTNat.lt lo B →           instLTNat.lt hi B →             ∀ {q : Prod Nat (Prod Nat (Prod Nat Nat))},               List.instMembership.mem (LychrelBase6.fullColumn B a r lo hi) q →                 List.instMembership.mem                   (LychrelBase6.fullColumn B (instHSub.hSub 1 a) (instHSub.hSub 1 r)                     (instHSub.hSub (instHSub.hSub B 1) lo) (instHSub.hSub (instHSub.hSub B 1) hi))                   (LychrelBase6.phiFullOut B q)",
+      "LychrelBase6.mem_fullColumn_phi": "∀ {B a r lo hi : Nat},   instLENat.le 2 B →     instLENat.le a 1 →       instLENat.le r 1 →         instLTNat.lt lo B →           instLTNat.lt hi B →             ∀ {q : Prod Nat (Prod Nat (Prod Nat Nat))},               And (instLTNat.lt q.fst B)                   (And (instLENat.le q.snd.fst 1) (And (instLTNat.lt q.snd.snd.fst B) (instLENat.le q.snd.snd.snd 1))) →                 Iff (List.instMembership.mem (LychrelBase6.fullColumn B a r lo hi) q)                   (List.instMembership.mem                     (LychrelBase6.fullColumn B (instHSub.hSub 1 a) (instHSub.hSub 1 r)                       (instHSub.hSub (instHSub.hSub B 1) lo) (instHSub.hSub (instHSub.hSub B 1) hi))                     (LychrelBase6.phiFullOut B q))",
+      "LychrelBase6.mem_advanceAux_valid": "∀ {B : Nat},   instLENat.le 2 B →     ∀ (ov : List Bool) (σ : List LychrelBase6.PhaseState) (lo hi : Nat),       LychrelBase6.ValidStateVec B ov σ →         instLTNat.lt lo B →           instLTNat.lt hi B →             ∀ (res : Prod (List LychrelBase6.PhaseState) (Prod Nat Nat)),               List.instMembership.mem (LychrelBase6.advanceAux B ov σ lo hi) res →                 And (LychrelBase6.ValidStateVec B ov res.fst)                   (And (instLTNat.lt res.snd.fst B) (instLTNat.lt res.snd.snd B))",
+      "LychrelBase6.mem_advanceAux_phi_imp": "∀ {B : Nat},   instLENat.le 2 B →     ∀ (ov : List Bool) (σ : List LychrelBase6.PhaseState) (lo hi : Nat),       LychrelBase6.ValidStateVec B ov σ →         instLTNat.lt lo B →           instLTNat.lt hi B →             ∀ (res : Prod (List LychrelBase6.PhaseState) (Prod Nat Nat)),               List.instMembership.mem (LychrelBase6.advanceAux B ov σ lo hi) res →                 List.instMembership.mem                   (LychrelBase6.advanceAux B ov (LychrelBase6.phiState B ov σ) (instHSub.hSub (instHSub.hSub B 1) lo)                     (instHSub.hSub (instHSub.hSub B 1) hi))                   { fst := LychrelBase6.phiState B ov res.fst, snd := LychrelBase6.phiCol B res.snd }",
+      "LychrelBase6.centerEdge_valid": "∀ {B : Nat},   instLENat.le 2 B →     ∀ {ov : List Bool} {nd nd' : LychrelBase6.CenterNode} {κ : Prod Nat Nat},       LychrelBase6.ValidCenterNode B ov nd →         LychrelBase6.centerEdge B ov nd κ nd' → LychrelBase6.ValidCenterNode B ov nd'",
+      "LychrelBase6.centerEdge_phi": "∀ {B : Nat},   instLENat.le 2 B →     ∀ {ov : List Bool} {nd nd' : LychrelBase6.CenterNode} {κ : Prod Nat Nat},       LychrelBase6.ValidCenterNode B ov nd →         LychrelBase6.ValidCenterNode B ov nd' →           And (instLTNat.lt κ.fst B) (instLTNat.lt κ.snd B) →             Iff (LychrelBase6.centerEdge B ov nd κ nd')               (LychrelBase6.centerEdge B ov (LychrelBase6.phiCenterNode B ov nd) (LychrelBase6.phiCol B κ)                 (LychrelBase6.phiCenterNode B ov nd'))",
+      "LychrelBase6.centerPath_phi": "∀ {B : Nat},   instLENat.le 2 B →     ∀ {ov : List Bool} {nd nd' : LychrelBase6.CenterNode} {cols : List (Prod Nat Nat)},       LychrelBase6.ValidCenterNode B ov nd →         LychrelBase6.ValidCenterNode B ov nd' →           (∀ (κ : Prod Nat Nat), List.instMembership.mem cols κ → And (instLTNat.lt κ.fst B) (instLTNat.lt κ.snd B)) →             Iff (LychrelBase6.CenterPath B ov nd cols nd')               (LychrelBase6.CenterPath B ov (LychrelBase6.phiCenterNode B ov nd) (List.map (LychrelBase6.phiCol B) cols)                 (LychrelBase6.phiCenterNode B ov nd'))",
+      "LychrelBase6.closes_phi": "∀ {B : Nat},   instLENat.le 2 B →     ∀ {ov : List Bool} {nd : LychrelBase6.CenterNode},       LychrelBase6.ValidCenterNode B ov nd →         ∀ (odd : Nat) {middle : Nat},           instLTNat.lt middle B →             Eq               (LychrelBase6.closes B ov (LychrelBase6.phiCenterNode B ov nd) odd                 (instHSub.hSub (instHSub.hSub B 1) middle))               (LychrelBase6.closes B ov nd odd middle)",
+      "LychrelBase6.rev6_pos": "∀ {n : Nat}, instLENat.le 1 n → instLTNat.lt 0 (LychrelBase6.rev6 n)",
+      "LychrelBase6.lt_revAdd6": "∀ {n : Nat}, instLENat.le 1 n → instLTNat.lt n (LychrelBase6.revAdd6 n)",
+      "LychrelBase6.revAdd6_iterate_pos": "∀ {n : Nat}, instLENat.le 1 n → ∀ (t : Nat), instLENat.le 1 (Nat.iterate LychrelBase6.revAdd6 t n)",
+      "LychrelBase6.revAdd6_iterate_strictMono": "∀ {n : Nat}, instLENat.le 1 n → StrictMono fun t => Nat.iterate LychrelBase6.revAdd6 t n",
+      "LychrelBase6.IsLychrel6.iterate": "∀ {n : Nat}, LychrelBase6.IsLychrel6 n → ∀ (t : Nat), LychrelBase6.IsLychrel6 (Nat.iterate LychrelBase6.revAdd6 t n)",
+      "LychrelBase6.digits6_xFam_length": "∀ (m : Nat), Eq (Nat.digits 6 (LychrelBase6.xFam m)).length (instHAdd.hAdd 110 (instHMul.hMul 2 m))",
+      "LychrelBase6.digits6_yFam_length": "∀ (m : Nat), Eq (Nat.digits 6 (LychrelBase6.yFam m)).length (instHAdd.hAdd 108 (instHMul.hMul 2 m))",
+      "LychrelBase6.xFam_pow_bounds": "∀ (m : Nat),   And (instLENat.le (instHPow.hPow 6 (instHAdd.hAdd 109 (instHMul.hMul 2 m))) (LychrelBase6.xFam m))     (instLTNat.lt (LychrelBase6.xFam m) (instHPow.hPow 6 (instHAdd.hAdd 110 (instHMul.hMul 2 m))))",
+      "LychrelBase6.yFam_pow_bounds": "∀ (m : Nat),   And (instLENat.le (instHPow.hPow 6 (instHAdd.hAdd 107 (instHMul.hMul 2 m))) (LychrelBase6.yFam m))     (instLTNat.lt (LychrelBase6.yFam m) (instHPow.hPow 6 (instHAdd.hAdd 108 (instHMul.hMul 2 m))))",
+      "LychrelBase6.xFam_pos": "∀ (m : Nat), instLENat.le 1 (LychrelBase6.xFam m)",
+      "LychrelBase6.yFam_pos": "∀ (m : Nat), instLENat.le 1 (LychrelBase6.yFam m)",
+      "LychrelBase6.xFam_iterate_twelve_mul": "∀ (m k : Nat),   Eq (Nat.iterate LychrelBase6.revAdd6 (instHMul.hMul 12 k) (LychrelBase6.xFam m))     (LychrelBase6.xFam (instHAdd.hAdd (instHMul.hMul 3 k) m))",
+      "LychrelBase6.yFam_iterate_twelve_mul": "∀ (m k : Nat),   Eq (Nat.iterate LychrelBase6.revAdd6 (instHMul.hMul 12 k) (LychrelBase6.yFam m))     (LychrelBase6.yFam (instHAdd.hAdd (instHMul.hMul 3 k) m))",
+      "LychrelBase6.xFam_eq_seed_iterate": "∀ (m : Nat),   Eq (LychrelBase6.xFam m)     (Nat.iterate LychrelBase6.revAdd6 (instHMul.hMul 12 (instHDiv.hDiv m 3)) (LychrelBase6.xFam (instHMod.hMod m 3)))",
+      "LychrelBase6.yFam_eq_seed_iterate": "∀ (m : Nat),   Eq (LychrelBase6.yFam m)     (Nat.iterate LychrelBase6.revAdd6 (instHMul.hMul 12 (instHDiv.hDiv m 3)) (LychrelBase6.yFam (instHMod.hMod m 3)))",
+      "LychrelBase6.xFam_iterate_lychrel": "∀ (m t : Nat), LychrelBase6.IsLychrel6 (Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.xFam m))",
+      "LychrelBase6.yFam_iterate_lychrel": "∀ (m t : Nat), LychrelBase6.IsLychrel6 (Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.yFam m))",
+      "LychrelBase6.xFam_iterate_lt12_eq_formVal": "∀ {m s : Nat},   instLENat.le 6 m →     instLTNat.lt s 12 →       Eq (Nat.iterate LychrelBase6.revAdd6 s (LychrelBase6.xFam m))         (LychrelBase6.formVal (LychrelBase6.xForms13.getD s LychrelBase6.xForm0) (instHSub.hSub m (instHDiv.hDiv s 2)))",
+      "LychrelBase6.yFam_iterate_lt12_eq_formVal": "∀ {m s : Nat},   instLENat.le 6 m →     instLTNat.lt s 12 →       Eq (Nat.iterate LychrelBase6.revAdd6 s (LychrelBase6.yFam m))         (LychrelBase6.formVal (LychrelBase6.yForms13.getD s LychrelBase6.yForm0) (instHSub.hSub m (instHDiv.hDiv s 2)))",
+      "LychrelBase6.digits6_iterate_xFam_length": "∀ (m t : Nat),   Eq (Nat.digits 6 (Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.xFam m))).length     (instHAdd.hAdd (instHAdd.hAdd 110 (instHMul.hMul 2 m)) (instHDiv.hDiv t 2))",
+      "LychrelBase6.digits6_iterate_yFam_length": "∀ (m t : Nat),   Eq (Nat.digits 6 (Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.yFam m))).length     (instHAdd.hAdd (instHAdd.hAdd 108 (instHMul.hMul 2 m)) (instHDiv.hDiv t 2))",
+      "LychrelBase6.iterate_xFam_pow_bounds": "∀ (m t : Nat),   And     (instLENat.le (instHPow.hPow 6 (instHAdd.hAdd (instHAdd.hAdd 109 (instHMul.hMul 2 m)) (instHDiv.hDiv t 2)))       (Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.xFam m)))     (instLTNat.lt (Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.xFam m))       (instHPow.hPow 6 (instHAdd.hAdd (instHAdd.hAdd 110 (instHMul.hMul 2 m)) (instHDiv.hDiv t 2))))",
+      "LychrelBase6.iterate_yFam_pow_bounds": "∀ (m t : Nat),   And     (instLENat.le (instHPow.hPow 6 (instHAdd.hAdd (instHAdd.hAdd 107 (instHMul.hMul 2 m)) (instHDiv.hDiv t 2)))       (Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.yFam m)))     (instLTNat.lt (Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.yFam m))       (instHPow.hPow 6 (instHAdd.hAdd (instHAdd.hAdd 108 (instHMul.hMul 2 m)) (instHDiv.hDiv t 2))))",
+      "LychrelBase6.xSeed_orbits_inj": "∀ {r₁ r₂ t₁ t₂ : Nat},   instLTNat.lt r₁ 3 →     instLTNat.lt r₂ 3 →       Eq (Nat.iterate LychrelBase6.revAdd6 t₁ (LychrelBase6.xFam r₁))           (Nat.iterate LychrelBase6.revAdd6 t₂ (LychrelBase6.xFam r₂)) →         And (Eq r₁ r₂) (Eq t₁ t₂)",
+      "LychrelBase6.ySeed_orbits_inj": "∀ {r₁ r₂ t₁ t₂ : Nat},   instLTNat.lt r₁ 3 →     instLTNat.lt r₂ 3 →       Eq (Nat.iterate LychrelBase6.revAdd6 t₁ (LychrelBase6.yFam r₁))           (Nat.iterate LychrelBase6.revAdd6 t₂ (LychrelBase6.yFam r₂)) →         And (Eq r₁ r₂) (Eq t₁ t₂)",
+      "LychrelBase6.xFam_orbit_ne_yFam_orbit": "∀ (m₁ m₂ t₁ t₂ : Nat),   Ne (Nat.iterate LychrelBase6.revAdd6 t₁ (LychrelBase6.xFam m₁))     (Nat.iterate LychrelBase6.revAdd6 t₂ (LychrelBase6.yFam m₂))",
+      "LychrelBase6.xSeed_trajectories_disjoint": "∀ {r₁ r₂ : Nat},   instLTNat.lt r₁ 3 →     instLTNat.lt r₂ 3 →       Ne r₁ r₂ →         Disjoint (Set.range fun t => Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.xFam r₁))           (Set.range fun t => Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.xFam r₂))",
+      "LychrelBase6.ySeed_trajectories_disjoint": "∀ {r₁ r₂ : Nat},   instLTNat.lt r₁ 3 →     instLTNat.lt r₂ 3 →       Ne r₁ r₂ →         Disjoint (Set.range fun t => Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.yFam r₁))           (Set.range fun t => Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.yFam r₂))",
+      "LychrelBase6.xFam_yFam_trajectories_disjoint": "∀ (m₁ m₂ : Nat),   Disjoint (Set.range fun t => Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.xFam m₁))     (Set.range fun t => Nat.iterate LychrelBase6.revAdd6 t (LychrelBase6.yFam m₂))",
+      "LychrelBase6.sixSeedMap_pos_and_lychrel": "∀ (p : Prod (Fin 6) Nat),   And (instLENat.le 1 (LychrelBase6.sixSeedMap p)) (LychrelBase6.IsLychrel6 (LychrelBase6.sixSeedMap p))",
+      "LychrelBase6.sixSeedMap_length_and_lt_pow": "∀ (p : Prod (Fin 6) Nat),   And     (Eq (Nat.digits 6 (LychrelBase6.sixSeedMap p)).length       (instHAdd.hAdd (LychrelBase6.sixSeedBaseLen p.fst) (instHDiv.hDiv p.snd 2)))     (instLTNat.lt (LychrelBase6.sixSeedMap p)       (instHPow.hPow 6 (instHAdd.hAdd (LychrelBase6.sixSeedBaseLen p.fst) (instHDiv.hDiv p.snd 2))))",
+      "LychrelBase6.sixSeedMap_injective": "Function.Injective LychrelBase6.sixSeedMap",
+      "LychrelBase6.mem_familyOrbitsFinset_properties": "∀ {D n : Nat},   SetLike.instMembership.mem (LychrelBase6.familyOrbitsFinset D) n →     And (instLENat.le 1 n) (And (instLTNat.lt n (instHPow.hPow 6 D)) (LychrelBase6.IsLychrel6 n))",
+      "LychrelBase6.familyOrbitsFinset_card": "∀ (D : Nat),   Eq (LychrelBase6.familyOrbitsFinset D).card     (instHAdd.hAdd       (instHAdd.hAdd         (instHAdd.hAdd           (instHAdd.hAdd (instHAdd.hAdd (LychrelBase6.seedCount D 110) (LychrelBase6.seedCount D 112))             (LychrelBase6.seedCount D 114))           (LychrelBase6.seedCount D 108))         (LychrelBase6.seedCount D 110))       (LychrelBase6.seedCount D 112))",
+      "LychrelBase6.familyOrbitsFinset_card_of_ge": "∀ {D : Nat}, instLENat.le 113 D → Eq (LychrelBase6.familyOrbitsFinset D).card (instHMul.hMul 12 (instHSub.hSub D 110))",
+      "LychrelBase6.familyOrbitsFinset_card_even": "∀ (N : Nat),   Eq (LychrelBase6.familyOrbitsFinset (instHAdd.hAdd 110 (instHMul.hMul 2 N))).card     (ite (Eq N 0) 10 (ite (Eq N 1) 26 (instHMul.hMul 24 N)))",
+      "LychrelBase6.familyOrbitsFinset_card_period": "∀ (k : Nat),   Eq (LychrelBase6.familyOrbitsFinset (instHAdd.hAdd 110 (instHMul.hMul 6 k))).card     (ite (Eq k 0) 10 (instHMul.hMul 72 k))",
+      "LychrelBase6.lychrel6_ncard_lt_pow_ge": "∀ {D : Nat},   instLENat.le 113 D →     instLENat.le (instHMul.hMul 12 (instHSub.hSub D 110))       (Set.ofPred fun n => And (instLTNat.lt n (instHPow.hPow 6 D)) (LychrelBase6.IsLychrel6 n)).ncard",
+      "LychrelBase6.lychrel6_ncard_le_pow_ge": "∀ {D : Nat},   instLENat.le 113 D →     instLENat.le (instHMul.hMul 12 (instHSub.hSub D 110))       (Set.ofPred fun n => And (instLENat.le n (instHPow.hPow 6 D)) (LychrelBase6.IsLychrel6 n)).ncard",
+      "LychrelBase6.lychrel6_ncard_le_pow_110_add_two_mul": "∀ (N : Nat),   instLENat.le (Nat.instMax.max 10 (instHMul.hMul 24 N))     (Set.ofPred fun n =>         And (instLENat.le n (instHPow.hPow 6 (instHAdd.hAdd 110 (instHMul.hMul 2 N))))           (LychrelBase6.IsLychrel6 n)).ncard",
+      "LychrelBase6.lychrel6_ncard_le_pow_110_add_six_mul": "∀ (k : Nat),   instLENat.le (Nat.instMax.max 10 (instHMul.hMul 72 k))     (Set.ofPred fun n =>         And (instLENat.le n (instHPow.hPow 6 (instHAdd.hAdd 110 (instHMul.hMul 6 k))))           (LychrelBase6.IsLychrel6 n)).ncard"
+    },
+    "trusted_definition_surface": [
+      "LychrelBase6.CenterNode (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.CenterNode.mk (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.CenterNode.β (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.CenterNode.σ (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.CenterPath (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.Form (LychrelBase6.CarryEngine)",
+      "LychrelBase6.Form.A (LychrelBase6.CarryEngine)",
+      "LychrelBase6.Form.M (LychrelBase6.CarryEngine)",
+      "LychrelBase6.Form.Z (LychrelBase6.CarryEngine)",
+      "LychrelBase6.Form.casesOn (LychrelBase6.CarryEngine)",
+      "LychrelBase6.Form.h (LychrelBase6.CarryEngine)",
+      "LychrelBase6.Form.l (LychrelBase6.CarryEngine)",
+      "LychrelBase6.Form.mk (LychrelBase6.CarryEngine)",
+      "LychrelBase6.Form.rec (LychrelBase6.CarryEngine)",
+      "LychrelBase6.IsLychrel6 (LychrelBase6.Defs)",
+      "LychrelBase6.IsPalindrome6 (LychrelBase6.Defs)",
+      "LychrelBase6.PhaseKind (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.PhaseKind.casesOn (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.PhaseKind.close (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.PhaseKind.ctorIdx (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.PhaseKind.full (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.PhaseKind.mid (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.PhaseKind.none (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.PhaseKind.rec (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.PhaseState (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.PhaseState.a (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.PhaseState.mk (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.PhaseState.p (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.PhaseState.r (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.ValidCenterNode (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.ValidForm (LychrelBase6.CarryEngine)",
+      "LychrelBase6.ValidLSB6 (LychrelBase6.Defs)",
+      "LychrelBase6.ValidMSB6 (LychrelBase6.Defs)",
+      "LychrelBase6.ValidPhaseState (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.ValidStateVec (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.addLSB6Aux (LychrelBase6.Defs)",
+      "LychrelBase6.addLSB6Aux._f (LychrelBase6.Defs)",
+      "LychrelBase6.addLSB6Aux._sparseCasesOn_1 (LychrelBase6.Defs)",
+      "LychrelBase6.addLSB6Aux._sparseCasesOn_2 (LychrelBase6.Defs)",
+      "LychrelBase6.addLSB6Aux.match_1 (LychrelBase6.Defs)",
+      "LychrelBase6.advanceAux (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.advanceAux._f (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.advanceAux.match_1 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.allValidBefore (LychrelBase6.CarryEngine)",
+      "LychrelBase6.allValidBefore._f (LychrelBase6.CarryEngine)",
+      "LychrelBase6.carrySignal01 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.carrySignal10 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.centerEdge (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.checkDirectCycle (LychrelBase6.CarryEngine)",
+      "LychrelBase6.checkDirectCycleAux (LychrelBase6.CarryEngine)",
+      "LychrelBase6.checkDirectCycleAux._f (LychrelBase6.CarryEngine)",
+      "LychrelBase6.checkDirectCycleAux.match_1 (LychrelBase6.CarryEngine)",
+      "LychrelBase6.checkSymbolicChain (LychrelBase6.CarryEngine)",
+      "LychrelBase6.checkSymbolicChain._f (LychrelBase6.CarryEngine)",
+      "LychrelBase6.checkSymbolicChain.match_1 (LychrelBase6.CarryEngine)",
+      "LychrelBase6.checkSymbolicPattern (LychrelBase6.CarryEngine)",
+      "LychrelBase6.checkSymbolicPattern._f (LychrelBase6.CarryEngine)",
+      "LychrelBase6.checkSymbolicPattern.match_1 (LychrelBase6.CarryEngine)",
+      "LychrelBase6.checkSymbolicPattern.match_3 (LychrelBase6.CarryEngine)",
+      "LychrelBase6.checkXp (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.checkXp._sparseCasesOn_1 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.checkXp._sparseCasesOn_6 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.checkXp.match_1 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.checkXp.match_4 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.checkXp.match_6 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.closes (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.closesLayer (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.closesLayer._f (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.closesLayer.match_1 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.closesPhase (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.closesPhase._f (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.closesPhase.match_1 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.closesPhase.match_3 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.closesPhase.match_5 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.closesPhase.match_7 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.compDigit6 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.compList6 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.evalForm (LychrelBase6.CarryEngine)",
+      "LychrelBase6.familyOrbitsFinset (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.finishMSB6 (LychrelBase6.Defs)",
+      "LychrelBase6.finishMSB6.match_1 (LychrelBase6.Defs)",
+      "LychrelBase6.finishStepForm (LychrelBase6.CarryEngine)",
+      "LychrelBase6.finishStepForm.match_1 (LychrelBase6.CarryEngine)",
+      "LychrelBase6.formVal (LychrelBase6.CarryEngine)",
+      "LychrelBase6.fullColumn (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.highCarry (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.instDecidableEqForm (LychrelBase6.CarryEngine)",
+      "LychrelBase6.instDecidableEqForm.decEq (LychrelBase6.CarryEngine)",
+      "LychrelBase6.instDecidableEqForm.decEq._proof_1 (LychrelBase6.CarryEngine)",
+      "LychrelBase6.instDecidableEqForm.decEq._proof_3 (LychrelBase6.CarryEngine)",
+      "LychrelBase6.instDecidableEqForm.decEq._proof_4 (LychrelBase6.CarryEngine)",
+      "LychrelBase6.instDecidableEqForm.decEq._proof_5 (LychrelBase6.CarryEngine)",
+      "LychrelBase6.instDecidableEqForm.decEq._proof_6 (LychrelBase6.CarryEngine)",
+      "LychrelBase6.instDecidableEqForm.decEq._proof_7 (LychrelBase6.CarryEngine)",
+      "LychrelBase6.instDecidableEqForm.decEq.match_1 (LychrelBase6.CarryEngine)",
+      "LychrelBase6.instDecidableEqPhaseKind (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.instDecidableEqPhaseKind._proof_1 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.instDecidableEqPhaseKind._proof_2 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.lowCarry (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.ofDigits6MSB (LychrelBase6.Defs)",
+      "LychrelBase6.orbitPairsFinset (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.orbitPairsFinset._proof_1 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.overflowPattern12 (LychrelBase6.Families)",
+      "LychrelBase6.phaseKind (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.phiCenterNode (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.phiCol (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.phiFullOut (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.phiPhase (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.phiState (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.regroupTarget63 (LychrelBase6.Families)",
+      "LychrelBase6.rev6 (LychrelBase6.Defs)",
+      "LychrelBase6.revAdd6 (LychrelBase6.Defs)",
+      "LychrelBase6.revAddMSB6 (LychrelBase6.Defs)",
+      "LychrelBase6.runColumn (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.runState (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.seedCount (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.sixSeed (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.sixSeed.match_1 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.sixSeedBaseLen (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.sixSeedMap (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.startCenterNode (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.stepForm (LychrelBase6.CarryEngine)",
+      "LychrelBase6.stepForm.match_1 (LychrelBase6.CarryEngine)",
+      "LychrelBase6.stepFormN (LychrelBase6.CarryEngine)",
+      "LychrelBase6.stepFormN._f (LychrelBase6.CarryEngine)",
+      "LychrelBase6.topCarry (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.validFormBool (LychrelBase6.CarryEngine)",
+      "LychrelBase6.xChain (LychrelBase6.Families)",
+      "LychrelBase6.xChain_yChain_center_duality._proof_1 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.xChain_yChain_center_duality._proof_2 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.xFam (LychrelBase6.Families)",
+      "LychrelBase6.xForm0 (LychrelBase6.Families)",
+      "LychrelBase6.xForms13 (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.yChain (LychrelBase6.Families)",
+      "LychrelBase6.yFam (LychrelBase6.Families)",
+      "LychrelBase6.yForm0 (LychrelBase6.Families)",
+      "LychrelBase6.yForms13 (LychrelBase6.DualityAndCounting)"
+    ],
+    "custom_definition_count": 137,
+    "spec_comparator_checked": 89,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "LychrelBase6.infinite_lychrel6": "{n : ℕ | LychrelBase6.IsLychrel6 n}.Infinite",
+      "LychrelBase6.xValue_lychrel": "∀ (m : ℕ), LychrelBase6.IsLychrel6 (LychrelBase6.xValue m)",
+      "LychrelBase6.xValue_step12": "∀ (m : ℕ), LychrelBase6.revAdd6^[12] (LychrelBase6.xValue m) = LychrelBase6.xValue (m + 3)",
+      "LychrelBase6.xValue_strictMono": "StrictMono LychrelBase6.xValue",
+      "LychrelBase6.xValue_zero_eq": "LychrelBase6.xValue 0 = 10597199767879923759424316990930862796672101123713351165673551415976972661719017382131",
+      "LychrelBase6.yValue_lychrel": "∀ (m : ℕ), LychrelBase6.IsLychrel6 (LychrelBase6.yValue m)",
+      "LychrelBase6.yValue_step12": "∀ (m : ℕ), LychrelBase6.revAdd6^[12] (LychrelBase6.yValue m) = LychrelBase6.yValue (m + 3)",
+      "LychrelBase6.yValue_strictMono": "StrictMono LychrelBase6.yValue",
+      "LychrelBase6.yValue_zero_eq": "LychrelBase6.yValue 0 = 293400065643122906317218502532643307621072769521307830691373332756338351497087823275",
+      "LychrelBase6.xValue_disjoint_yValue": "∀ (m n : ℕ), LychrelBase6.xValue m ≠ LychrelBase6.yValue n",
+      "LychrelBase6.xFam_cycle_and_no_pal": "∀ (m : ℕ), LychrelBase6.revAdd6^[12] (LychrelBase6.xFam m) = LychrelBase6.xFam (m + 3) ∧ ∀ t < 12, ¬LychrelBase6.IsPalindrome6 (LychrelBase6.revAdd6^[t] (LychrelBase6.xFam m))",
+      "LychrelBase6.yFam_cycle_and_no_pal": "∀ (m : ℕ), LychrelBase6.revAdd6^[12] (LychrelBase6.yFam m) = LychrelBase6.yFam (m + 3) ∧ ∀ t < 12, ¬LychrelBase6.IsPalindrome6 (LychrelBase6.revAdd6^[t] (LychrelBase6.yFam m))",
+      "LychrelBase6.sixSeedMap_pos_and_lychrel": "∀ (p : Fin 6 × ℕ), 1 ≤ LychrelBase6.sixSeedMap p ∧ LychrelBase6.IsLychrel6 (LychrelBase6.sixSeedMap p)",
+      "LychrelBase6.stepForm_sound": "∀ {F : LychrelBase6.Form}, LychrelBase6.ValidForm F → ∀ (k : ℕ), ((LychrelBase6.stepForm F).2 = true → 1 ≤ k) → LychrelBase6.revAdd6 (LychrelBase6.formVal F k) = LychrelBase6.formVal (LychrelBase6.stepForm F).1 (if (LychrelBase6.stepForm F).2 = true then k - 1 else k)",
+      "LychrelBase6.stepFormN_xForm0_yForm0_duality": "∀ {t : ℕ}, t ≤ 12 → (LychrelBase6.stepFormN LychrelBase6.yForm0 t).1.M = LychrelBase6.compList6 (LychrelBase6.stepFormN LychrelBase6.xForm0 t).1.M ∧ (LychrelBase6.stepFormN LychrelBase6.yForm0 t).1.h = LychrelBase6.compDigit6 (LychrelBase6.stepFormN LychrelBase6.xForm0 t).1.h ∧ (LychrelBase6.stepFormN LychrelBase6.yForm0 t).1.l = LychrelBase6.compDigit6 (LychrelBase6.stepFormN LychrelBase6.xForm0 t).1.l",
+      "LychrelBase6.stepFormN_xForm0_yForm0_overflows": "∀ {t : ℕ}, t ≤ 12 → (LychrelBase6.stepFormN LychrelBase6.xForm0 t).2 = t / 2 ∧ (LychrelBase6.stepFormN LychrelBase6.yForm0 t).2 = t / 2",
+      "LychrelBase6.centerPath_phi": "∀ {B : ℕ}, 2 ≤ B → ∀ {ov : List Bool} {nd nd' : LychrelBase6.CenterNode} {cols : List (ℕ × ℕ)}, LychrelBase6.ValidCenterNode B ov nd → LychrelBase6.ValidCenterNode B ov nd' → (∀ κ ∈ cols, κ.1 < B ∧ κ.2 < B) → (LychrelBase6.CenterPath B ov nd cols nd' ↔ LychrelBase6.CenterPath B ov (LychrelBase6.phiCenterNode B ov nd) (List.map (LychrelBase6.phiCol B) cols) (LychrelBase6.phiCenterNode B ov nd'))",
+      "LychrelBase6.sixSeedMap_injective": "Function.Injective LychrelBase6.sixSeedMap",
+      "LychrelBase6.mem_familyOrbitsFinset_iff": "∀ {D n : ℕ}, n ∈ LychrelBase6.familyOrbitsFinset D ↔ n < 6 ^ D ∧ ∃ (p : Fin 6 × ℕ), LychrelBase6.sixSeedMap p = n",
+      "LychrelBase6.familyOrbitsFinset_card_of_ge": "∀ {D : ℕ}, 113 ≤ D → (LychrelBase6.familyOrbitsFinset D).card = 12 * (D - 110)",
+      "LychrelBase6.lychrel6_ncard_lt_pow_ge": "∀ {D : ℕ}, 113 ≤ D → 12 * (D - 110) ≤ {n : ℕ | n < 6 ^ D ∧ LychrelBase6.IsLychrel6 n}.ncard"
+    },
+    "statement_sha256": {
+      "LychrelBase6.infinite_lychrel6": "454bd85edb402e8d3f20b0bcaeec37012438c68e7c70c9b0a0dbccf100dbc031",
+      "LychrelBase6.xValue_lychrel": "bcdce53c4b25b8010acbe5243ddf150bad37e1e82070f7e9d9e31977e4a9cf52",
+      "LychrelBase6.xValue_step12": "bd99f4360bfdfe452e435c31b7b8d71ce4c3c5089aa6cd6de004e7b6261455f6",
+      "LychrelBase6.xValue_strictMono": "9a520454ed4ded499b3fcfa2488849d098c381243e67472b9b62c698671f9532",
+      "LychrelBase6.xValue_zero_eq": "47f9e52955aaa66cc60863731f7ac1b4904576b0f52b6ba510829eb5c28ac818",
+      "LychrelBase6.yValue_lychrel": "385513efbabd9b92557bbc735e13fe7a6713dd0a7090f5148e4851e0b6c17cf6",
+      "LychrelBase6.yValue_step12": "6c8fecddf3623fed5a99fa6b072ada8d069b98be72b4f711be0235d0e9ac79ac",
+      "LychrelBase6.yValue_strictMono": "fb7227df55571eeee3192c91427b91379811d844c3c9d4c4e0aec5441029ece3",
+      "LychrelBase6.yValue_zero_eq": "c0dd324f04db6b05f9bd419edc2ec619a32eaa6edd1f9b782020cc0cb4481196",
+      "LychrelBase6.xValue_disjoint_yValue": "591bf189233316830d43868c8b5866528690d07fc930d51a128b6ae8bb320fef",
+      "LychrelBase6.xFam_cycle_and_no_pal": "60c02665eed767a2af6aeac534a83edd40aa40c75be65c6b24e31d8680a0cee9",
+      "LychrelBase6.yFam_cycle_and_no_pal": "37d58b7e450c55b112b7bfd72b9794013bd3fa023f6a1e9e6e0010b53f125b99",
+      "LychrelBase6.sixSeedMap_pos_and_lychrel": "501e31be4addc557aae3ff42baf9e23a1b2054409fae1411350491927a4588a0",
+      "LychrelBase6.stepForm_sound": "028475ea29326cd7f235f3331e7dd751fdfeed91e0aea5a0a042a0fc582b1325",
+      "LychrelBase6.stepFormN_xForm0_yForm0_duality": "acca9029da1a3faadd713951fc89ac6b9d0555e3d4bd8c4557e70c08e44c9973",
+      "LychrelBase6.stepFormN_xForm0_yForm0_overflows": "16a067319306cb56379b8d9eb0e69c7ffc9c9c050dd307f3c1a473485c6b8345",
+      "LychrelBase6.centerPath_phi": "1737411204ec37728fb0e2b498cf79defd031fd2246af1cf080916ec59daa2bf",
+      "LychrelBase6.sixSeedMap_injective": "50310ca24de7d9ed75948fb6c98b14d9ff7ce1635d01133c758cf674d743e575",
+      "LychrelBase6.mem_familyOrbitsFinset_iff": "93be7d6932a85fad95790e0789c0d1c648d1780fe7408016aacf03a255d295a3",
+      "LychrelBase6.familyOrbitsFinset_card_of_ge": "4f5d0c8e91272df5262b5df37e66021534e6311ba424684cbf0fd37209475697",
+      "LychrelBase6.lychrel6_ncard_lt_pow_ge": "36ed0bcd81e9fcf3945ac018dcac1bff1991210b120849e0748c7a82e126d325"
+    },
+    "binders": {
+      "LychrelBase6.infinite_lychrel6": 0,
+      "LychrelBase6.xValue_lychrel": 2,
+      "LychrelBase6.xValue_step12": 1,
+      "LychrelBase6.xValue_strictMono": 0,
+      "LychrelBase6.xValue_zero_eq": 0,
+      "LychrelBase6.yValue_lychrel": 2,
+      "LychrelBase6.yValue_step12": 1,
+      "LychrelBase6.yValue_strictMono": 0,
+      "LychrelBase6.yValue_zero_eq": 0,
+      "LychrelBase6.xValue_disjoint_yValue": 2,
+      "LychrelBase6.xFam_cycle_and_no_pal": 1,
+      "LychrelBase6.yFam_cycle_and_no_pal": 1,
+      "LychrelBase6.sixSeedMap_pos_and_lychrel": 1,
+      "LychrelBase6.stepForm_sound": 4,
+      "LychrelBase6.stepFormN_xForm0_yForm0_duality": 2,
+      "LychrelBase6.stepFormN_xForm0_yForm0_overflows": 2,
+      "LychrelBase6.centerPath_phi": 9,
+      "LychrelBase6.sixSeedMap_injective": 0,
+      "LychrelBase6.mem_familyOrbitsFinset_iff": 2,
+      "LychrelBase6.familyOrbitsFinset_card_of_ge": 2,
+      "LychrelBase6.lychrel6_ncard_lt_pow_ge": 2
+    },
+    "nonvacuity": {
+      "LychrelBase6.infinite_lychrel6": "True",
+      "LychrelBase6.xValue_lychrel": "∃ (m : ℕ) (j : ℕ), True",
+      "LychrelBase6.xValue_step12": "∃ (m : ℕ), True",
+      "LychrelBase6.xValue_strictMono": "True",
+      "LychrelBase6.xValue_zero_eq": "True",
+      "LychrelBase6.yValue_lychrel": "∃ (m : ℕ) (j : ℕ), True",
+      "LychrelBase6.yValue_step12": "∃ (m : ℕ), True",
+      "LychrelBase6.yValue_strictMono": "True",
+      "LychrelBase6.yValue_zero_eq": "True",
+      "LychrelBase6.xValue_disjoint_yValue": "∃ (m : ℕ) (n : ℕ), True",
+      "LychrelBase6.xFam_cycle_and_no_pal": "∃ (m : ℕ), True",
+      "LychrelBase6.yFam_cycle_and_no_pal": "∃ (m : ℕ), True",
+      "LychrelBase6.sixSeedMap_pos_and_lychrel": "∃ (p : Fin 6 × ℕ), True",
+      "LychrelBase6.stepForm_sound": "∃ (F : LychrelBase6.Form) (_ : LychrelBase6.ValidForm F) (k : ℕ) (_ : (LychrelBase6.stepForm F).2 = true → 1 ≤ k), True",
+      "LychrelBase6.stepFormN_xForm0_yForm0_duality": "∃ (t : ℕ) (_ : t ≤ 12), True",
+      "LychrelBase6.stepFormN_xForm0_yForm0_overflows": "∃ (t : ℕ) (_ : t ≤ 12), True",
+      "LychrelBase6.centerPath_phi": "∃ (B : ℕ) (_ : 2 ≤ B) (ov : List Bool) (nd : LychrelBase6.CenterNode) (nd' : LychrelBase6.CenterNode) (cols : List (ℕ × ℕ)) (_ : LychrelBase6.ValidCenterNode B ov nd) (_ : LychrelBase6.ValidCenterNode B ov nd') (_ : ∀ κ ∈ cols, κ.1 < B ∧ κ.2 < B), True",
+      "LychrelBase6.sixSeedMap_injective": "True",
+      "LychrelBase6.mem_familyOrbitsFinset_iff": "∃ (D : ℕ) (n : ℕ), True",
+      "LychrelBase6.familyOrbitsFinset_card_of_ge": "∃ (D : ℕ) (_ : 113 ≤ D), True",
+      "LychrelBase6.lychrel6_ncard_lt_pow_ge": "∃ (D : ℕ) (_ : 113 ≤ D), True"
+    },
+    "witnesses": {
+      "LychrelBase6.centerPath_phi": [
+        "LychrelBase6Sanity.nonvac_centerPath_phi"
+      ],
+      "LychrelBase6.familyOrbitsFinset_card_of_ge": [
+        "LychrelBase6Sanity.nonvac_ge_113"
+      ],
+      "LychrelBase6.infinite_lychrel6": [],
+      "LychrelBase6.lychrel6_ncard_lt_pow_ge": [
+        "LychrelBase6Sanity.nonvac_ge_113"
+      ],
+      "LychrelBase6.mem_familyOrbitsFinset_iff": [
+        "LychrelBase6Sanity.nonvac_two_nat"
+      ],
+      "LychrelBase6.sixSeedMap_injective": [],
+      "LychrelBase6.sixSeedMap_pos_and_lychrel": [
+        "LychrelBase6Sanity.nonvac_seed_pair"
+      ],
+      "LychrelBase6.stepFormN_xForm0_yForm0_duality": [
+        "LychrelBase6Sanity.nonvac_le_12"
+      ],
+      "LychrelBase6.stepFormN_xForm0_yForm0_overflows": [
+        "LychrelBase6Sanity.nonvac_le_12"
+      ],
+      "LychrelBase6.stepForm_sound": [
+        "LychrelBase6Sanity.nonvac_stepForm_sound"
+      ],
+      "LychrelBase6.xFam_cycle_and_no_pal": [
+        "LychrelBase6Sanity.nonvac_nat"
+      ],
+      "LychrelBase6.xValue_disjoint_yValue": [
+        "LychrelBase6Sanity.nonvac_two_nat"
+      ],
+      "LychrelBase6.xValue_lychrel": [
+        "LychrelBase6Sanity.nonvac_two_nat"
+      ],
+      "LychrelBase6.xValue_step12": [
+        "LychrelBase6Sanity.nonvac_nat"
+      ],
+      "LychrelBase6.xValue_strictMono": [],
+      "LychrelBase6.xValue_zero_eq": [],
+      "LychrelBase6.yFam_cycle_and_no_pal": [
+        "LychrelBase6Sanity.nonvac_nat"
+      ],
+      "LychrelBase6.yValue_lychrel": [
+        "LychrelBase6Sanity.nonvac_two_nat"
+      ],
+      "LychrelBase6.yValue_step12": [
+        "LychrelBase6Sanity.nonvac_nat"
+      ],
+      "LychrelBase6.yValue_strictMono": [],
+      "LychrelBase6.yValue_zero_eq": []
+    },
+    "surface": [
+      "LychrelBase6.IsLychrel6",
+      "LychrelBase6.revAdd6",
+      "LychrelBase6.rev6",
+      "LychrelBase6.IsPalindrome6",
+      "LychrelBase6.xValue",
+      "LychrelBase6.xDigits",
+      "LychrelBase6.yValue",
+      "LychrelBase6.yDigits",
+      "LychrelBase6.xFam",
+      "LychrelBase6.xForm0",
+      "LychrelBase6.Form.mk",
+      "LychrelBase6.Form",
+      "LychrelBase6.formVal",
+      "LychrelBase6.evalForm",
+      "LychrelBase6.ofDigits6MSB",
+      "LychrelBase6.yFam",
+      "LychrelBase6.yForm0",
+      "LychrelBase6.sixSeedMap",
+      "LychrelBase6.sixSeed",
+      "LychrelBase6.stepForm",
+      "LychrelBase6.finishStepForm",
+      "LychrelBase6.addLSB6Aux",
+      "LychrelBase6.ValidForm",
+      "LychrelBase6.compDigit6",
+      "LychrelBase6.compList6",
+      "LychrelBase6.stepFormN",
+      "LychrelBase6.phiCol",
+      "LychrelBase6.phiCenterNode",
+      "LychrelBase6.CenterNode",
+      "LychrelBase6.CenterNode.mk",
+      "LychrelBase6.PhaseState",
+      "LychrelBase6.PhaseState.mk",
+      "LychrelBase6.phiState",
+      "LychrelBase6.phiPhase",
+      "LychrelBase6.CenterPath",
+      "LychrelBase6.CenterPath.cons",
+      "LychrelBase6.centerEdge",
+      "LychrelBase6.advanceAux",
+      "LychrelBase6.fullColumn",
+      "LychrelBase6.CenterPath.nil",
+      "LychrelBase6.ValidCenterNode",
+      "LychrelBase6.ValidStateVec",
+      "LychrelBase6.ValidPhaseState",
+      "LychrelBase6.familyOrbitsFinset",
+      "LychrelBase6.orbitPairsFinset",
+      "LychrelBase6.sixSeedBaseLen",
+      "LychrelBase6.seedCount"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "LychrelBase6.compDigit6",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "LychrelBase6.familyOrbitsFinset_card_of_ge",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "LychrelBase6.fullColumn",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "LychrelBase6.fullColumn",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "LychrelBase6.lychrel6_ncard_lt_pow_ge",
+        "details": [
+          "Set.ncard"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "LychrelBase6.lychrel6_ncard_lt_pow_ge",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "LychrelBase6.phiCol",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "LychrelBase6.phiPhase",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "LychrelBase6.seedCount",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "LychrelBase6.stepFormN_xForm0_yForm0_overflows",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "LychrelBase6.stepForm_sound",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.Form.h",
+          "LychrelBase6.xForm0"
+        ],
+        "name": "LychrelBase6Sanity.xForm0_pos",
+        "statement": "LychrelBase6.xForm0.h = 5"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.PhaseState",
+          "LychrelBase6.advanceAux"
+        ],
+        "name": "LychrelBase6.advanceAux.eq_1",
+        "statement": "∀ (B x x_1 : ℕ), LychrelBase6.advanceAux B [] [] x x_1 = [([], x, x_1)]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.rev6"
+        ],
+        "name": "LychrelBase6Sanity.rev6_neg",
+        "statement": "LychrelBase6.rev6 13 ≠ 13"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.yFam",
+          "LychrelBase6.yValue"
+        ],
+        "name": "LychrelBase6Sanity.yFam_pos",
+        "statement": "LychrelBase6.yFam 0 = LychrelBase6.yValue 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.PhaseState",
+          "LychrelBase6.advanceAux"
+        ],
+        "name": "LychrelBase6Sanity.advanceAux_pos",
+        "statement": "LychrelBase6.advanceAux 6 [] [] 1 2 = [([], 1, 2)]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.IsPalindrome6"
+        ],
+        "name": "LychrelBase6Sanity.isPalindrome6_neg",
+        "statement": "¬LychrelBase6.IsPalindrome6 13"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.ValidForm",
+          "LychrelBase6.Form.mk"
+        ],
+        "name": "LychrelBase6Sanity.validForm_neg",
+        "statement": "¬LychrelBase6.ValidForm { A := [], h := 5, M := [], l := 0, Z := [] }"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.sixSeed",
+          "LychrelBase6Sanity.sixSeed_pos._proof_1"
+        ],
+        "name": "LychrelBase6Sanity.sixSeed_neg",
+        "statement": "LychrelBase6.sixSeed ⟨0, LychrelBase6Sanity.sixSeed_pos._proof_1⟩ ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.evalForm",
+          "LychrelBase6Sanity.sampleForm"
+        ],
+        "name": "LychrelBase6Sanity.evalForm_neg",
+        "statement": "LychrelBase6.evalForm LychrelBase6Sanity.sampleForm 1 ≠ []"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.xValue"
+        ],
+        "name": "LychrelBase6Sanity.xValue_neg",
+        "statement": "LychrelBase6.xValue 0 ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.compDigit6"
+        ],
+        "name": "LychrelBase6Sanity.compDigit6_neg",
+        "statement": "LychrelBase6.compDigit6 2 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.xValue"
+        ],
+        "name": "LychrelBase6Sanity.xValue_pos",
+        "statement": "LychrelBase6.xValue 0 = 10597199767879923759424316990930862796672101123713351165673551415976972661719017382131"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.yValue"
+        ],
+        "name": "LychrelBase6Sanity.yValue_pos",
+        "statement": "LychrelBase6.yValue 0 = 293400065643122906317218502532643307621072769521307830691373332756338351497087823275"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "LychrelBase6Sanity.nonvac_nat",
+        "statement": "∃ (x : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.familyOrbitsFinset",
+          "LychrelBase6.xFam"
+        ],
+        "name": "LychrelBase6Sanity.familyOrbitsFinset_pos",
+        "statement": "LychrelBase6.xFam 0 ∈ LychrelBase6.familyOrbitsFinset 113"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.fullColumn"
+        ],
+        "name": "LychrelBase6Sanity.fullColumn_neg",
+        "statement": "LychrelBase6.fullColumn 6 0 0 1 1 ≠ []"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.ofDigits6MSB"
+        ],
+        "name": "LychrelBase6Sanity.ofDigits6MSB_pos",
+        "statement": "LychrelBase6.ofDigits6MSB [2, 1] = 13"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.Form",
+          "LychrelBase6Sanity.sampleForm",
+          "LychrelBase6.Form.mk"
+        ],
+        "name": "LychrelBase6Sanity.sampleForm.eq_1",
+        "statement": "LychrelBase6Sanity.sampleForm = { A := [1], h := 5, M := [0], l := 0, Z := [1] }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.ValidForm",
+          "LychrelBase6Sanity.sampleForm"
+        ],
+        "name": "LychrelBase6Sanity.validForm_pos",
+        "statement": "LychrelBase6.ValidForm LychrelBase6Sanity.sampleForm"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.sixSeedBaseLen",
+          "LychrelBase6Sanity.sixSeed_pos._proof_1"
+        ],
+        "name": "LychrelBase6Sanity.sixSeedBaseLen_neg",
+        "statement": "LychrelBase6.sixSeedBaseLen ⟨0, LychrelBase6Sanity.sixSeed_pos._proof_1⟩ ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "LychrelBase6Sanity.nonvac_le_12",
+        "statement": "∃ (t : ℕ) (_ : t ≤ 12), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.revAdd6"
+        ],
+        "name": "LychrelBase6Sanity.revAdd6_pos",
+        "statement": "LychrelBase6.revAdd6 13 = 21"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.Form.h",
+          "LychrelBase6.yForm0"
+        ],
+        "name": "LychrelBase6Sanity.yForm0_neg",
+        "statement": "LychrelBase6.yForm0.h ≠ 5"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.phiCol"
+        ],
+        "name": "LychrelBase6Sanity.phiCol_pos",
+        "statement": "LychrelBase6.phiCol 6 (1, 2) = (4, 3)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.PhaseState",
+          "LychrelBase6.phiPhase",
+          "LychrelBase6.PhaseState.mk"
+        ],
+        "name": "LychrelBase6Sanity.phiPhase_neg",
+        "statement": "LychrelBase6.phiPhase 6 false { a := 0, r := 0, p := 0 } ≠ { a := 0, r := 0, p := 0 }"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.compList6"
+        ],
+        "name": "LychrelBase6Sanity.compList6_neg",
+        "statement": "LychrelBase6.compList6 [1, 5] ≠ []"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.Form.h",
+          "LychrelBase6.yForm0"
+        ],
+        "name": "LychrelBase6Sanity.yForm0_pos",
+        "statement": "LychrelBase6.yForm0.h = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.orbitPairsFinset",
+          "LychrelBase6Sanity.sixSeed_pos._proof_1"
+        ],
+        "name": "LychrelBase6Sanity.orbitPairsFinset_neg",
+        "statement": "(⟨0, LychrelBase6Sanity.sixSeed_pos._proof_1⟩, 0) ∉ LychrelBase6.orbitPairsFinset 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.PhaseState",
+          "LychrelBase6.phiPhase",
+          "LychrelBase6.PhaseState.mk"
+        ],
+        "name": "LychrelBase6Sanity.phiPhase_pos",
+        "statement": "LychrelBase6.phiPhase 6 false { a := 0, r := 0, p := 0 } = { a := 1, r := 1, p := 0 }"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.yDigits"
+        ],
+        "name": "LychrelBase6Sanity.yDigits_neg",
+        "statement": "(LychrelBase6.yDigits 0).length ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.IsPalindrome6"
+        ],
+        "name": "LychrelBase6Sanity.isPalindrome6_pos",
+        "statement": "LychrelBase6.IsPalindrome6 7"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.Form.h",
+          "LychrelBase6.xForm0"
+        ],
+        "name": "LychrelBase6Sanity.xForm0_neg",
+        "statement": "LychrelBase6.xForm0.h ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.phiCol"
+        ],
+        "name": "LychrelBase6Sanity.phiCol_neg",
+        "statement": "LychrelBase6.phiCol 6 (1, 2) ≠ (1, 2)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.Form",
+          "LychrelBase6.finishStepForm",
+          "LychrelBase6Sanity.sampleForm"
+        ],
+        "name": "LychrelBase6Sanity.finishStepForm_pos",
+        "statement": "LychrelBase6.finishStepForm [1] [0] [1] 5 0 0 = (LychrelBase6Sanity.sampleForm, false)"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.xFam"
+        ],
+        "name": "LychrelBase6Sanity.xFam_neg",
+        "statement": "LychrelBase6.xFam 0 ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.ValidStateVec",
+          "LychrelBase6.PhaseState"
+        ],
+        "name": "LychrelBase6Sanity.validStateVec_pos",
+        "statement": "LychrelBase6.ValidStateVec 6 [] []"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.formVal",
+          "LychrelBase6Sanity.sampleForm"
+        ],
+        "name": "LychrelBase6Sanity.formVal_neg",
+        "statement": "LychrelBase6.formVal LychrelBase6Sanity.sampleForm 0 ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.xDigits"
+        ],
+        "name": "LychrelBase6Sanity.xDigits_pos",
+        "statement": "(LychrelBase6.xDigits 0).length = 110"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.compDigit6"
+        ],
+        "name": "LychrelBase6Sanity.compDigit6_pos",
+        "statement": "LychrelBase6.compDigit6 2 = 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.PhaseState",
+          "LychrelBase6.phiState",
+          "LychrelBase6.PhaseState.mk"
+        ],
+        "name": "LychrelBase6Sanity.phiState_pos",
+        "statement": "LychrelBase6.phiState 6 [false] [{ a := 0, r := 0, p := 0 }] = [{ a := 1, r := 1, p := 0 }]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.CenterNode",
+          "LychrelBase6.phiCenterNode",
+          "LychrelBase6.CenterNode.mk",
+          "LychrelBase6.PhaseState"
+        ],
+        "name": "LychrelBase6Sanity.phiCenterNode_pos",
+        "statement": "LychrelBase6.phiCenterNode 6 [] { σ := [], β := [(1, 2)] } = { σ := [], β := [(4, 3)] }"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.ValidPhaseState",
+          "LychrelBase6.PhaseState.mk"
+        ],
+        "name": "LychrelBase6Sanity.validPhaseState_neg",
+        "statement": "¬LychrelBase6.ValidPhaseState 6 false { a := 2, r := 0, p := 0 }"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.PhaseState",
+          "LychrelBase6.advanceAux"
+        ],
+        "name": "LychrelBase6.advanceAux.eq_3",
+        "statement": "∀ (B x x_1 : ℕ) (head : LychrelBase6.PhaseState) (tail : List LychrelBase6.PhaseState), LychrelBase6.advanceAux B [] (head :: tail) x x_1 = []"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.ValidPhaseState",
+          "LychrelBase6.PhaseState.mk"
+        ],
+        "name": "LychrelBase6Sanity.validPhaseState_pos",
+        "statement": "LychrelBase6.ValidPhaseState 6 false { a := 0, r := 0, p := 0 }"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.Form",
+          "LychrelBase6.stepForm",
+          "LychrelBase6Sanity.sampleForm"
+        ],
+        "name": "LychrelBase6Sanity.stepForm_pos",
+        "statement": "(LychrelBase6.stepForm LychrelBase6Sanity.sampleForm).2 = false"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.sixSeedMap",
+          "LychrelBase6Sanity.sixSeed_pos._proof_1",
+          "LychrelBase6.xFam"
+        ],
+        "name": "LychrelBase6Sanity.sixSeedMap_pos",
+        "statement": "LychrelBase6.sixSeedMap (⟨0, LychrelBase6Sanity.sixSeed_pos._proof_1⟩, 0) = LychrelBase6.xFam 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.yValue"
+        ],
+        "name": "LychrelBase6Sanity.yValue_neg",
+        "statement": "LychrelBase6.yValue 0 ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.CenterPath",
+          "LychrelBase6.CenterNode.mk",
+          "LychrelBase6.PhaseState"
+        ],
+        "name": "LychrelBase6Sanity.centerPath_pos",
+        "statement": "LychrelBase6.CenterPath 6 [] { σ := [], β := [] } [] { σ := [], β := [] }"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.CenterPath",
+          "LychrelBase6.CenterNode.mk",
+          "LychrelBase6.PhaseState"
+        ],
+        "name": "LychrelBase6Sanity.centerPath_neg",
+        "statement": "¬LychrelBase6.CenterPath 6 [] { σ := [], β := [] } [(0, 0)] { σ := [], β := [] }"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.Form",
+          "LychrelBase6.stepFormN",
+          "LychrelBase6Sanity.sampleForm"
+        ],
+        "name": "LychrelBase6Sanity.stepFormN_neg",
+        "statement": "(LychrelBase6.stepFormN LychrelBase6Sanity.sampleForm 0).2 ≠ 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "LychrelBase6Sanity.nonvac_two_nat",
+        "statement": "∃ (x : ℕ) (x : ℕ), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.PhaseState",
+          "LychrelBase6.phiState",
+          "LychrelBase6.PhaseState.mk"
+        ],
+        "name": "LychrelBase6Sanity.phiState_neg",
+        "statement": "LychrelBase6.phiState 6 [false] [{ a := 0, r := 0, p := 0 }] ≠ []"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "LychrelBase6Sanity.nonvac_seed_pair",
+        "statement": "∃ (x : Fin 6 × ℕ), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.PhaseState",
+          "LychrelBase6.advanceAux",
+          "LychrelBase6.PhaseState.p",
+          "LychrelBase6.PhaseState.mk",
+          "LychrelBase6.fullColumn",
+          "LychrelBase6.PhaseState.a",
+          "LychrelBase6.PhaseState.r"
+        ],
+        "name": "LychrelBase6.advanceAux.eq_2",
+        "statement": "∀ (B x x_1 : ℕ) (o : Bool) (os : List Bool) (st : LychrelBase6.PhaseState) (sts : List LychrelBase6.PhaseState),\n  LychrelBase6.advanceAux B (o :: os) (st :: sts) x x_1 =\n    List.flatMap\n      (fun (q : ℕ × ℕ × ℕ × ℕ) =>\n        have nxt := if o = true then st.p else q.2.2.1;\n        have st' := { a := q.2.1, r := q.2.2.2, p := if o = true then q.2.2.1 else 0 };\n        List.map (fun (res : List LychrelBase6.PhaseState × ℕ × ℕ) => (st' :: res.1, res.2)) (LychrelBase6.advanceAux B os sts q.1 nxt))\n      (LychrelBase6.fullColumn B st.a st.r x x_1)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.xDigits"
+        ],
+        "name": "LychrelBase6Sanity.xDigits_neg",
+        "statement": "(LychrelBase6.xDigits 0).length ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.ValidCenterNode",
+          "LychrelBase6.CenterNode.mk",
+          "LychrelBase6.PhaseState"
+        ],
+        "name": "LychrelBase6Sanity.validCenterNode_pos",
+        "statement": "LychrelBase6.ValidCenterNode 6 [] { σ := [], β := [] }"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.addLSB6Aux"
+        ],
+        "name": "LychrelBase6Sanity.addLSB6Aux_neg",
+        "statement": "LychrelBase6.addLSB6Aux [1, 2] [2, 1] 0 ≠ ([], 0)"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.yFam"
+        ],
+        "name": "LychrelBase6Sanity.yFam_neg",
+        "statement": "LychrelBase6.yFam 0 ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.PhaseState",
+          "LychrelBase6.advanceAux",
+          "LychrelBase6.advanceAux.match_1",
+          "LychrelBase6.PhaseState.p",
+          "LychrelBase6.PhaseState.mk",
+          "LychrelBase6.fullColumn",
+          "LychrelBase6.PhaseState.a",
+          "LychrelBase6.PhaseState.r"
+        ],
+        "name": "LychrelBase6.advanceAux.eq_def",
+        "statement": "∀ (B : ℕ) (x : List Bool) (x_1 : List LychrelBase6.PhaseState) (x_2 x_3 : ℕ),\n  LychrelBase6.advanceAux B x x_1 x_2 x_3 =\n    match x, x_1, x_2, x_3 with\n    | [], [], lo, hi => [([], lo, hi)]\n    | o :: os, st :: sts, lo, hi =>\n      List.flatMap\n        (fun (q : ℕ × ℕ × ℕ × ℕ) =>\n          have nxt := if o = true then st.p else q.2.2.1;\n          have st' := { a := q.2.1, r := q.2.2.2, p := if o = true then q.2.2.1 else 0 };\n          List.map (fun (res : List LychrelBase6.PhaseState × ℕ × ℕ) => (st' :: res.1, res.2)) (LychrelBase6.advanceAux B os sts q.1 nxt))\n        (LychrelBase6.fullColumn B st.a st.r lo hi)\n    | [], head :: tail, x, x_4 => []\n    | head :: tail, [], x, x_4 => []"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.seedCount"
+        ],
+        "name": "LychrelBase6Sanity.seedCount_pos",
+        "statement": "LychrelBase6.seedCount 113 110 = 8"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.Form",
+          "LychrelBase6.stepForm",
+          "LychrelBase6Sanity.sampleForm"
+        ],
+        "name": "LychrelBase6Sanity.stepForm_neg",
+        "statement": "(LychrelBase6.stepForm LychrelBase6Sanity.sampleForm).2 ≠ true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.evalForm",
+          "LychrelBase6Sanity.sampleForm"
+        ],
+        "name": "LychrelBase6Sanity.evalForm_pos",
+        "statement": "LychrelBase6.evalForm LychrelBase6Sanity.sampleForm 1 = [1, 5, 0, 0, 1]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.fullColumn"
+        ],
+        "name": "LychrelBase6Sanity.fullColumn_pos",
+        "statement": "LychrelBase6.fullColumn 6 0 0 1 1 = [(2, 0, 2, 0), (2, 0, 3, 1)]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.formVal",
+          "LychrelBase6Sanity.sampleForm"
+        ],
+        "name": "LychrelBase6Sanity.formVal_pos",
+        "statement": "LychrelBase6.formVal LychrelBase6Sanity.sampleForm 0 = 37"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.familyOrbitsFinset"
+        ],
+        "name": "LychrelBase6Sanity.familyOrbitsFinset_neg",
+        "statement": "0 ∉ LychrelBase6.familyOrbitsFinset 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.CenterNode",
+          "LychrelBase6.ValidCenterNode"
+        ],
+        "name": "LychrelBase6Sanity.nonvac_centerPath_phi",
+        "statement": "∃ (B : ℕ) (_ : 2 ≤ B) (ov : List Bool) (nd : LychrelBase6.CenterNode) (nd' : LychrelBase6.CenterNode) (cols : List (ℕ × ℕ)) (_ : LychrelBase6.ValidCenterNode B ov nd) (_ : LychrelBase6.ValidCenterNode B ov nd') (_ : ∀ κ ∈ cols, κ.1 < B ∧ κ.2 < B), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "LychrelBase6Sanity.nonvac_ge_113",
+        "statement": "∃ (D : ℕ) (_ : 113 ≤ D), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.ValidStateVec",
+          "LychrelBase6.PhaseState"
+        ],
+        "name": "LychrelBase6Sanity.validStateVec_neg",
+        "statement": "¬LychrelBase6.ValidStateVec 6 [false] []"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.xFam",
+          "LychrelBase6.xValue"
+        ],
+        "name": "LychrelBase6Sanity.xFam_pos",
+        "statement": "LychrelBase6.xFam 0 = LychrelBase6.xValue 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.PhaseState",
+          "LychrelBase6.advanceAux"
+        ],
+        "name": "LychrelBase6.advanceAux.eq_4",
+        "statement": "∀ (B x x_1 : ℕ) (head : Bool) (tail : List Bool), LychrelBase6.advanceAux B (head :: tail) [] x x_1 = []"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.IsLychrel6",
+          "LychrelBase6.revAdd6"
+        ],
+        "name": "LychrelBase6Sanity.isLychrel6_pos",
+        "statement": "∀ (n : ℕ), LychrelBase6.IsLychrel6 n → LychrelBase6.IsLychrel6 (LychrelBase6.revAdd6 n)"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.ofDigits6MSB"
+        ],
+        "name": "LychrelBase6Sanity.ofDigits6MSB_neg",
+        "statement": "LychrelBase6.ofDigits6MSB [2, 1] ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.PhaseState",
+          "LychrelBase6.advanceAux"
+        ],
+        "name": "LychrelBase6Sanity.advanceAux_neg",
+        "statement": "LychrelBase6.advanceAux 6 [] [] 1 2 ≠ []"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.centerEdge",
+          "LychrelBase6.CenterNode.mk",
+          "LychrelBase6.PhaseState"
+        ],
+        "name": "LychrelBase6Sanity.centerEdge_neg",
+        "statement": "¬LychrelBase6.centerEdge 6 [] { σ := [], β := [] } (0, 0) { σ := [], β := [] }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.sixSeedMap",
+          "LychrelBase6Sanity.sixSeed_pos._proof_1"
+        ],
+        "name": "LychrelBase6Sanity.sixSeedMap_neg",
+        "statement": "LychrelBase6.sixSeedMap (⟨0, LychrelBase6Sanity.sixSeed_pos._proof_1⟩, 0) ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.Form",
+          "LychrelBase6.ValidForm",
+          "LychrelBase6.stepForm"
+        ],
+        "name": "LychrelBase6Sanity.nonvac_stepForm_sound",
+        "statement": "∃ (F : LychrelBase6.Form) (_ : LychrelBase6.ValidForm F) (k : ℕ) (_ : (LychrelBase6.stepForm F).2 = true → 1 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.centerEdge",
+          "LychrelBase6.CenterNode.mk",
+          "LychrelBase6.PhaseState"
+        ],
+        "name": "LychrelBase6Sanity.centerEdge_pos",
+        "statement": "LychrelBase6.centerEdge 6 [] { σ := [], β := [(1, 2)] } (1, 2) { σ := [], β := [(1, 2)] }"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.compList6"
+        ],
+        "name": "LychrelBase6Sanity.compList6_pos",
+        "statement": "LychrelBase6.compList6 [1, 5] = [4, 0]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.ValidCenterNode",
+          "LychrelBase6.CenterNode.mk",
+          "LychrelBase6.PhaseState"
+        ],
+        "name": "LychrelBase6Sanity.validCenterNode_neg",
+        "statement": "¬LychrelBase6.ValidCenterNode 6 [false] { σ := [], β := [] }"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.Form",
+          "LychrelBase6.stepFormN",
+          "LychrelBase6Sanity.sampleForm"
+        ],
+        "name": "LychrelBase6Sanity.stepFormN_pos",
+        "statement": "(LychrelBase6.stepFormN LychrelBase6Sanity.sampleForm 0).1 = LychrelBase6Sanity.sampleForm"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.CenterNode",
+          "LychrelBase6.phiCenterNode",
+          "LychrelBase6.CenterNode.mk",
+          "LychrelBase6.PhaseState"
+        ],
+        "name": "LychrelBase6Sanity.phiCenterNode_neg",
+        "statement": "LychrelBase6.phiCenterNode 6 [] { σ := [], β := [(1, 2)] } ≠ { σ := [], β := [] }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.rev6"
+        ],
+        "name": "LychrelBase6Sanity.rev6_pos",
+        "statement": "LychrelBase6.rev6 13 = 8"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.sixSeedBaseLen",
+          "LychrelBase6Sanity.sixSeed_pos._proof_1"
+        ],
+        "name": "LychrelBase6Sanity.sixSeedBaseLen_pos",
+        "statement": "LychrelBase6.sixSeedBaseLen ⟨0, LychrelBase6Sanity.sixSeed_pos._proof_1⟩ = 110"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.seedCount"
+        ],
+        "name": "LychrelBase6Sanity.seedCount_neg",
+        "statement": "LychrelBase6.seedCount 100 110 ≠ 8"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.yDigits"
+        ],
+        "name": "LychrelBase6Sanity.yDigits_pos",
+        "statement": "(LychrelBase6.yDigits 0).length = 108"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.orbitPairsFinset",
+          "LychrelBase6Sanity.sixSeed_pos._proof_1"
+        ],
+        "name": "LychrelBase6Sanity.orbitPairsFinset_pos",
+        "statement": "(⟨0, LychrelBase6Sanity.sixSeed_pos._proof_1⟩, 0) ∈ LychrelBase6.orbitPairsFinset 113"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.sixSeed",
+          "LychrelBase6Sanity.sixSeed_pos._proof_1",
+          "LychrelBase6.xFam"
+        ],
+        "name": "LychrelBase6Sanity.sixSeed_pos",
+        "statement": "LychrelBase6.sixSeed ⟨0, LychrelBase6Sanity.sixSeed_pos._proof_1⟩ = LychrelBase6.xFam 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.revAdd6"
+        ],
+        "name": "LychrelBase6Sanity.revAdd6_neg",
+        "statement": "LychrelBase6.revAdd6 13 ≠ 13"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.IsLychrel6"
+        ],
+        "name": "LychrelBase6Sanity.isLychrel6_neg",
+        "statement": "¬LychrelBase6.IsLychrel6 7"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.addLSB6Aux"
+        ],
+        "name": "LychrelBase6Sanity.addLSB6Aux_pos",
+        "statement": "LychrelBase6.addLSB6Aux [1, 2] [2, 1] 0 = ([3, 3], 0)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "LychrelBase6.Form",
+          "LychrelBase6.finishStepForm",
+          "LychrelBase6Sanity.sampleForm"
+        ],
+        "name": "LychrelBase6Sanity.finishStepForm_neg",
+        "statement": "LychrelBase6.finishStepForm [1] [0] [1] 5 0 0 ≠ (LychrelBase6Sanity.sampleForm, true)"
+      }
+    ]
+  },
+  "target": "LychrelBase6",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "LychrelBase6/Sanity.lean",
+  "source_files": 7,
+  "sources_sha256": "315d2eb09f833eb00647500fc3beea025e84d649e73bc95b1b099226d2673808",
+  "per_file_sha256": {
+    "LychrelBase6.lean": "feb018bb7099c07648cbb4ca36f7e2516a6efa917b4a0a92564d4622b4bef4fa",
+    "LychrelBase6/CarryEngine.lean": "2936fe3db32455afdf57a1f77976cb0ae1e55dc5580371a223a2c07536571d8e",
+    "LychrelBase6/Defs.lean": "1774ab006e760eb61fdb0bd9219c6420c5af96c13395b17a38793c0853bb0446",
+    "LychrelBase6/DualityAndCounting.lean": "3eeed24e2d68e972456c89c8287aa61dc67ed6156d3df4cfb893d77e3ba9ac1c",
+    "LychrelBase6/Families.lean": "1b1b7556e5e4164ffe2654d2be07da865a09767298fdd11fe293258a3be456ff",
+    "LychrelBase6/Sanity.lean": "8b4248bbcbd78ec33be8e941ad8040cd5cea3f0ed015222e5099cbc9f2023c2b",
+    "LychrelBase6/Verify.lean": "2e6ed1394dd91122f206b040ee367fb7843e1bce969ecdcc9585946779a6fbe0"
+  },
+  "inputs_sha256": {
+    "LychrelBase6/Verify.lean": "2e6ed1394dd91122f206b040ee367fb7843e1bce969ecdcc9585946779a6fbe0",
+    "LychrelBase6.lean": "feb018bb7099c07648cbb4ca36f7e2516a6efa917b4a0a92564d4622b4bef4fa",
+    "LychrelBase6/CarryEngine.lean": "2936fe3db32455afdf57a1f77976cb0ae1e55dc5580371a223a2c07536571d8e",
+    "LychrelBase6/Defs.lean": "1774ab006e760eb61fdb0bd9219c6420c5af96c13395b17a38793c0853bb0446",
+    "LychrelBase6/DualityAndCounting.lean": "3eeed24e2d68e972456c89c8287aa61dc67ed6156d3df4cfb893d77e3ba9ac1c",
+    "LychrelBase6/Families.lean": "1b1b7556e5e4164ffe2654d2be07da865a09767298fdd11fe293258a3be456ff",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "7a4f4a72148ab294521626b5045d45b5faf949a95db865cbec50d22346e0fb0a"
+  },
+  "per_file_code_signatures": {
+    "LychrelBase6.lean": {
+      "code_sha256": "52935de98d66aa56416a9ede8308b5720e009253d59d51820fc0e0f8d441a43c",
+      "code_lines": 5,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LychrelBase6/CarryEngine.lean": {
+      "code_sha256": "fdc77bddf713ec41e72eb83208f5678f168ff669847997157894809e34007e84",
+      "code_lines": 419,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          195,
+          false,
+          "decl_doc"
+        ],
+        [
+          201,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          236,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          265,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          300,
+          false,
+          "decl_doc"
+        ],
+        [
+          306,
+          false,
+          "decl_doc"
+        ],
+        [
+          353,
+          false,
+          "decl_doc"
+        ],
+        [
+          357,
+          false,
+          "decl_doc"
+        ],
+        [
+          367,
+          false,
+          "decl_doc"
+        ],
+        [
+          371,
+          false,
+          "decl_doc"
+        ],
+        [
+          393,
+          false,
+          "decl_doc"
+        ],
+        [
+          395,
+          false,
+          "decl_doc"
+        ],
+        [
+          400,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LychrelBase6/Defs.lean": {
+      "code_sha256": "759d7b5ad6ef28adf66f42e36b2d258c50c211d04552066b0a72ef596e87c06c",
+      "code_lines": 307,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          260,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
+          false,
+          "decl_doc"
+        ],
+        [
+          269,
+          false,
+          "decl_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ],
+        [
+          281,
+          false,
+          "mod_doc"
+        ],
+        [
+          281,
+          false,
+          "decl_doc"
+        ],
+        [
+          286,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ],
+        [
+          296,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LychrelBase6/DualityAndCounting.lean": {
+      "code_sha256": "ee6a576213da63437b3646913399f02302810e5a719c084925c051472ca34a31",
+      "code_lines": 1732,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          234,
+          false,
+          "decl_doc"
+        ],
+        [
+          236,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          246,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "mod_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ],
+        [
+          282,
+          false,
+          "decl_doc"
+        ],
+        [
+          284,
+          false,
+          "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          304,
+          false,
+          "decl_doc"
+        ],
+        [
+          306,
+          false,
+          "decl_doc"
+        ],
+        [
+          314,
+          false,
+          "decl_doc"
+        ],
+        [
+          318,
+          false,
+          "decl_doc"
+        ],
+        [
+          320,
+          false,
+          "decl_doc"
+        ],
+        [
+          322,
+          false,
+          "decl_doc"
+        ],
+        [
+          325,
+          false,
+          "decl_doc"
+        ],
+        [
+          336,
+          false,
+          "decl_doc"
+        ],
+        [
+          361,
+          false,
+          "decl_doc"
+        ],
+        [
+          363,
+          false,
+          "decl_doc"
+        ],
+        [
+          366,
+          false,
+          "decl_doc"
+        ],
+        [
+          381,
+          false,
+          "decl_doc"
+        ],
+        [
+          404,
+          false,
+          "decl_doc"
+        ],
+        [
+          408,
+          false,
+          "decl_doc"
+        ],
+        [
+          410,
+          false,
+          "decl_doc"
+        ],
+        [
+          425,
+          false,
+          "decl_doc"
+        ],
+        [
+          444,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ],
+        [
+          474,
+          false,
+          "decl_doc"
+        ],
+        [
+          496,
+          false,
+          "decl_doc"
+        ],
+        [
+          526,
+          false,
+          "decl_doc"
+        ],
+        [
+          529,
+          false,
+          "decl_doc"
+        ],
+        [
+          541,
+          false,
+          "decl_doc"
+        ],
+        [
+          565,
+          false,
+          "decl_doc"
+        ],
+        [
+          572,
+          false,
+          "decl_doc"
+        ],
+        [
+          603,
+          false,
+          "decl_doc"
+        ],
+        [
+          606,
+          false,
+          "decl_doc"
+        ],
+        [
+          610,
+          false,
+          "decl_doc"
+        ],
+        [
+          622,
+          false,
+          "decl_doc"
+        ],
+        [
+          662,
+          false,
+          "decl_doc"
+        ],
+        [
+          668,
+          false,
+          "decl_doc"
+        ],
+        [
+          1011,
+          false,
+          "decl_doc"
+        ],
+        [
+          1040,
+          false,
+          "mod_doc"
+        ],
+        [
+          1040,
+          false,
+          "decl_doc"
+        ],
+        [
+          1057,
+          false,
+          "decl_doc"
+        ],
+        [
+          1061,
+          false,
+          "decl_doc"
+        ],
+        [
+          1067,
+          false,
+          "decl_doc"
+        ],
+        [
+          1072,
+          false,
+          "decl_doc"
+        ],
+        [
+          1077,
+          false,
+          "decl_doc"
+        ],
+        [
+          1081,
+          false,
+          "decl_doc"
+        ],
+        [
+          1085,
+          false,
+          "decl_doc"
+        ],
+        [
+          1096,
+          false,
+          "decl_doc"
+        ],
+        [
+          1107,
+          false,
+          "decl_doc"
+        ],
+        [
+          1109,
+          false,
+          "decl_doc"
+        ],
+        [
+          1111,
+          false,
+          "decl_doc"
+        ],
+        [
+          1118,
+          false,
+          "decl_doc"
+        ],
+        [
+          1125,
+          false,
+          "decl_doc"
+        ],
+        [
+          1129,
+          false,
+          "decl_doc"
+        ],
+        [
+          1133,
+          false,
+          "decl_doc"
+        ],
+        [
+          1135,
+          false,
+          "decl_doc"
+        ],
+        [
+          1137,
+          false,
+          "decl_doc"
+        ],
+        [
+          1165,
+          false,
+          "decl_doc"
+        ],
+        [
+          1173,
+          false,
+          "decl_doc"
+        ],
+        [
+          1225,
+          false,
+          "decl_doc"
+        ],
+        [
+          1234,
+          false,
+          "decl_doc"
+        ],
+        [
+          1243,
+          false,
+          "decl_doc"
+        ],
+        [
+          1263,
+          false,
+          "decl_doc"
+        ],
+        [
+          1440,
+          false,
+          "decl_doc"
+        ],
+        [
+          1470,
+          false,
+          "decl_doc"
+        ],
+        [
+          1500,
+          false,
+          "decl_doc"
+        ],
+        [
+          1523,
+          false,
+          "decl_doc"
+        ],
+        [
+          1529,
+          false,
+          "decl_doc"
+        ],
+        [
+          1535,
+          false,
+          "decl_doc"
+        ],
+        [
+          1541,
+          false,
+          "decl_doc"
+        ],
+        [
+          1548,
+          false,
+          "decl_doc"
+        ],
+        [
+          1555,
+          false,
+          "decl_doc"
+        ],
+        [
+          1557,
+          false,
+          "decl_doc"
+        ],
+        [
+          1567,
+          false,
+          "decl_doc"
+        ],
+        [
+          1578,
+          false,
+          "decl_doc"
+        ],
+        [
+          1617,
+          false,
+          "mod_doc"
+        ],
+        [
+          1617,
+          false,
+          "decl_doc"
+        ],
+        [
+          1619,
+          false,
+          "decl_doc"
+        ],
+        [
+          1623,
+          false,
+          "decl_doc"
+        ],
+        [
+          1625,
+          false,
+          "decl_doc"
+        ],
+        [
+          1640,
+          false,
+          "decl_doc"
+        ],
+        [
+          1661,
+          false,
+          "decl_doc"
+        ],
+        [
+          1672,
+          false,
+          "decl_doc"
+        ],
+        [
+          1681,
+          false,
+          "decl_doc"
+        ],
+        [
+          1688,
+          false,
+          "decl_doc"
+        ],
+        [
+          1700,
+          false,
+          "decl_doc"
+        ],
+        [
+          1707,
+          false,
+          "decl_doc"
+        ],
+        [
+          1724,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LychrelBase6/Families.lean": {
+      "code_sha256": "0f36e96950e48a4d728430b3244ae0dd6fbcd64971930a41c79f344f8cd78599",
+      "code_lines": 315,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "mod_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          247,
+          false,
+          "decl_doc"
+        ],
+        [
+          250,
+          false,
+          "decl_doc"
+        ],
+        [
+          279,
+          false,
+          "decl_doc"
+        ],
+        [
+          290,
+          false,
+          "decl_doc"
+        ],
+        [
+          292,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          296,
+          false,
+          "decl_doc"
+        ],
+        [
+          298,
+          false,
+          "decl_doc"
+        ],
+        [
+          303,
+          false,
+          "decl_doc"
+        ],
+        [
+          306,
+          false,
+          "mod_doc"
+        ],
+        [
+          306,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LychrelBase6/Sanity.lean": {
+      "code_sha256": "a940a18c97dd2f9d498f15d82d7fc1c6bd565f92d2c5b34e543fbbe45941eed8",
+      "code_lines": 140,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          25,
+          false,
+          "mod_doc"
+        ],
+        [
+          45,
+          false,
+          "mod_doc"
+        ],
+        [
+          65,
+          false,
+          "mod_doc"
+        ],
+        [
+          107,
+          false,
+          "mod_doc"
+        ],
+        [
+          125,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LychrelBase6/Verify.lean": {
+      "code_sha256": "2a859a6cc363b340184cc2e76e18776e1b8dcfbe6e8b39695f53eaff94756c18",
+      "code_lines": 157,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "7a4f4a72148ab294521626b5045d45b5faf949a95db865cbec50d22346e0fb0a",
+    "lakefile.toml": "5cb3760ae5732763716536cf37e9ac33adb29bbddcadf1010f8beb3d04bc5f5d"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "LychrelBase6Sanity.rev6_pos",
+      "LychrelBase6Sanity.rev6_neg",
+      "LychrelBase6Sanity.revAdd6_pos",
+      "LychrelBase6Sanity.revAdd6_neg",
+      "LychrelBase6Sanity.isPalindrome6_pos",
+      "LychrelBase6Sanity.isPalindrome6_neg",
+      "LychrelBase6Sanity.isLychrel6_pos",
+      "LychrelBase6Sanity.isLychrel6_neg",
+      "LychrelBase6Sanity.ofDigits6MSB_pos",
+      "LychrelBase6Sanity.ofDigits6MSB_neg",
+      "LychrelBase6Sanity.addLSB6Aux_pos",
+      "LychrelBase6Sanity.addLSB6Aux_neg",
+      "LychrelBase6Sanity.evalForm_pos",
+      "LychrelBase6Sanity.evalForm_neg",
+      "LychrelBase6Sanity.formVal_pos",
+      "LychrelBase6Sanity.formVal_neg",
+      "LychrelBase6Sanity.validForm_pos",
+      "LychrelBase6Sanity.validForm_neg",
+      "LychrelBase6Sanity.finishStepForm_pos",
+      "LychrelBase6Sanity.finishStepForm_neg",
+      "LychrelBase6Sanity.stepForm_pos",
+      "LychrelBase6Sanity.stepForm_neg",
+      "LychrelBase6Sanity.stepFormN_pos",
+      "LychrelBase6Sanity.stepFormN_neg",
+      "LychrelBase6Sanity.xForm0_pos",
+      "LychrelBase6Sanity.xForm0_neg",
+      "LychrelBase6Sanity.xFam_pos",
+      "LychrelBase6Sanity.xFam_neg",
+      "LychrelBase6Sanity.yForm0_pos",
+      "LychrelBase6Sanity.yForm0_neg",
+      "LychrelBase6Sanity.yFam_pos",
+      "LychrelBase6Sanity.yFam_neg",
+      "LychrelBase6Sanity.xDigits_pos",
+      "LychrelBase6Sanity.xDigits_neg",
+      "LychrelBase6Sanity.xValue_pos",
+      "LychrelBase6Sanity.xValue_neg",
+      "LychrelBase6Sanity.yDigits_pos",
+      "LychrelBase6Sanity.yDigits_neg",
+      "LychrelBase6Sanity.yValue_pos",
+      "LychrelBase6Sanity.yValue_neg",
+      "LychrelBase6Sanity.compDigit6_pos",
+      "LychrelBase6Sanity.compDigit6_neg",
+      "LychrelBase6Sanity.compList6_pos",
+      "LychrelBase6Sanity.compList6_neg",
+      "LychrelBase6Sanity.validPhaseState_pos",
+      "LychrelBase6Sanity.validPhaseState_neg",
+      "LychrelBase6Sanity.phiPhase_pos",
+      "LychrelBase6Sanity.phiPhase_neg",
+      "LychrelBase6Sanity.phiState_pos",
+      "LychrelBase6Sanity.phiState_neg",
+      "LychrelBase6Sanity.phiCol_pos",
+      "LychrelBase6Sanity.phiCol_neg",
+      "LychrelBase6Sanity.validStateVec_pos",
+      "LychrelBase6Sanity.validStateVec_neg",
+      "LychrelBase6Sanity.validCenterNode_pos",
+      "LychrelBase6Sanity.validCenterNode_neg",
+      "LychrelBase6Sanity.phiCenterNode_pos",
+      "LychrelBase6Sanity.phiCenterNode_neg",
+      "LychrelBase6Sanity.fullColumn_pos",
+      "LychrelBase6Sanity.fullColumn_neg",
+      "LychrelBase6Sanity.advanceAux_pos",
+      "LychrelBase6Sanity.advanceAux_neg",
+      "LychrelBase6Sanity.centerEdge_pos",
+      "LychrelBase6Sanity.centerEdge_neg",
+      "LychrelBase6Sanity.centerPath_pos",
+      "LychrelBase6Sanity.centerPath_neg",
+      "LychrelBase6Sanity.sixSeed_pos",
+      "LychrelBase6Sanity.sixSeed_neg",
+      "LychrelBase6Sanity.sixSeedBaseLen_pos",
+      "LychrelBase6Sanity.sixSeedBaseLen_neg",
+      "LychrelBase6Sanity.sixSeedMap_pos",
+      "LychrelBase6Sanity.sixSeedMap_neg",
+      "LychrelBase6Sanity.seedCount_pos",
+      "LychrelBase6Sanity.seedCount_neg",
+      "LychrelBase6Sanity.orbitPairsFinset_pos",
+      "LychrelBase6Sanity.orbitPairsFinset_neg",
+      "LychrelBase6Sanity.familyOrbitsFinset_pos",
+      "LychrelBase6Sanity.familyOrbitsFinset_neg",
+      "LychrelBase6Sanity.nonvac_nat",
+      "LychrelBase6Sanity.nonvac_two_nat",
+      "LychrelBase6Sanity.nonvac_seed_pair",
+      "LychrelBase6Sanity.nonvac_stepForm_sound",
+      "LychrelBase6Sanity.nonvac_le_12",
+      "LychrelBase6Sanity.nonvac_centerPath_phi",
+      "LychrelBase6Sanity.nonvac_ge_113"
+    ],
+    "nonvacuous_witnesses": 7,
+    "positive_tests": 41,
+    "negative_tests": 37,
+    "errors": []
+  },
+  "solution_audited_challenge_theorems": {
+    "LychrelBase6.xValue_lychrel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LychrelBase6.xValue_step12": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LychrelBase6.xValue_strictMono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LychrelBase6.xValue_zero_eq": [
+      "propext"
+    ],
+    "LychrelBase6.yValue_lychrel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LychrelBase6.yValue_step12": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LychrelBase6.yValue_strictMono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LychrelBase6.yValue_zero_eq": [
+      "propext"
+    ],
+    "LychrelBase6.xValue_disjoint_yValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LychrelBase6.stepFormN_xForm0_yForm0_overflows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LychrelBase6.mem_familyOrbitsFinset_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "reader_copy_rewrites": {
+    "lake-manifest.json": {
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "reader_sha256": "7a4f4a72148ab294521626b5045d45b5faf949a95db865cbec50d22346e0fb0a",
+      "reason": "manifest-name-sync"
+    }
+  }
+}
