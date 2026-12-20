@@ -1,0 +1,142 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "74ab4c63580fd8698a260a23b0c2bc8054187add84ad9af2a48e8503ae0a5bb9",
+    "lake-manifest.json": "7a4f4a72148ab294521626b5045d45b5faf949a95db865cbec50d22346e0fb0a",
+    "lakefile.toml": "5cb3760ae5732763716536cf37e9ac33adb29bbddcadf1010f8beb3d04bc5f5d",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "cb272f44b7c021e4e10752bd1bec0e707bf6c1f069413764da258ebe6d1a0ae6",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "LychrelBase6.compDigit6",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LychrelBase6.familyOrbitsFinset_card_of_ge",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LychrelBase6.fullColumn",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "LychrelBase6.fullColumn",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "LychrelBase6.lychrel6_ncard_lt_pow_ge",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "LychrelBase6.lychrel6_ncard_lt_pow_ge",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LychrelBase6.phiCol",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LychrelBase6.phiPhase",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LychrelBase6.seedCount",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "LychrelBase6.stepFormN_xForm0_yForm0_overflows",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "LychrelBase6.stepForm_sound",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      }
+    ],
+    "nonvacuity": {
+      "LychrelBase6.centerPath_phi": "∃ (B : ℕ) (_ : 2 ≤ B) (ov : List Bool) (nd : LychrelBase6.CenterNode) (nd' : LychrelBase6.CenterNode) (cols : List (ℕ × ℕ)) (_ : LychrelBase6.ValidCenterNode B ov nd) (_ : LychrelBase6.ValidCenterNode B ov nd') (_ : ∀ κ ∈ cols, κ.1 < B ∧ κ.2 < B), True",
+      "LychrelBase6.familyOrbitsFinset_card_of_ge": "∃ (D : ℕ) (_ : 113 ≤ D), True",
+      "LychrelBase6.infinite_lychrel6": "True",
+      "LychrelBase6.lychrel6_ncard_lt_pow_ge": "∃ (D : ℕ) (_ : 113 ≤ D), True",
+      "LychrelBase6.mem_familyOrbitsFinset_iff": "∃ (D : ℕ) (n : ℕ), True",
+      "LychrelBase6.sixSeedMap_injective": "True",
+      "LychrelBase6.sixSeedMap_pos_and_lychrel": "∃ (p : Fin 6 × ℕ), True",
+      "LychrelBase6.stepFormN_xForm0_yForm0_duality": "∃ (t : ℕ) (_ : t ≤ 12), True",
+      "LychrelBase6.stepFormN_xForm0_yForm0_overflows": "∃ (t : ℕ) (_ : t ≤ 12), True",
+      "LychrelBase6.stepForm_sound": "∃ (F : LychrelBase6.Form) (_ : LychrelBase6.ValidForm F) (k : ℕ) (_ : (LychrelBase6.stepForm F).2 = true → 1 ≤ k), True",
+      "LychrelBase6.xFam_cycle_and_no_pal": "∃ (m : ℕ), True",
+      "LychrelBase6.xValue_disjoint_yValue": "∃ (m : ℕ) (n : ℕ), True",
+      "LychrelBase6.xValue_lychrel": "∃ (m : ℕ) (j : ℕ), True",
+      "LychrelBase6.xValue_step12": "∃ (m : ℕ), True",
+      "LychrelBase6.xValue_strictMono": "True",
+      "LychrelBase6.yFam_cycle_and_no_pal": "∃ (m : ℕ), True",
+      "LychrelBase6.yValue_lychrel": "∃ (m : ℕ) (j : ℕ), True",
+      "LychrelBase6.yValue_step12": "∃ (m : ℕ), True",
+      "LychrelBase6.yValue_strictMono": "True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "LychrelBase6.centerPath_phi": "1737411204ec37728fb0e2b498cf79defd031fd2246af1cf080916ec59daa2bf",
+      "LychrelBase6.familyOrbitsFinset_card_of_ge": "4f5d0c8e91272df5262b5df37e66021534e6311ba424684cbf0fd37209475697",
+      "LychrelBase6.infinite_lychrel6": "454bd85edb402e8d3f20b0bcaeec37012438c68e7c70c9b0a0dbccf100dbc031",
+      "LychrelBase6.lychrel6_ncard_lt_pow_ge": "36ed0bcd81e9fcf3945ac018dcac1bff1991210b120849e0748c7a82e126d325",
+      "LychrelBase6.mem_familyOrbitsFinset_iff": "93be7d6932a85fad95790e0789c0d1c648d1780fe7408016aacf03a255d295a3",
+      "LychrelBase6.sixSeedMap_injective": "50310ca24de7d9ed75948fb6c98b14d9ff7ce1635d01133c758cf674d743e575",
+      "LychrelBase6.sixSeedMap_pos_and_lychrel": "501e31be4addc557aae3ff42baf9e23a1b2054409fae1411350491927a4588a0",
+      "LychrelBase6.stepFormN_xForm0_yForm0_duality": "acca9029da1a3faadd713951fc89ac6b9d0555e3d4bd8c4557e70c08e44c9973",
+      "LychrelBase6.stepFormN_xForm0_yForm0_overflows": "16a067319306cb56379b8d9eb0e69c7ffc9c9c050dd307f3c1a473485c6b8345",
+      "LychrelBase6.stepForm_sound": "028475ea29326cd7f235f3331e7dd751fdfeed91e0aea5a0a042a0fc582b1325",
+      "LychrelBase6.xFam_cycle_and_no_pal": "60c02665eed767a2af6aeac534a83edd40aa40c75be65c6b24e31d8680a0cee9",
+      "LychrelBase6.xValue_disjoint_yValue": "591bf189233316830d43868c8b5866528690d07fc930d51a128b6ae8bb320fef",
+      "LychrelBase6.xValue_lychrel": "bcdce53c4b25b8010acbe5243ddf150bad37e1e82070f7e9d9e31977e4a9cf52",
+      "LychrelBase6.xValue_step12": "bd99f4360bfdfe452e435c31b7b8d71ce4c3c5089aa6cd6de004e7b6261455f6",
+      "LychrelBase6.xValue_strictMono": "9a520454ed4ded499b3fcfa2488849d098c381243e67472b9b62c698671f9532",
+      "LychrelBase6.yFam_cycle_and_no_pal": "37d58b7e450c55b112b7bfd72b9794013bd3fa023f6a1e9e6e0010b53f125b99",
+      "LychrelBase6.yValue_lychrel": "385513efbabd9b92557bbc735e13fe7a6713dd0a7090f5148e4851e0b6c17cf6",
+      "LychrelBase6.yValue_step12": "6c8fecddf3623fed5a99fa6b072ada8d069b98be72b4f711be0235d0e9ac79ac",
+      "LychrelBase6.yValue_strictMono": "fb7227df55571eeee3192c91427b91379811d844c3c9d4c4e0aec5441029ece3"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "LychrelBase6"
+}

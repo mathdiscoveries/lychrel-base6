@@ -4,19 +4,20 @@ version: "v0.4"
 project:
   name: "Two infinite families of base-6 Lychrel numbers"
   description: >-
-    Unconditional Lean 4 + Mathlib formalization (zero sorry, zero
-    native_decide, standard axioms only) of two explicit, strictly increasing,
-    pairwise disjoint infinite families x(m) (110 + 2m base-6 digits, x(0)
-    86 decimal digits) and y(m) (108 + 2m base-6 digits, y(0) 84 decimal
-    digits) of base-6 Lychrel numbers under T(n) = n + rev_6(n), linked by
-    base-6 digit complement duality d |-> 5 - d. It proves the exact period-12
-    self-similar recurrences T^[12](x(m)) = x(m + 3) and T^[12](y(m)) =
-    y(m + 3) with zero palindromes, symbolic two-run carry soundness, general
-    base-B center-automaton complement isomorphism, injectivity of all six
-    forward seed trajectories, exact orbit count 12(D - 110) below 6^D for
-    D >= 113, and infinitude of base-6 Lychrel numbers (9 of 10 paper main
-    results in Lean; external C sweep is outside Lean). Companion paper and
-    verification archive: https://mathdiscoveries.org/results/lychrel-base-6-families.
+    Unconditional Lean 4 + Mathlib formalization (zero sorry and zero
+    native_decide in the proved library, standard axioms only) of two
+    explicit, strictly increasing, pairwise disjoint infinite families x(m)
+    (110 + 2m base-6 digits, x(0) 86 decimal digits) and y(m) (108 + 2m
+    base-6 digits, y(0) 84 decimal digits) of base-6 Lychrel numbers under
+    T(n) = n + rev_6(n), linked by base-6 digit complement duality d |-> 5 - d.
+    It proves the period-12 recurrences T^[12](x(m)) = x(m + 3) and
+    T^[12](y(m)) = y(m + 3) with zero palindromes, symbolic two-run carry
+    soundness, general base-B center-automaton complement isomorphism,
+    injectivity of all six forward seed trajectories, exact orbit count
+    12(D - 110) below 6^D for D >= 113, and infinitude of base-6 Lychrel
+    numbers (8 of 9 core main results plus supporting Lemma 4 in Lean;
+    external C sweep outside Lean). Archive:
+    https://mathdiscoveries.org/results/lychrel-base-6-families.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -34,16 +35,19 @@ sources:
   - title: "Two Infinite Families of Base-6 Lychrel Numbers: Carry Proofs and Six-Orbit Counts"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/lychrel-base-6-families"
+    id: "https://doi.org/10.5281/zenodo.25453466"
     type: "paper"
-    location: "https://mathdiscoveries.org/results/lychrel-base-6-families"
+    location: "https://doi.org/10.5281/zenodo.25453466"
     relationship: "formalizes"
     note: >-
       The companion paper. It states and proves in writing every compared
-      statement of this package (Theorems 1, 2 and 7, Corollaries 3 and 9, and
-      the values of x(0) and y(0) in Section 1; strict monotonicity of each
-      family is read off from the digit lengths 110 + 2m and 108 + 2m in its
-      definitions (1) and (2)), and the Lean work formalizes them; the
+      statement of this package (the 8 core Lean-proved main results —
+      Theorems 1, 2, 5, 7 and 8, Corollaries 3 and 9, and Proposition 6 — plus
+      supporting Lemma 4; strict monotonicity of each family is read off from
+      the digit lengths 110 + 2m and 108 + 2m in definitions (1) and (2), while
+      the fixed-numeral evaluations of x(0) and y(0) remain proved as library
+      witness checks xFam_zero_eq and yFam_zero_eq in LychrelBase6/Families.lean
+      rather than compared theorems), and the Lean work formalizes them; the
       formalization presents no result that the paper does not. The external
       sweep and search that found the center word (Proposition 10) are not
       part of this package, and no proof here depends on them. Neither family
@@ -53,6 +57,7 @@ sources:
       October 2026 community postings and informal or subscription channels
       were not searched exhaustively. AI systems generated and checked this work. No human mathematician
       has yet refereed the proof.
+      Companion page: https://mathdiscoveries.org/results/lychrel-base-6-families.
     author_endorsement: "participated"
   - title: "dew-web/lychrel-self-similar"
     authors:
@@ -104,8 +109,65 @@ sources:
     type: "web discussion"
     relationship: "background"
     author_endorsement: "n/a"
+  - title: "Self-Similar Reverse-Sum Sequences"
+    authors:
+      - "K. S. Brown"
+    id: "https://www.mathpages.comkmath312.htm"
+    type: "web discussion"
+    location: "MathPages kmath312"
+    relationship: "background"
+    note: >-
+      Primary source for the four-step self-similar modulo-3 obstruction for
+      bases B = 1 (mod 3) reproduced in Section 4 of the companion paper
+      (historical/mathematical background only; not a dependency of the Lean
+      proofs).
+    author_endorsement: "n/a"
+  - title: "Search for and classification of Lychrel numbers"
+    id: "https://www.p196.org/files/lychrel842.zip"
+    type: "other"
+    location: "Public-domain report and Haskell implementation (February 2016, unattributed author)"
+    relationship: "background"
+    note: >-
+      Search background preceding the exterior/interior split (restricted to
+      at most two overflows, whereas our period-12 base-6 families require six);
+      not a dependency of the Lean proofs.
+    author_endorsement: "n/a"
+  - title: "Versum sequences in the binary system"
+    authors:
+      - "C. W. Trigg"
+    id: "https://msp.org/pjm/1973/47-1/pjm-v47-n1-p25-p.pdf"
+    type: "paper"
+    location: "Pacific Journal of Mathematics 47 (1973), no. 1, 263-275"
+    relationship: "background"
+    note: >-
+      Historical background precedent for binary self-similar reverse-and-add
+      trajectories; not a dependency of the Lean proofs.
+    author_endorsement: "n/a"
+  - title: "taco-jpg/p196-algorithm: Base-six exterior driver-period descent obstruction (PRs 417 and 436)"
+    authors:
+      - "taco-jpg"
+    id: "https://github.com/taco-jpg/p196-algorithm/pull/436"
+    type: "other"
+    location: "GitHub pull requests 417 and 436 (October 27, 2026)"
+    relationship: "background"
+    note: >-
+      Prior exterior-only Lean 4 formalization (PR 436, stacked on PR 417)
+      proving an exterior driver-period descent counterexample in base 6
+      (Agent105.DriverPeriod.exterior_driver_period_descent_counterexample);
+      explicitly exterior-only with no compatible center cycle or base-6
+      Lychrel certificate, and not a dependency of our Lean proofs.
+    author_endorsement: "not-contacted"
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/taco-jpg/p196-algorithm"
+    relationship: "other"
+    note: >-
+      Independent repository whose October 27, 2026 pull request 436 (stacked
+      on PR 417) formalized an exterior-only base-6 driver-period descent
+      obstruction in Lean 4 without a compatible center cycle or Lychrel
+      certificate; our package independently exhibits a 98-digit center and
+      proves two complete infinite base-6 Lychrel families and exact six-orbit
+      counts in Lean 4.
 
 status:
   scope: >-
@@ -113,8 +175,9 @@ status:
     Lychrel numbers via both explicit period-12 families x(m) and y(m),
     including the carry-automaton soundness engine (Lemma C and Lemma S),
     direct kernel verification for small indices m in {0..5}, strict
-    monotonicity, pairwise disjointness, exact base-10 seed identities, and
-    complement duality/orbit structure in LychrelBase6.DualityAndCounting.
+    monotonicity, pairwise disjointness, library witness checks xFam_zero_eq
+    and yFam_zero_eq, and complement duality/orbit structure in
+    LychrelBase6.DualityAndCounting.
     Does not resolve whether smaller base-6 Lychrel suspects (such as the
     smallest conjectured base-6 seed) are Lychrel.
   sorry_count: 0
@@ -129,26 +192,41 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, 155 explicit public library axiom queries in LychrelBase6/Verify.lean covering the 10 library-defined compared theorems, and separate kernel axiom checks on the 9 Solution.lean-defined compared theorems recorded in LychrelBase6/receipt.json, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); proof-builder model versions and raw prompt/session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification runs in the Palomar submission pipeline after submission."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, and Lean 4 formalization, while local mechanical verification was performed by the Lean 4 kernel (lake build, 155 explicit public library axiom queries in LychrelBase6/Verify.lean, and separate axiom checks on the 9 Solution.lean-defined compared theorems recorded in LychrelBase6/receipt.json); independent Palomar Comparator verification runs in the Palomar submission pipeline after submission."
+    - method: agent
+      models: []
+      framework: "AI systems (statement-fidelity audit)"
+      tool_setup: "Statement-fidelity back-translation and claim-alignment checks recorded in LychrelBase6/fidelity.json; raw prompt and session transcripts are unrecorded in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Statement-fidelity back-translation and claim-alignment audit recorded in LychrelBase6/fidelity.json. No human mathematician has yet refereed the proof."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 review:
   status: "agent-reviewed"
   reviewers:
     - "AI review systems"
   notes: >-
     An automated statement-fidelity assessment by AI review systems mapped the
-    21 formal Lean theorem statements against their informal mathematical
-    statements in LychrelBase6/fidelity.json (21 claims, one per compared
+    19 formal Lean theorem statements against their informal mathematical
+    statements in LychrelBase6/fidelity.json (19 claims, one per compared
     theorem, with per-claim verdicts and statement hashes), together with
     definitions, sanity witnesses, and domain guards. Mechanical verification
-    was checked via lake build and LychrelBase6/Verify.lean (zero sorry, zero
-    native_decide, standard axioms propext, Quot.sound, Classical.choice only).
+    was checked via lake build, 155 explicit public library axiom queries in
+    LychrelBase6/Verify.lean (covering the 10 library-defined compared theorems
+    and omitting separate queries for private proof lemmas), and separate
+    kernel axiom checks on the 9 Solution.lean-defined compared theorems
+    recorded in LychrelBase6/receipt.json (zero sorry outside Challenge.lean,
+    zero native_decide, standard axioms propext, Quot.sound, Classical.choice
+    only; fixed-numeral seed evaluations xFam_zero_eq and yFam_zero_eq remain
+    proved in LychrelBase6/Families.lean as library witness checks).
     No human mathematician has yet refereed the proof.
 
 alignment:
@@ -174,11 +252,6 @@ alignment:
       module: "Challenge"
       status: proved
       note: "StrictMono xValue."
-    - source: "Section 1: the decimal value of the smallest Family 1 seed x(0) (86 digits)"
-      lean: "LychrelBase6.xValue_zero_eq"
-      module: "Challenge"
-      status: proved
-      note: "Exact natural-number identity for x(0)."
     - source: "Corollary 3, Family y(m): every y(m) is a base-6 Lychrel number"
       lean: "LychrelBase6.yValue_lychrel"
       module: "Challenge"
@@ -194,11 +267,6 @@ alignment:
       module: "Challenge"
       status: proved
       note: "StrictMono yValue."
-    - source: "Section 1: the decimal value of the smallest Family 2 seed y(0) (84 digits)"
-      lean: "LychrelBase6.yValue_zero_eq"
-      module: "Challenge"
-      status: proved
-      note: "Exact natural-number identity for y(0)."
     - source: "The families x(m) and y(m) are disjoint (abstract; part of Theorem 7)"
       lean: "LychrelBase6.xValue_disjoint_yValue"
       module: "Challenge"
@@ -223,7 +291,7 @@ alignment:
       lean: "LychrelBase6.stepForm_sound"
       module: "Challenge"
       status: proved
-      note: "revAdd6 (formVal F k) equals formVal of the symbolic successor for every valid Form F."
+      note: "revAdd6 (formVal F k) equals formVal of the symbolic successor for every valid Form F and k >= 0 (requiring k >= 1 when the overflow flag is true)."
     - source: "Theorem 5 (Part 1): 12-step center-block and run-digit complement duality"
       lean: "LychrelBase6.stepFormN_xForm0_yForm0_duality"
       module: "Challenge"

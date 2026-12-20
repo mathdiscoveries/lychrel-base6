@@ -7,12 +7,14 @@ module
 
 public import LychrelBase6.CarryEngine
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.NormNum
 
 /-!
 # Two Infinite Families of Base-6 Lychrel Numbers (`xFam` and `yFam`)
 
-Unconditional formalization of `tworun-1.md` §3.2 and §3.3:
+Unconditional formalization of the two infinite base-6 Lychrel families:
 - **Family 1 (`xFam m`)**: signal `010101010101`, overflow pattern `010101010101`,
   `110 + 2m` base-6 digits (`A₁ = 133535`, `h₁ = 5`, `|M₁| = 98`, `l₁ = 0`, `Z₁ = 003443`).
 - **Family 2 (`yFam m`)**: signal `101010101010`, overflow pattern `010101010101`,
@@ -56,7 +58,7 @@ def regroupTarget63 (F : Form) : Form where
 
 /-! ### Family 1: `x(m)` (signal `010101010101`) -/
 
-/-- Exact base-6 template of Family 1 (`tworun-1.md` §3.2). -/
+/-- Exact base-6 template of Family 1. -/
 def xForm0 : Form where
   A := [1, 3, 3, 5, 3, 5]
   h := 5
@@ -78,7 +80,7 @@ theorem xFam_digits_length (m : ℕ) : (evalForm xForm0 m).length = 110 + 2 * m 
   rw [evalForm_length]
   rfl
 
-/-- Exact 12-row symbolic orbit of Family 1 (`tworun-1.md` §3.2), paired with its overflow bits
+/-- Exact 12-row symbolic orbit of Family 1, paired with its overflow bits
 `010101010101`. -/
 def xChain : List (Bool × Form) :=
   [ (false, ⟨[5, 2, 2, 2, 4, 0], 0,
@@ -237,7 +239,7 @@ theorem xFam_zero_eq :
 
 /-! ### Family 2: `y(m)` (signal `101010101010`) -/
 
-/-- Exact base-6 template of Family 2 (`tworun-1.md` §3.3). -/
+/-- Exact base-6 template of Family 2. -/
 def yForm0 : Form where
   A := [1, 3, 3, 4, 3]
   h := 0
@@ -263,7 +265,7 @@ theorem yFam_digits_length (m : ℕ) : (evalForm yForm0 m).length = 108 + 2 * m 
 theorem yM_eq_complement_xM : yForm0.M = xForm0.M.map (5 - ·) := by
   decide
 
-/-- Exact 12-row symbolic orbit of Family 2 (`tworun-1.md` §3.3), paired with its overflow bits
+/-- Exact 12-row symbolic orbit of Family 2, paired with its overflow bits
 `010101010101`. -/
 def yChain : List (Bool × Form) :=
   [ (false, ⟨[5, 2, 2, 1, 2], 5,

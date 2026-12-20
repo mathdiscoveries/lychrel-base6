@@ -9,10 +9,11 @@ public import LychrelBase6
 /-!
 # Base-6 Lychrel Numbers: Proved Solution (`Solution`)
 
-Discharges every theorem of `Challenge.lean` — all 10 backward-compatible v1/v2 statements
-plus all 9 Lean-proved main results of the companion paper — from the unconditional
-carry-automaton formalization in `LychrelBase6`, using only Lean's standard axioms
-(`propext`, `Quot.sound`, `Classical.choice`).
+Discharges every theorem of `Challenge.lean` — all 8 backward-compatible v1/v2 statements
+plus all 11 declarations covering the 8 kernel-proved core main results and supporting
+Lemma 4 (19 compared declarations total) — from the unconditional carry-automaton
+formalization in `LychrelBase6`, using only Lean's standard axioms (`propext`, `Quot.sound`,
+`Classical.choice`).
 -/
 
 @[expose] public section
@@ -61,11 +62,6 @@ theorem xValue_step12 : ∀ m : ℕ, revAdd6^[12] (xValue m) = xValue (m + 3) :=
 theorem xValue_strictMono : StrictMono xValue :=
   xFam_strictMono
 
-theorem xValue_zero_eq :
-    xValue 0 =
-      10597199767879923759424316990930862796672101123713351165673551415976972661719017382131 :=
-  xFam_zero_eq
-
 theorem yValue_lychrel : ∀ m : ℕ, IsLychrel6 (yValue m) :=
   yFam_lychrel
 
@@ -74,11 +70,6 @@ theorem yValue_step12 : ∀ m : ℕ, revAdd6^[12] (yValue m) = yValue (m + 3) :=
 
 theorem yValue_strictMono : StrictMono yValue :=
   yFam_strictMono
-
-theorem yValue_zero_eq :
-    yValue 0 =
-      293400065643122906317218502532643307621072769521307830691373332756338351497087823275 :=
-  yFam_zero_eq
 
 theorem xValue_disjoint_yValue : ∀ m n : ℕ, xValue m ≠ yValue n :=
   xFam_disjoint_yFam

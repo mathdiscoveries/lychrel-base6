@@ -8,7 +8,10 @@ module
 public import Mathlib.Data.Nat.Digits.Defs
 public import Mathlib.Data.Nat.Digits.Lemmas
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # Base-6 Reverse-and-Add Definitions and Digit-List Bridge (`LychrelBase6`)

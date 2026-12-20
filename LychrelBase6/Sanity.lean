@@ -6,13 +6,14 @@ Authors: Tyler B. Hughes
 module
 
 public import Challenge
-import Mathlib.Tactic
+import Mathlib.Data.Finset.Card
+import Mathlib.Tactic.Common
 
 /-!
-# Definition Sanity Tests and Non-Vacuity Witnesses for `LychrelBase6`
+# Definition Sanity Tests and Hypothesis-Satisfiability Witnesses for `LychrelBase6`
 
 Pure-kernel positive and negative definition checks for every definition in
-`Challenge.lean`, plus non-vacuity witnesses for every quantified theorem in
+`Challenge.lean`, plus hypothesis-satisfiability witnesses for every quantified theorem in
 `Challenge.lean`. Zero `sorry`, zero `native_decide`, standard axioms only.
 -/
 
@@ -152,22 +153,41 @@ theorem advanceAux_neg : advanceAux 6 [] [] 1 2 ≠ [] := by decide
 
 theorem centerEdge_pos :
     centerEdge 6 [] ⟨[], [(1, 2)]⟩ (1, 2) ⟨[], [(1, 2)]⟩ := by
-  refine ⟨by decide, by decide, (1, 2), [], rfl, ?_, rfl⟩
+  refine ⟨by decide, by decide, ?_, rfl⟩
   simp [advanceAux]
 
-theorem centerEdge_neg : ¬ centerEdge 6 [] ⟨[], []⟩ (0, 0) ⟨[], []⟩ := by
-  rintro ⟨-, -, _, _, h, -⟩
-  cases h
+theorem centerEdge_zeroDelay_pos :
+    centerEdge 6 [false] ⟨[⟨0, 1, 0⟩], []⟩ (5, 0) ⟨[⟨0, 1, 0⟩], []⟩ := by
+  refine ⟨by decide, by decide, ?_, rfl⟩
+  decide
+
+theorem centerEdge_neg :
+    ¬ centerEdge 6 [false] ⟨[⟨0, 1, 0⟩], []⟩ (0, 0) ⟨[⟨0, 1, 0⟩], []⟩ := by
+  rintro ⟨-, -, hadv, -⟩
+  have hnil : advanceAux 6 [false] [⟨0, 1, 0⟩] 0 0 = [] := by decide
+  rw [hnil] at hadv
+  exact List.not_mem_nil hadv
 
 theorem centerPath_pos : CenterPath 6 [] ⟨[], []⟩ [] ⟨[], []⟩ :=
   CenterPath.nil ⟨[], []⟩
 
-theorem centerPath_neg : ¬ CenterPath 6 [] ⟨[], []⟩ [(0, 0)] ⟨[], []⟩ := by
+theorem centerPath_zeroDelay_phi_witness :
+    let nd : CenterNode := ⟨[⟨0, 1, 0⟩], []⟩
+    CenterPath 6 [false] nd [(5, 0)] nd ∧
+    CenterPath 6 [false] (phiCenterNode 6 [false] nd)
+      ([(5, 0)].map (phiCol 6)) (phiCenterNode 6 [false] nd) := by
+  constructor
+  · exact CenterPath.cons centerEdge_zeroDelay_pos (CenterPath.nil _)
+  · refine CenterPath.cons ⟨by decide, by decide, ?_, rfl⟩ (CenterPath.nil _)
+    decide
+
+theorem centerPath_neg :
+    ¬ CenterPath 6 [false] ⟨[⟨0, 1, 0⟩], []⟩ [(0, 0)] ⟨[⟨0, 1, 0⟩], []⟩ := by
   intro h
   cases h with
-  | cons he _ =>
-    rcases he with ⟨-, -, _, _, hb, -⟩
-    cases hb
+  | cons he hrest =>
+    cases hrest
+    exact centerEdge_neg he
 
 /-! ## Six-seed trajectories and counting finsets -/
 
@@ -196,7 +216,7 @@ theorem familyOrbitsFinset_neg : 0 ∉ familyOrbitsFinset 0 := by
   rw [hempty] at hp
   exact Finset.notMem_empty p hp
 
-/-! ## Non-vacuity witnesses for every quantified theorem in `Challenge.lean` -/
+/-! ## Hypothesis-satisfiability witnesses for every quantified theorem in `Challenge.lean` -/
 
 theorem nonvac_nat : ∃ (_ : ℕ), True := ⟨0, trivial⟩
 
@@ -214,8 +234,12 @@ theorem nonvac_centerPath_phi :
     ∃ (B : ℕ) (_ : 2 ≤ B) (ov : List Bool) (nd nd' : CenterNode)
       (cols : List (ℕ × ℕ)) (_ : ValidCenterNode B ov nd)
       (_ : ValidCenterNode B ov nd') (_ : ∀ κ ∈ cols, κ.1 < B ∧ κ.2 < B), True :=
-  ⟨6, by decide, [], CenterNode.mk [] [], CenterNode.mk [] [], [],
-    validCenterNode_pos, validCenterNode_pos, (fun _ h => nomatch h), trivial⟩
+  ⟨6, by decide, [false], ⟨[⟨0, 1, 0⟩], []⟩, ⟨[⟨0, 1, 0⟩], []⟩, [(5, 0)],
+    ⟨List.Forall₂.cons (by unfold ValidPhaseState; decide) List.Forall₂.nil,
+      fun _ h => nomatch h⟩,
+    ⟨List.Forall₂.cons (by unfold ValidPhaseState; decide) List.Forall₂.nil,
+      fun _ h => nomatch h⟩,
+    by intro κ hκ; simp at hκ; subst hκ; decide, trivial⟩
 
 theorem nonvac_ge_113 : ∃ (D : ℕ) (_ : 113 ≤ D), True := ⟨113, le_rfl, trivial⟩
 

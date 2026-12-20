@@ -9,10 +9,14 @@ public import LychrelBase6
 /-!
 # Axiom Verification Audit for `LychrelBase6`
 
-Prints the Lean 4 kernel axioms used by every formalized theorem, lemma,
-proposition, and corollary in `LychrelBase6`. A clean audit must show ONLY
-Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER
-`sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
+Prints the Lean 4 kernel axioms used by the 155 explicitly listed public
+library theorems, lemmas, propositions, and corollaries imported from
+`LychrelBase6` (including the 10 library-defined compared theorems; omitting
+separate queries for private proof lemmas and for `Solution.lean`, whose 9
+separately defined compared theorems are audited and recorded in
+`LychrelBase6/receipt.json`). A clean audit must show ONLY Lean's standard
+axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx`,
+`Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
 -/
 
 -- Definitions, base-6 digit-list bridge, and README hand checks (Defs.lean)

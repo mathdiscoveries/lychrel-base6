@@ -12,9 +12,11 @@ public import Mathlib.Order.Monotone.Basic
 /-!
 # Base-6 Lychrel Numbers: Statement Surface (`Challenge`)
 
-Complete statement surface for all 9 Lean-proved main results of the companion paper
-(Theorems 1, 2, 5, 7, 8, Corollaries 3 and 9, Lemma 4, and Proposition 6), together with the
-10 backward-compatible headline theorems of v1/v2.
+Complete statement surface for the 8 kernel-proved core main results of the companion paper
+(Theorems 1, 2, 5, 7, 8, Corollaries 3 and 9, and Proposition 6) plus 1 supporting symbolic
+step lemma (Lemma 4) across 11 companion-paper declarations (Theorems 5 and 8 each use two
+paired declarations), together with the 8 backward-compatible v1/v2 theorems (19 compared
+declarations total; Proposition 10 is an external C certificate only, and Conjecture 11 is open).
 
 Two explicit, strictly increasing, pairwise disjoint infinite families `xFam m` (`xValue m`) and
 `yFam m` (`yValue m`) of natural numbers (`m : ℕ`) never reach a base-6 palindrome under repeated
@@ -256,10 +258,13 @@ def advanceAux (B : ℕ) : List Bool → List PhaseState → ℕ → ℕ →
   | [], _ :: _, _, _ => []
   | _ :: _, [], _, _ => []
 
-/-- Transition relation `(σ, β) → (σ', β')` by column `κ` in the center automaton. -/
+/-- Transition relation `(σ, β) → (σ', β')` by column `κ` in the center automaton,
+supporting both zero-delay (`β = []`) and positive-delay (`β = hd :: tl`) buffers. -/
 def centerEdge (B : ℕ) (ov : List Bool) (nd : CenterNode) (κ : ℕ × ℕ) (nd' : CenterNode) : Prop :=
   κ.1 < B ∧ κ.2 < B ∧
-  ∃ hd tl, nd.β = hd :: tl ∧ (nd'.σ, hd) ∈ advanceAux B ov nd.σ κ.1 κ.2 ∧ nd'.β = tl ++ [κ]
+  match nd.β with
+  | [] => (nd'.σ, κ) ∈ advanceAux B ov nd.σ κ.1 κ.2 ∧ nd'.β = []
+  | hd :: tl => (nd'.σ, hd) ∈ advanceAux B ov nd.σ κ.1 κ.2 ∧ nd'.β = tl ++ [κ]
 
 /-- Multi-step path in the center automaton reading column list `cols`. -/
 inductive CenterPath (B : ℕ) (ov : List Bool) :
@@ -327,12 +332,6 @@ theorem xValue_step12 : ∀ m : ℕ, revAdd6^[12] (xValue m) = xValue (m + 3) :=
 theorem xValue_strictMono : StrictMono xValue := by
   sorry
 
-/-- Exact base-10 value of the smallest Family 1 member `x(0)` (86 decimal digits). -/
-theorem xValue_zero_eq :
-    xValue 0 =
-      10597199767879923759424316990930862796672101123713351165673551415976972661719017382131 := by
-  sorry
-
 /-- Every member of Family 2 is a base-6 Lychrel number. -/
 theorem yValue_lychrel : ∀ m : ℕ, IsLychrel6 (yValue m) := by
   sorry
@@ -345,17 +344,11 @@ theorem yValue_step12 : ∀ m : ℕ, revAdd6^[12] (yValue m) = yValue (m + 3) :=
 theorem yValue_strictMono : StrictMono yValue := by
   sorry
 
-/-- Exact base-10 value of the smallest Family 2 member `y(0)` (84 decimal digits). -/
-theorem yValue_zero_eq :
-    yValue 0 =
-      293400065643122906317218502532643307621072769521307830691373332756338351497087823275 := by
-  sorry
-
 /-- The two infinite families are pairwise disjoint (`x(m) ≠ y(n)` for all `m, n`). -/
 theorem xValue_disjoint_yValue : ∀ m n : ℕ, xValue m ≠ yValue n := by
   sorry
 
-/-! ### Complete Companion-Paper Main Results (All 9 of 10 Lean-Proved Main Results) -/
+/-! ### Complete Companion-Paper Results (8 Kernel-Proved Core Main Results + Supporting Lemma 4 across 11 Declarations) -/
 
 /-- **Theorem 1**: For every `m ≥ 0`, `revAdd6^[12] (xFam m) = xFam (m + 3)` and no iterate
 `revAdd6^[t] (xFam m)` for `t < 12` is a base-6 palindrome. -/

@@ -298,7 +298,7 @@
       "kind": "def",
       "name": "LychrelBase6.centerEdge",
       "type": "ℕ → List Bool → LychrelBase6.CenterNode → ℕ × ℕ → LychrelBase6.CenterNode → Prop",
-      "value": "fun (B : ℕ) (ov : List Bool) (nd : LychrelBase6.CenterNode) (κ : ℕ × ℕ) (nd' : LychrelBase6.CenterNode) =>\n  κ.1 < B ∧\n    κ.2 < B ∧\n      ∃ (hd : ℕ × ℕ) (tl : List (ℕ × ℕ)),\n        nd.β = hd :: tl ∧ (nd'.σ, hd) ∈ LychrelBase6.advanceAux B ov nd.σ κ.1 κ.2 ∧ nd'.β = tl ++ [κ]"
+      "value": "fun (B : ℕ) (ov : List Bool) (nd : LychrelBase6.CenterNode) (κ : ℕ × ℕ) (nd' : LychrelBase6.CenterNode) =>\n  κ.1 < B ∧\n    κ.2 < B ∧\n      match nd.β with\n      | [] => (nd'.σ, κ) ∈ LychrelBase6.advanceAux B ov nd.σ κ.1 κ.2 ∧ nd'.β = []\n      | hd :: tl => (nd'.σ, hd) ∈ LychrelBase6.advanceAux B ov nd.σ κ.1 κ.2 ∧ nd'.β = tl ++ [κ]"
     },
     {
       "kind": "def",
@@ -653,11 +653,6 @@
       "statement_sha256": "9a520454ed4ded499b3fcfa2488849d098c381243e67472b9b62c698671f9532"
     },
     {
-      "name": "LychrelBase6.xValue_zero_eq",
-      "statement": "LychrelBase6.xValue 0 = 10597199767879923759424316990930862796672101123713351165673551415976972661719017382131",
-      "statement_sha256": "47f9e52955aaa66cc60863731f7ac1b4904576b0f52b6ba510829eb5c28ac818"
-    },
-    {
       "name": "LychrelBase6.yFam_cycle_and_no_pal",
       "statement": "∀ (m : ℕ), LychrelBase6.revAdd6^[12] (LychrelBase6.yFam m) = LychrelBase6.yFam (m + 3) ∧ ∀ t < 12, ¬LychrelBase6.IsPalindrome6 (LychrelBase6.revAdd6^[t] (LychrelBase6.yFam m))",
       "statement_sha256": "37d58b7e450c55b112b7bfd72b9794013bd3fa023f6a1e9e6e0010b53f125b99"
@@ -676,11 +671,6 @@
       "name": "LychrelBase6.yValue_strictMono",
       "statement": "StrictMono LychrelBase6.yValue",
       "statement_sha256": "fb7227df55571eeee3192c91427b91379811d844c3c9d4c4e0aec5441029ece3"
-    },
-    {
-      "name": "LychrelBase6.yValue_zero_eq",
-      "statement": "LychrelBase6.yValue 0 = 293400065643122906317218502532643307621072769521307830691373332756338351497087823275",
-      "statement_sha256": "c0dd324f04db6b05f9bd419edc2ec619a32eaa6edd1f9b782020cc0cb4481196"
     }
   ]
 }

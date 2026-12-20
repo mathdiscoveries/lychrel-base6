@@ -1,13 +1,12 @@
 {
   "status": "PASS",
   "verify_file": "LychrelBase6/Verify.lean",
-  "declarations_verified": 155,
-  "axioms_stdout_sha256": "7c93343dad6ab213406a4739b9e65d32ed3bb923a783ab22d3205fc67d4a4318",
+  "print_axioms_statements": 155,
   "kernel_bound": true,
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 65,
+      "line": 67,
       "kind": "division_operator",
       "declaration": "LychrelBase6.addLSB6Aux",
       "snippet": "let res := addLSB6Aux as bs (s / 6)",
@@ -18,7 +17,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 191,
+      "line": 193,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase6.compDigit6",
       "snippet": "5 - d",
@@ -32,7 +31,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 428,
+      "line": 421,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase6.familyOrbitsFinset_card_of_ge",
       "snippet": "(familyOrbitsFinset D).card = 12 * (D - 110)",
@@ -46,7 +45,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 244,
+      "line": 246,
       "kind": "division_operator",
       "declaration": "LychrelBase6.fullColumn",
       "snippet": "([0, 1].filter (fun b => (s + b) / B == r)).map",
@@ -75,7 +74,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 434,
+      "line": 427,
       "kind": "junk_value_api",
       "declaration": "LychrelBase6.lychrel6_ncard_lt_pow_ge",
       "api": "Set.ncard",
@@ -90,7 +89,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 434,
+      "line": 427,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase6.lychrel6_ncard_lt_pow_ge",
       "snippet": "12 * (D - 110) ≤ Set.ncard {n : ℕ | n < 6 ^ D ∧ IsLychrel6 n}",
@@ -104,7 +103,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 220,
+      "line": 222,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase6.phiCol",
       "snippet": "(B - 1 - κ.1, B - 1 - κ.2)",
@@ -118,7 +117,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 210,
+      "line": 212,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase6.phiPhase",
       "snippet": "a := 1 - st.a",
@@ -132,7 +131,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 300,
+      "line": 305,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase6.seedCount",
       "snippet": "if L₀ ≤ D then 2 * (D + 1 - L₀) else 0",
@@ -146,7 +145,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 401,
+      "line": 394,
       "kind": "division_operator",
       "declaration": "LychrelBase6.stepFormN_xForm0_yForm0_overflows",
       "snippet": "(stepFormN xForm0 t).2 = t / 2 ∧ (stepFormN yForm0 t).2 = t / 2",
@@ -161,7 +160,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 386,
+      "line": 379,
       "kind": "nat_truncating_sub",
       "declaration": "LychrelBase6.stepForm_sound",
       "snippet": "formVal (stepForm F).1 (if (stepForm F).2 then k - 1 else k)",
@@ -180,17 +179,1419 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 21,
-    "exact_lean_claims": 21,
+    "total_claims": 19,
+    "exact_lean_claims": 19,
     "lean_coverage_pct": 100.0,
     "counts_by_fidelity": {
-      "exact": 21,
+      "exact": 19,
       "weaker": 0,
       "different": 0,
       "unformalized": 0
     },
     "errors": []
   },
+  "target": "LychrelBase6",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "LychrelBase6/Sanity.lean",
+  "source_files": 7,
+  "sources_sha256": "fef3ce4cd7b138f7f82fad5b132b6e937970c641dbd5b6dda9cb249b43e61cf0",
+  "per_file_sha256": {
+    "LychrelBase6.lean": "feb018bb7099c07648cbb4ca36f7e2516a6efa917b4a0a92564d4622b4bef4fa",
+    "LychrelBase6/CarryEngine.lean": "37e0aca11c5bc7cc729c149c9842d9b246e7a9d2cb0f5ab7e420b370bd078a9d",
+    "LychrelBase6/Defs.lean": "53e9225623418336f95cf6a9920c3bd171d1617040ae7437c95ee3acfbd775ce",
+    "LychrelBase6/DualityAndCounting.lean": "3a0a35e4d8433b409338aa55a24e4d181805206f5addb2d1e7609b95e412d55d",
+    "LychrelBase6/Families.lean": "70b5588f32e68e354d8309ae23beddde11d2f9e2ce81d35540c598a95a8264ec",
+    "LychrelBase6/Sanity.lean": "6be8589369098b9a25ae9f740c6d5fd55f770f8c27928c4926380b89fa814ee1",
+    "LychrelBase6/Verify.lean": "f43852fe13dcae802220d4d9d634bc11090685a2e71f3d2af6bc4435fc80138a"
+  },
+  "inputs_sha256": {
+    "LychrelBase6/Verify.lean": "f43852fe13dcae802220d4d9d634bc11090685a2e71f3d2af6bc4435fc80138a",
+    "LychrelBase6.lean": "feb018bb7099c07648cbb4ca36f7e2516a6efa917b4a0a92564d4622b4bef4fa",
+    "LychrelBase6/CarryEngine.lean": "37e0aca11c5bc7cc729c149c9842d9b246e7a9d2cb0f5ab7e420b370bd078a9d",
+    "LychrelBase6/Defs.lean": "53e9225623418336f95cf6a9920c3bd171d1617040ae7437c95ee3acfbd775ce",
+    "LychrelBase6/DualityAndCounting.lean": "3a0a35e4d8433b409338aa55a24e4d181805206f5addb2d1e7609b95e412d55d",
+    "LychrelBase6/Families.lean": "70b5588f32e68e354d8309ae23beddde11d2f9e2ce81d35540c598a95a8264ec",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "7a4f4a72148ab294521626b5045d45b5faf949a95db865cbec50d22346e0fb0a"
+  },
+  "per_file_code_signatures": {
+    "LychrelBase6.lean": {
+      "code_sha256": "52935de98d66aa56416a9ede8308b5720e009253d59d51820fc0e0f8d441a43c",
+      "code_lines": 5,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LychrelBase6/CarryEngine.lean": {
+      "code_sha256": "0043caf168400c5efa5c359dfc0aa6d96a4e45ab499726a2ef169525a674171f",
+      "code_lines": 421,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          257,
+          false,
+          "decl_doc"
+        ],
+        [
+          267,
+          false,
+          "decl_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ],
+        [
+          355,
+          false,
+          "decl_doc"
+        ],
+        [
+          359,
+          false,
+          "decl_doc"
+        ],
+        [
+          369,
+          false,
+          "decl_doc"
+        ],
+        [
+          373,
+          false,
+          "decl_doc"
+        ],
+        [
+          395,
+          false,
+          "decl_doc"
+        ],
+        [
+          397,
+          false,
+          "decl_doc"
+        ],
+        [
+          402,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LychrelBase6/Defs.lean": {
+      "code_sha256": "0f22e2d3456048c012670de8c10405d2616649e7f4ce99de0d85553552a4bddd",
+      "code_lines": 310,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          263,
+          false,
+          "decl_doc"
+        ],
+        [
+          266,
+          false,
+          "decl_doc"
+        ],
+        [
+          272,
+          false,
+          "decl_doc"
+        ],
+        [
+          279,
+          false,
+          "decl_doc"
+        ],
+        [
+          284,
+          false,
+          "mod_doc"
+        ],
+        [
+          284,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          299,
+          false,
+          "decl_doc"
+        ],
+        [
+          304,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LychrelBase6/DualityAndCounting.lean": {
+      "code_sha256": "e1c8914c79d9e0defcfc7152bb4ba403cd188ecbee3fdd95f58d77a150bb24e3",
+      "code_lines": 1767,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          234,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          242,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "mod_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          282,
+          false,
+          "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          290,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ],
+        [
+          310,
+          false,
+          "decl_doc"
+        ],
+        [
+          312,
+          false,
+          "decl_doc"
+        ],
+        [
+          320,
+          false,
+          "decl_doc"
+        ],
+        [
+          324,
+          false,
+          "decl_doc"
+        ],
+        [
+          326,
+          false,
+          "decl_doc"
+        ],
+        [
+          328,
+          false,
+          "decl_doc"
+        ],
+        [
+          331,
+          false,
+          "decl_doc"
+        ],
+        [
+          342,
+          false,
+          "decl_doc"
+        ],
+        [
+          367,
+          false,
+          "decl_doc"
+        ],
+        [
+          369,
+          false,
+          "decl_doc"
+        ],
+        [
+          372,
+          false,
+          "decl_doc"
+        ],
+        [
+          387,
+          false,
+          "decl_doc"
+        ],
+        [
+          410,
+          false,
+          "decl_doc"
+        ],
+        [
+          414,
+          false,
+          "decl_doc"
+        ],
+        [
+          416,
+          false,
+          "decl_doc"
+        ],
+        [
+          431,
+          false,
+          "decl_doc"
+        ],
+        [
+          450,
+          false,
+          "decl_doc"
+        ],
+        [
+          470,
+          false,
+          "decl_doc"
+        ],
+        [
+          480,
+          false,
+          "decl_doc"
+        ],
+        [
+          502,
+          false,
+          "decl_doc"
+        ],
+        [
+          532,
+          false,
+          "decl_doc"
+        ],
+        [
+          537,
+          false,
+          "decl_doc"
+        ],
+        [
+          563,
+          false,
+          "decl_doc"
+        ],
+        [
+          600,
+          false,
+          "decl_doc"
+        ],
+        [
+          607,
+          false,
+          "decl_doc"
+        ],
+        [
+          638,
+          false,
+          "decl_doc"
+        ],
+        [
+          641,
+          false,
+          "decl_doc"
+        ],
+        [
+          645,
+          false,
+          "decl_doc"
+        ],
+        [
+          657,
+          false,
+          "decl_doc"
+        ],
+        [
+          697,
+          false,
+          "decl_doc"
+        ],
+        [
+          703,
+          false,
+          "decl_doc"
+        ],
+        [
+          1046,
+          false,
+          "decl_doc"
+        ],
+        [
+          1075,
+          false,
+          "mod_doc"
+        ],
+        [
+          1075,
+          false,
+          "decl_doc"
+        ],
+        [
+          1092,
+          false,
+          "decl_doc"
+        ],
+        [
+          1096,
+          false,
+          "decl_doc"
+        ],
+        [
+          1102,
+          false,
+          "decl_doc"
+        ],
+        [
+          1107,
+          false,
+          "decl_doc"
+        ],
+        [
+          1112,
+          false,
+          "decl_doc"
+        ],
+        [
+          1116,
+          false,
+          "decl_doc"
+        ],
+        [
+          1120,
+          false,
+          "decl_doc"
+        ],
+        [
+          1131,
+          false,
+          "decl_doc"
+        ],
+        [
+          1142,
+          false,
+          "decl_doc"
+        ],
+        [
+          1144,
+          false,
+          "decl_doc"
+        ],
+        [
+          1146,
+          false,
+          "decl_doc"
+        ],
+        [
+          1153,
+          false,
+          "decl_doc"
+        ],
+        [
+          1160,
+          false,
+          "decl_doc"
+        ],
+        [
+          1164,
+          false,
+          "decl_doc"
+        ],
+        [
+          1168,
+          false,
+          "decl_doc"
+        ],
+        [
+          1170,
+          false,
+          "decl_doc"
+        ],
+        [
+          1172,
+          false,
+          "decl_doc"
+        ],
+        [
+          1200,
+          false,
+          "decl_doc"
+        ],
+        [
+          1208,
+          false,
+          "decl_doc"
+        ],
+        [
+          1260,
+          false,
+          "decl_doc"
+        ],
+        [
+          1269,
+          false,
+          "decl_doc"
+        ],
+        [
+          1278,
+          false,
+          "decl_doc"
+        ],
+        [
+          1298,
+          false,
+          "decl_doc"
+        ],
+        [
+          1475,
+          false,
+          "decl_doc"
+        ],
+        [
+          1505,
+          false,
+          "decl_doc"
+        ],
+        [
+          1535,
+          false,
+          "decl_doc"
+        ],
+        [
+          1558,
+          false,
+          "decl_doc"
+        ],
+        [
+          1564,
+          false,
+          "decl_doc"
+        ],
+        [
+          1570,
+          false,
+          "decl_doc"
+        ],
+        [
+          1576,
+          false,
+          "decl_doc"
+        ],
+        [
+          1583,
+          false,
+          "decl_doc"
+        ],
+        [
+          1590,
+          false,
+          "decl_doc"
+        ],
+        [
+          1592,
+          false,
+          "decl_doc"
+        ],
+        [
+          1602,
+          false,
+          "decl_doc"
+        ],
+        [
+          1613,
+          false,
+          "decl_doc"
+        ],
+        [
+          1652,
+          false,
+          "mod_doc"
+        ],
+        [
+          1652,
+          false,
+          "decl_doc"
+        ],
+        [
+          1654,
+          false,
+          "decl_doc"
+        ],
+        [
+          1658,
+          false,
+          "decl_doc"
+        ],
+        [
+          1660,
+          false,
+          "decl_doc"
+        ],
+        [
+          1675,
+          false,
+          "decl_doc"
+        ],
+        [
+          1696,
+          false,
+          "decl_doc"
+        ],
+        [
+          1707,
+          false,
+          "decl_doc"
+        ],
+        [
+          1716,
+          false,
+          "decl_doc"
+        ],
+        [
+          1723,
+          false,
+          "decl_doc"
+        ],
+        [
+          1735,
+          false,
+          "decl_doc"
+        ],
+        [
+          1742,
+          false,
+          "decl_doc"
+        ],
+        [
+          1759,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LychrelBase6/Families.lean": {
+      "code_sha256": "826445b8e1b07d0df847bccfa2d12aa696340789d3a406fb67b45673bb2f64f4",
+      "code_lines": 317,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          160,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "mod_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          281,
+          false,
+          "decl_doc"
+        ],
+        [
+          292,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          296,
+          false,
+          "decl_doc"
+        ],
+        [
+          298,
+          false,
+          "decl_doc"
+        ],
+        [
+          300,
+          false,
+          "decl_doc"
+        ],
+        [
+          305,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "mod_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ],
+        [
+          314,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LychrelBase6/Sanity.lean": {
+      "code_sha256": "ad10ae11764fcc9396a51dac6ce889a1985e3e98b088a08b98bc542466674e36",
+      "code_lines": 162,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "mod_doc"
+        ],
+        [
+          46,
+          false,
+          "mod_doc"
+        ],
+        [
+          66,
+          false,
+          "mod_doc"
+        ],
+        [
+          125,
+          false,
+          "mod_doc"
+        ],
+        [
+          143,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LychrelBase6/Verify.lean": {
+      "code_sha256": "2a859a6cc363b340184cc2e76e18776e1b8dcfbe6e8b39695f53eaff94756c18",
+      "code_lines": 157,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "7a4f4a72148ab294521626b5045d45b5faf949a95db865cbec50d22346e0fb0a",
+    "lakefile.toml": "5cb3760ae5732763716536cf37e9ac33adb29bbddcadf1010f8beb3d04bc5f5d"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "LychrelBase6Sanity.xForm0_pos",
+      "LychrelBase6Sanity.rev6_neg",
+      "LychrelBase6Sanity.yFam_pos",
+      "LychrelBase6Sanity.advanceAux_pos",
+      "LychrelBase6Sanity.isPalindrome6_neg",
+      "LychrelBase6Sanity.validForm_neg",
+      "LychrelBase6Sanity.sixSeed_neg",
+      "LychrelBase6Sanity.evalForm_neg",
+      "LychrelBase6Sanity.xValue_neg",
+      "LychrelBase6Sanity.compDigit6_neg",
+      "LychrelBase6Sanity.xValue_pos",
+      "LychrelBase6Sanity.yValue_pos",
+      "LychrelBase6Sanity.nonvac_nat",
+      "LychrelBase6Sanity.familyOrbitsFinset_pos",
+      "LychrelBase6Sanity.fullColumn_neg",
+      "LychrelBase6Sanity.ofDigits6MSB_pos",
+      "LychrelBase6Sanity.validForm_pos",
+      "LychrelBase6Sanity.sixSeedBaseLen_neg",
+      "LychrelBase6Sanity.nonvac_le_12",
+      "LychrelBase6Sanity.revAdd6_pos",
+      "LychrelBase6Sanity.yForm0_neg",
+      "LychrelBase6Sanity.phiCol_pos",
+      "LychrelBase6Sanity.phiPhase_neg",
+      "LychrelBase6Sanity.compList6_neg",
+      "LychrelBase6Sanity.yForm0_pos",
+      "LychrelBase6Sanity.centerEdge_zeroDelay_pos",
+      "LychrelBase6Sanity.orbitPairsFinset_neg",
+      "LychrelBase6Sanity.phiPhase_pos",
+      "LychrelBase6Sanity.yDigits_neg",
+      "LychrelBase6Sanity.isPalindrome6_pos",
+      "LychrelBase6Sanity.xForm0_neg",
+      "LychrelBase6Sanity.phiCol_neg",
+      "LychrelBase6Sanity.finishStepForm_pos",
+      "LychrelBase6Sanity.xFam_neg",
+      "LychrelBase6Sanity.validStateVec_pos",
+      "LychrelBase6Sanity.formVal_neg",
+      "LychrelBase6Sanity.xDigits_pos",
+      "LychrelBase6Sanity.compDigit6_pos",
+      "LychrelBase6Sanity.phiState_pos",
+      "LychrelBase6Sanity.phiCenterNode_pos",
+      "LychrelBase6Sanity.validPhaseState_neg",
+      "LychrelBase6Sanity.validPhaseState_pos",
+      "LychrelBase6Sanity.stepForm_pos",
+      "LychrelBase6Sanity.sixSeedMap_pos",
+      "LychrelBase6Sanity.yValue_neg",
+      "LychrelBase6Sanity.centerPath_pos",
+      "LychrelBase6Sanity.centerPath_neg",
+      "LychrelBase6Sanity.stepFormN_neg",
+      "LychrelBase6Sanity.nonvac_two_nat",
+      "LychrelBase6Sanity.phiState_neg",
+      "LychrelBase6Sanity.nonvac_seed_pair",
+      "LychrelBase6Sanity.xDigits_neg",
+      "LychrelBase6Sanity.validCenterNode_pos",
+      "LychrelBase6Sanity.addLSB6Aux_neg",
+      "LychrelBase6Sanity.yFam_neg",
+      "LychrelBase6Sanity.seedCount_pos",
+      "LychrelBase6Sanity.stepForm_neg",
+      "LychrelBase6Sanity.evalForm_pos",
+      "LychrelBase6Sanity.fullColumn_pos",
+      "LychrelBase6Sanity.formVal_pos",
+      "LychrelBase6Sanity.familyOrbitsFinset_neg",
+      "LychrelBase6Sanity.nonvac_centerPath_phi",
+      "LychrelBase6Sanity.nonvac_ge_113",
+      "LychrelBase6Sanity.validStateVec_neg",
+      "LychrelBase6Sanity.xFam_pos",
+      "LychrelBase6Sanity.isLychrel6_pos",
+      "LychrelBase6Sanity.ofDigits6MSB_neg",
+      "LychrelBase6Sanity.advanceAux_neg",
+      "LychrelBase6Sanity.centerEdge_neg",
+      "LychrelBase6Sanity.sixSeedMap_neg",
+      "LychrelBase6Sanity.nonvac_stepForm_sound",
+      "LychrelBase6Sanity.centerEdge_pos",
+      "LychrelBase6Sanity.compList6_pos",
+      "LychrelBase6Sanity.validCenterNode_neg",
+      "LychrelBase6Sanity.stepFormN_pos",
+      "LychrelBase6Sanity.phiCenterNode_neg",
+      "LychrelBase6Sanity.centerPath_zeroDelay_phi_witness",
+      "LychrelBase6Sanity.rev6_pos",
+      "LychrelBase6Sanity.sixSeedBaseLen_pos",
+      "LychrelBase6Sanity.seedCount_neg",
+      "LychrelBase6Sanity.yDigits_pos",
+      "LychrelBase6Sanity.orbitPairsFinset_pos",
+      "LychrelBase6Sanity.sixSeed_pos",
+      "LychrelBase6Sanity.revAdd6_neg",
+      "LychrelBase6Sanity.isLychrel6_neg",
+      "LychrelBase6Sanity.addLSB6Aux_pos",
+      "LychrelBase6Sanity.finishStepForm_neg"
+    ],
+    "nonvacuous_witnesses": 4,
+    "positive_tests": 41,
+    "negative_tests": 39,
+    "errors": []
+  },
+  "declarations_verified": 155,
+  "axioms_stdout_sha256": "7c93343dad6ab213406a4739b9e65d32ed3bb923a783ab22d3205fc67d4a4318",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -350,6 +1751,7 @@
       "LychrelBase6.lychrel6_ncard_le_pow_110_add_two_mul": "∀ (N : Nat),   instLENat.le (Nat.instMax.max 10 (instHMul.hMul 24 N))     (Set.ofPred fun n =>         And (instLENat.le n (instHPow.hPow 6 (instHAdd.hAdd 110 (instHMul.hMul 2 N))))           (LychrelBase6.IsLychrel6 n)).ncard",
       "LychrelBase6.lychrel6_ncard_le_pow_110_add_six_mul": "∀ (k : Nat),   instLENat.le (Nat.instMax.max 10 (instHMul.hMul 72 k))     (Set.ofPred fun n =>         And (instLENat.le n (instHPow.hPow 6 (instHAdd.hAdd 110 (instHMul.hMul 6 k))))           (LychrelBase6.IsLychrel6 n)).ncard"
     },
+    "verify_axiom_queries_count": 155,
     "trusted_definition_surface": [
       "LychrelBase6.CenterNode (LychrelBase6.DualityAndCounting)",
       "LychrelBase6.CenterNode.mk (LychrelBase6.DualityAndCounting)",
@@ -399,6 +1801,7 @@
       "LychrelBase6.carrySignal01 (LychrelBase6.DualityAndCounting)",
       "LychrelBase6.carrySignal10 (LychrelBase6.DualityAndCounting)",
       "LychrelBase6.centerEdge (LychrelBase6.DualityAndCounting)",
+      "LychrelBase6.centerEdge.match_1 (LychrelBase6.DualityAndCounting)",
       "LychrelBase6.checkDirectCycle (LychrelBase6.CarryEngine)",
       "LychrelBase6.checkDirectCycleAux (LychrelBase6.CarryEngine)",
       "LychrelBase6.checkDirectCycleAux._f (LychrelBase6.CarryEngine)",
@@ -489,8 +1892,10 @@
       "LychrelBase6.yForm0 (LychrelBase6.Families)",
       "LychrelBase6.yForms13 (LychrelBase6.DualityAndCounting)"
     ],
-    "custom_definition_count": 137,
-    "spec_comparator_checked": 89,
+    "custom_definition_count": 138,
+    "spec_comparator_checked": 87,
+    "spec_comparator_theorems_checked": 19,
+    "spec_comparator_definitions_checked": 68,
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -502,11 +1907,9 @@
       "LychrelBase6.xValue_lychrel": "∀ (m : ℕ), LychrelBase6.IsLychrel6 (LychrelBase6.xValue m)",
       "LychrelBase6.xValue_step12": "∀ (m : ℕ), LychrelBase6.revAdd6^[12] (LychrelBase6.xValue m) = LychrelBase6.xValue (m + 3)",
       "LychrelBase6.xValue_strictMono": "StrictMono LychrelBase6.xValue",
-      "LychrelBase6.xValue_zero_eq": "LychrelBase6.xValue 0 = 10597199767879923759424316990930862796672101123713351165673551415976972661719017382131",
       "LychrelBase6.yValue_lychrel": "∀ (m : ℕ), LychrelBase6.IsLychrel6 (LychrelBase6.yValue m)",
       "LychrelBase6.yValue_step12": "∀ (m : ℕ), LychrelBase6.revAdd6^[12] (LychrelBase6.yValue m) = LychrelBase6.yValue (m + 3)",
       "LychrelBase6.yValue_strictMono": "StrictMono LychrelBase6.yValue",
-      "LychrelBase6.yValue_zero_eq": "LychrelBase6.yValue 0 = 293400065643122906317218502532643307621072769521307830691373332756338351497087823275",
       "LychrelBase6.xValue_disjoint_yValue": "∀ (m n : ℕ), LychrelBase6.xValue m ≠ LychrelBase6.yValue n",
       "LychrelBase6.xFam_cycle_and_no_pal": "∀ (m : ℕ), LychrelBase6.revAdd6^[12] (LychrelBase6.xFam m) = LychrelBase6.xFam (m + 3) ∧ ∀ t < 12, ¬LychrelBase6.IsPalindrome6 (LychrelBase6.revAdd6^[t] (LychrelBase6.xFam m))",
       "LychrelBase6.yFam_cycle_and_no_pal": "∀ (m : ℕ), LychrelBase6.revAdd6^[12] (LychrelBase6.yFam m) = LychrelBase6.yFam (m + 3) ∧ ∀ t < 12, ¬LychrelBase6.IsPalindrome6 (LychrelBase6.revAdd6^[t] (LychrelBase6.yFam m))",
@@ -525,11 +1928,9 @@
       "LychrelBase6.xValue_lychrel": "bcdce53c4b25b8010acbe5243ddf150bad37e1e82070f7e9d9e31977e4a9cf52",
       "LychrelBase6.xValue_step12": "bd99f4360bfdfe452e435c31b7b8d71ce4c3c5089aa6cd6de004e7b6261455f6",
       "LychrelBase6.xValue_strictMono": "9a520454ed4ded499b3fcfa2488849d098c381243e67472b9b62c698671f9532",
-      "LychrelBase6.xValue_zero_eq": "47f9e52955aaa66cc60863731f7ac1b4904576b0f52b6ba510829eb5c28ac818",
       "LychrelBase6.yValue_lychrel": "385513efbabd9b92557bbc735e13fe7a6713dd0a7090f5148e4851e0b6c17cf6",
       "LychrelBase6.yValue_step12": "6c8fecddf3623fed5a99fa6b072ada8d069b98be72b4f711be0235d0e9ac79ac",
       "LychrelBase6.yValue_strictMono": "fb7227df55571eeee3192c91427b91379811d844c3c9d4c4e0aec5441029ece3",
-      "LychrelBase6.yValue_zero_eq": "c0dd324f04db6b05f9bd419edc2ec619a32eaa6edd1f9b782020cc0cb4481196",
       "LychrelBase6.xValue_disjoint_yValue": "591bf189233316830d43868c8b5866528690d07fc930d51a128b6ae8bb320fef",
       "LychrelBase6.xFam_cycle_and_no_pal": "60c02665eed767a2af6aeac534a83edd40aa40c75be65c6b24e31d8680a0cee9",
       "LychrelBase6.yFam_cycle_and_no_pal": "37d58b7e450c55b112b7bfd72b9794013bd3fa023f6a1e9e6e0010b53f125b99",
@@ -548,11 +1949,9 @@
       "LychrelBase6.xValue_lychrel": 2,
       "LychrelBase6.xValue_step12": 1,
       "LychrelBase6.xValue_strictMono": 0,
-      "LychrelBase6.xValue_zero_eq": 0,
       "LychrelBase6.yValue_lychrel": 2,
       "LychrelBase6.yValue_step12": 1,
       "LychrelBase6.yValue_strictMono": 0,
-      "LychrelBase6.yValue_zero_eq": 0,
       "LychrelBase6.xValue_disjoint_yValue": 2,
       "LychrelBase6.xFam_cycle_and_no_pal": 1,
       "LychrelBase6.yFam_cycle_and_no_pal": 1,
@@ -566,16 +1965,35 @@
       "LychrelBase6.familyOrbitsFinset_card_of_ge": 2,
       "LychrelBase6.lychrel6_ncard_lt_pow_ge": 2
     },
+    "witness_coverage": {
+      "LychrelBase6.infinite_lychrel6": "inapplicable",
+      "LychrelBase6.xValue_lychrel": "inapplicable",
+      "LychrelBase6.xValue_step12": "inapplicable",
+      "LychrelBase6.xValue_strictMono": "inapplicable",
+      "LychrelBase6.yValue_lychrel": "inapplicable",
+      "LychrelBase6.yValue_step12": "inapplicable",
+      "LychrelBase6.yValue_strictMono": "inapplicable",
+      "LychrelBase6.xValue_disjoint_yValue": "inapplicable",
+      "LychrelBase6.xFam_cycle_and_no_pal": "inapplicable",
+      "LychrelBase6.yFam_cycle_and_no_pal": "inapplicable",
+      "LychrelBase6.sixSeedMap_pos_and_lychrel": "inapplicable",
+      "LychrelBase6.stepForm_sound": "required",
+      "LychrelBase6.stepFormN_xForm0_yForm0_duality": "required",
+      "LychrelBase6.stepFormN_xForm0_yForm0_overflows": "required",
+      "LychrelBase6.centerPath_phi": "required",
+      "LychrelBase6.sixSeedMap_injective": "inapplicable",
+      "LychrelBase6.mem_familyOrbitsFinset_iff": "inapplicable",
+      "LychrelBase6.familyOrbitsFinset_card_of_ge": "required",
+      "LychrelBase6.lychrel6_ncard_lt_pow_ge": "required"
+    },
     "nonvacuity": {
       "LychrelBase6.infinite_lychrel6": "True",
       "LychrelBase6.xValue_lychrel": "∃ (m : ℕ) (j : ℕ), True",
       "LychrelBase6.xValue_step12": "∃ (m : ℕ), True",
       "LychrelBase6.xValue_strictMono": "True",
-      "LychrelBase6.xValue_zero_eq": "True",
       "LychrelBase6.yValue_lychrel": "∃ (m : ℕ) (j : ℕ), True",
       "LychrelBase6.yValue_step12": "∃ (m : ℕ), True",
       "LychrelBase6.yValue_strictMono": "True",
-      "LychrelBase6.yValue_zero_eq": "True",
       "LychrelBase6.xValue_disjoint_yValue": "∃ (m : ℕ) (n : ℕ), True",
       "LychrelBase6.xFam_cycle_and_no_pal": "∃ (m : ℕ), True",
       "LychrelBase6.yFam_cycle_and_no_pal": "∃ (m : ℕ), True",
@@ -600,13 +2018,9 @@
       "LychrelBase6.lychrel6_ncard_lt_pow_ge": [
         "LychrelBase6Sanity.nonvac_ge_113"
       ],
-      "LychrelBase6.mem_familyOrbitsFinset_iff": [
-        "LychrelBase6Sanity.nonvac_two_nat"
-      ],
+      "LychrelBase6.mem_familyOrbitsFinset_iff": [],
       "LychrelBase6.sixSeedMap_injective": [],
-      "LychrelBase6.sixSeedMap_pos_and_lychrel": [
-        "LychrelBase6Sanity.nonvac_seed_pair"
-      ],
+      "LychrelBase6.sixSeedMap_pos_and_lychrel": [],
       "LychrelBase6.stepFormN_xForm0_yForm0_duality": [
         "LychrelBase6Sanity.nonvac_le_12"
       ],
@@ -616,31 +2030,15 @@
       "LychrelBase6.stepForm_sound": [
         "LychrelBase6Sanity.nonvac_stepForm_sound"
       ],
-      "LychrelBase6.xFam_cycle_and_no_pal": [
-        "LychrelBase6Sanity.nonvac_nat"
-      ],
-      "LychrelBase6.xValue_disjoint_yValue": [
-        "LychrelBase6Sanity.nonvac_two_nat"
-      ],
-      "LychrelBase6.xValue_lychrel": [
-        "LychrelBase6Sanity.nonvac_two_nat"
-      ],
-      "LychrelBase6.xValue_step12": [
-        "LychrelBase6Sanity.nonvac_nat"
-      ],
+      "LychrelBase6.xFam_cycle_and_no_pal": [],
+      "LychrelBase6.xValue_disjoint_yValue": [],
+      "LychrelBase6.xValue_lychrel": [],
+      "LychrelBase6.xValue_step12": [],
       "LychrelBase6.xValue_strictMono": [],
-      "LychrelBase6.xValue_zero_eq": [],
-      "LychrelBase6.yFam_cycle_and_no_pal": [
-        "LychrelBase6Sanity.nonvac_nat"
-      ],
-      "LychrelBase6.yValue_lychrel": [
-        "LychrelBase6Sanity.nonvac_two_nat"
-      ],
-      "LychrelBase6.yValue_step12": [
-        "LychrelBase6Sanity.nonvac_nat"
-      ],
-      "LychrelBase6.yValue_strictMono": [],
-      "LychrelBase6.yValue_zero_eq": []
+      "LychrelBase6.yFam_cycle_and_no_pal": [],
+      "LychrelBase6.yValue_lychrel": [],
+      "LychrelBase6.yValue_step12": [],
+      "LychrelBase6.yValue_strictMono": []
     },
     "surface": [
       "LychrelBase6.IsLychrel6",
@@ -683,6 +2081,50 @@
       "LychrelBase6.advanceAux",
       "LychrelBase6.fullColumn",
       "LychrelBase6.CenterPath.nil",
+      "LychrelBase6.ValidCenterNode",
+      "LychrelBase6.ValidStateVec",
+      "LychrelBase6.ValidPhaseState",
+      "LychrelBase6.familyOrbitsFinset",
+      "LychrelBase6.orbitPairsFinset",
+      "LychrelBase6.sixSeedBaseLen",
+      "LychrelBase6.seedCount"
+    ],
+    "domain_model_surface": [
+      "LychrelBase6.IsLychrel6",
+      "LychrelBase6.revAdd6",
+      "LychrelBase6.rev6",
+      "LychrelBase6.IsPalindrome6",
+      "LychrelBase6.xValue",
+      "LychrelBase6.xDigits",
+      "LychrelBase6.yValue",
+      "LychrelBase6.yDigits",
+      "LychrelBase6.xFam",
+      "LychrelBase6.xForm0",
+      "LychrelBase6.Form",
+      "LychrelBase6.formVal",
+      "LychrelBase6.evalForm",
+      "LychrelBase6.ofDigits6MSB",
+      "LychrelBase6.yFam",
+      "LychrelBase6.yForm0",
+      "LychrelBase6.sixSeedMap",
+      "LychrelBase6.sixSeed",
+      "LychrelBase6.stepForm",
+      "LychrelBase6.finishStepForm",
+      "LychrelBase6.addLSB6Aux",
+      "LychrelBase6.ValidForm",
+      "LychrelBase6.compDigit6",
+      "LychrelBase6.compList6",
+      "LychrelBase6.stepFormN",
+      "LychrelBase6.phiCol",
+      "LychrelBase6.phiCenterNode",
+      "LychrelBase6.CenterNode",
+      "LychrelBase6.PhaseState",
+      "LychrelBase6.phiState",
+      "LychrelBase6.phiPhase",
+      "LychrelBase6.CenterPath",
+      "LychrelBase6.centerEdge",
+      "LychrelBase6.advanceAux",
+      "LychrelBase6.fullColumn",
       "LychrelBase6.ValidCenterNode",
       "LychrelBase6.ValidStateVec",
       "LychrelBase6.ValidPhaseState",
@@ -818,17 +2260,6 @@
         ],
         "name": "LychrelBase6Sanity.xForm0_pos",
         "statement": "LychrelBase6.xForm0.h = 5"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "LychrelBase6.PhaseState",
-          "LychrelBase6.advanceAux"
-        ],
-        "name": "LychrelBase6.advanceAux.eq_1",
-        "statement": "∀ (B x x_1 : ℕ), LychrelBase6.advanceAux B [] [] x x_1 = [([], x, x_1)]"
       },
       {
         "axioms": [
@@ -1009,18 +2440,6 @@
         "statement": "LychrelBase6.ofDigits6MSB [2, 1] = 13"
       },
       {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "LychrelBase6.Form",
-          "LychrelBase6Sanity.sampleForm",
-          "LychrelBase6.Form.mk"
-        ],
-        "name": "LychrelBase6Sanity.sampleForm.eq_1",
-        "statement": "LychrelBase6Sanity.sampleForm = { A := [1], h := 5, M := [0], l := 0, Z := [1] }"
-      },
-      {
         "axioms": [
           "propext",
           "Quot.sound"
@@ -1122,6 +2541,22 @@
         ],
         "name": "LychrelBase6Sanity.yForm0_pos",
         "statement": "LychrelBase6.yForm0.h = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.centerEdge",
+          "LychrelBase6.CenterNode.mk",
+          "LychrelBase6.PhaseState",
+          "LychrelBase6.PhaseState.mk"
+        ],
+        "name": "LychrelBase6Sanity.centerEdge_zeroDelay_pos",
+        "statement": "LychrelBase6.centerEdge 6 [false] { σ := [{ a := 0, r := 1, p := 0 }], β := [] } (5, 0) { σ := [{ a := 0, r := 1, p := 0 }], β := [] }"
       },
       {
         "axioms": [
@@ -1304,17 +2739,6 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
-          "LychrelBase6.PhaseState",
-          "LychrelBase6.advanceAux"
-        ],
-        "name": "LychrelBase6.advanceAux.eq_3",
-        "statement": "∀ (B x x_1 : ℕ) (head : LychrelBase6.PhaseState) (tail : List LychrelBase6.PhaseState), LychrelBase6.advanceAux B [] (head :: tail) x x_1 = []"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
           "LychrelBase6.ValidPhaseState",
           "LychrelBase6.PhaseState.mk"
         ],
@@ -1382,10 +2806,11 @@
         "constants": [
           "LychrelBase6.CenterPath",
           "LychrelBase6.CenterNode.mk",
-          "LychrelBase6.PhaseState"
+          "LychrelBase6.PhaseState",
+          "LychrelBase6.PhaseState.mk"
         ],
         "name": "LychrelBase6Sanity.centerPath_neg",
-        "statement": "¬LychrelBase6.CenterPath 6 [] { σ := [], β := [] } [(0, 0)] { σ := [], β := [] }"
+        "statement": "¬LychrelBase6.CenterPath 6 [false] { σ := [{ a := 0, r := 1, p := 0 }], β := [] } [(0, 0)] { σ := [{ a := 0, r := 1, p := 0 }], β := [] }"
       },
       {
         "axioms": [
@@ -1432,22 +2857,6 @@
       {
         "axioms": [],
         "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "LychrelBase6.PhaseState",
-          "LychrelBase6.advanceAux",
-          "LychrelBase6.PhaseState.p",
-          "LychrelBase6.PhaseState.mk",
-          "LychrelBase6.fullColumn",
-          "LychrelBase6.PhaseState.a",
-          "LychrelBase6.PhaseState.r"
-        ],
-        "name": "LychrelBase6.advanceAux.eq_2",
-        "statement": "∀ (B x x_1 : ℕ) (o : Bool) (os : List Bool) (st : LychrelBase6.PhaseState) (sts : List LychrelBase6.PhaseState),\n  LychrelBase6.advanceAux B (o :: os) (st :: sts) x x_1 =\n    List.flatMap\n      (fun (q : ℕ × ℕ × ℕ × ℕ) =>\n        have nxt := if o = true then st.p else q.2.2.1;\n        have st' := { a := q.2.1, r := q.2.2.2, p := if o = true then q.2.2.1 else 0 };\n        List.map (fun (res : List LychrelBase6.PhaseState × ℕ × ℕ) => (st' :: res.1, res.2)) (LychrelBase6.advanceAux B os sts q.1 nxt))\n      (LychrelBase6.fullColumn B st.a st.r x x_1)"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
         "class": "negative",
         "constants": [
           "LychrelBase6.xDigits"
@@ -1490,23 +2899,6 @@
         ],
         "name": "LychrelBase6Sanity.yFam_neg",
         "statement": "LychrelBase6.yFam 0 ≠ 0"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "LychrelBase6.PhaseState",
-          "LychrelBase6.advanceAux",
-          "LychrelBase6.advanceAux.match_1",
-          "LychrelBase6.PhaseState.p",
-          "LychrelBase6.PhaseState.mk",
-          "LychrelBase6.fullColumn",
-          "LychrelBase6.PhaseState.a",
-          "LychrelBase6.PhaseState.r"
-        ],
-        "name": "LychrelBase6.advanceAux.eq_def",
-        "statement": "∀ (B : ℕ) (x : List Bool) (x_1 : List LychrelBase6.PhaseState) (x_2 x_3 : ℕ),\n  LychrelBase6.advanceAux B x x_1 x_2 x_3 =\n    match x, x_1, x_2, x_3 with\n    | [], [], lo, hi => [([], lo, hi)]\n    | o :: os, st :: sts, lo, hi =>\n      List.flatMap\n        (fun (q : ℕ × ℕ × ℕ × ℕ) =>\n          have nxt := if o = true then st.p else q.2.2.1;\n          have st' := { a := q.2.1, r := q.2.2.2, p := if o = true then q.2.2.1 else 0 };\n          List.map (fun (res : List LychrelBase6.PhaseState × ℕ × ℕ) => (st' :: res.1, res.2)) (LychrelBase6.advanceAux B os sts q.1 nxt))\n        (LychrelBase6.fullColumn B st.a st.r lo hi)\n    | [], head :: tail, x, x_4 => []\n    | head :: tail, [], x, x_4 => []"
       },
       {
         "axioms": [],
@@ -1581,7 +2973,9 @@
         "statement": "0 ∉ LychrelBase6.familyOrbitsFinset 0"
       },
       {
-        "axioms": [],
+        "axioms": [
+          "propext"
+        ],
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
@@ -1622,17 +3016,6 @@
         ],
         "name": "LychrelBase6Sanity.xFam_pos",
         "statement": "LychrelBase6.xFam 0 = LychrelBase6.xValue 0"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "LychrelBase6.PhaseState",
-          "LychrelBase6.advanceAux"
-        ],
-        "name": "LychrelBase6.advanceAux.eq_4",
-        "statement": "∀ (B x x_1 : ℕ) (head : Bool) (tail : List Bool), LychrelBase6.advanceAux B (head :: tail) [] x x_1 = []"
       },
       {
         "axioms": [
@@ -1679,10 +3062,11 @@
         "constants": [
           "LychrelBase6.centerEdge",
           "LychrelBase6.CenterNode.mk",
-          "LychrelBase6.PhaseState"
+          "LychrelBase6.PhaseState",
+          "LychrelBase6.PhaseState.mk"
         ],
         "name": "LychrelBase6Sanity.centerEdge_neg",
-        "statement": "¬LychrelBase6.centerEdge 6 [] { σ := [], β := [] } (0, 0) { σ := [], β := [] }"
+        "statement": "¬LychrelBase6.centerEdge 6 [false] { σ := [{ a := 0, r := 1, p := 0 }], β := [] } (0, 0) { σ := [{ a := 0, r := 1, p := 0 }], β := [] }"
       },
       {
         "axioms": [
@@ -1776,6 +3160,24 @@
         ],
         "name": "LychrelBase6Sanity.phiCenterNode_neg",
         "statement": "LychrelBase6.phiCenterNode 6 [] { σ := [], β := [(1, 2)] } ≠ { σ := [], β := [] }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "LychrelBase6.CenterPath",
+          "LychrelBase6.CenterNode.mk",
+          "LychrelBase6.PhaseState",
+          "LychrelBase6.PhaseState.mk",
+          "LychrelBase6.phiCenterNode",
+          "LychrelBase6.phiCol"
+        ],
+        "name": "LychrelBase6Sanity.centerPath_zeroDelay_phi_witness",
+        "statement": "have nd := { σ := [{ a := 0, r := 1, p := 0 }], β := [] };\nLychrelBase6.CenterPath 6 [false] nd [(5, 0)] nd ∧ LychrelBase6.CenterPath 6 [false] (LychrelBase6.phiCenterNode 6 [false] nd) (List.map (LychrelBase6.phiCol 6) [(5, 0)]) (LychrelBase6.phiCenterNode 6 [false] nd)"
       },
       {
         "axioms": [
@@ -1905,1405 +3307,93 @@
         "name": "LychrelBase6Sanity.finishStepForm_neg",
         "statement": "LychrelBase6.finishStepForm [1] [0] [1] 5 0 0 ≠ (LychrelBase6Sanity.sampleForm, true)"
       }
-    ]
-  },
-  "target": "LychrelBase6",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "LychrelBase6/Sanity.lean",
-  "source_files": 7,
-  "sources_sha256": "315d2eb09f833eb00647500fc3beea025e84d649e73bc95b1b099226d2673808",
-  "per_file_sha256": {
-    "LychrelBase6.lean": "feb018bb7099c07648cbb4ca36f7e2516a6efa917b4a0a92564d4622b4bef4fa",
-    "LychrelBase6/CarryEngine.lean": "2936fe3db32455afdf57a1f77976cb0ae1e55dc5580371a223a2c07536571d8e",
-    "LychrelBase6/Defs.lean": "1774ab006e760eb61fdb0bd9219c6420c5af96c13395b17a38793c0853bb0446",
-    "LychrelBase6/DualityAndCounting.lean": "3eeed24e2d68e972456c89c8287aa61dc67ed6156d3df4cfb893d77e3ba9ac1c",
-    "LychrelBase6/Families.lean": "1b1b7556e5e4164ffe2654d2be07da865a09767298fdd11fe293258a3be456ff",
-    "LychrelBase6/Sanity.lean": "8b4248bbcbd78ec33be8e941ad8040cd5cea3f0ed015222e5099cbc9f2023c2b",
-    "LychrelBase6/Verify.lean": "2e6ed1394dd91122f206b040ee367fb7843e1bce969ecdcc9585946779a6fbe0"
-  },
-  "inputs_sha256": {
-    "LychrelBase6/Verify.lean": "2e6ed1394dd91122f206b040ee367fb7843e1bce969ecdcc9585946779a6fbe0",
-    "LychrelBase6.lean": "feb018bb7099c07648cbb4ca36f7e2516a6efa917b4a0a92564d4622b4bef4fa",
-    "LychrelBase6/CarryEngine.lean": "2936fe3db32455afdf57a1f77976cb0ae1e55dc5580371a223a2c07536571d8e",
-    "LychrelBase6/Defs.lean": "1774ab006e760eb61fdb0bd9219c6420c5af96c13395b17a38793c0853bb0446",
-    "LychrelBase6/DualityAndCounting.lean": "3eeed24e2d68e972456c89c8287aa61dc67ed6156d3df4cfb893d77e3ba9ac1c",
-    "LychrelBase6/Families.lean": "1b1b7556e5e4164ffe2654d2be07da865a09767298fdd11fe293258a3be456ff",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "7a4f4a72148ab294521626b5045d45b5faf949a95db865cbec50d22346e0fb0a"
-  },
-  "per_file_code_signatures": {
-    "LychrelBase6.lean": {
-      "code_sha256": "52935de98d66aa56416a9ede8308b5720e009253d59d51820fc0e0f8d441a43c",
-      "code_lines": 5,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LychrelBase6/CarryEngine.lean": {
-      "code_sha256": "fdc77bddf713ec41e72eb83208f5678f168ff669847997157894809e34007e84",
-      "code_lines": 419,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          61,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          71,
-          false,
-          "decl_doc"
-        ],
-        [
-          74,
-          false,
-          "decl_doc"
-        ],
-        [
-          84,
-          false,
-          "decl_doc"
-        ],
-        [
-          87,
-          false,
-          "decl_doc"
-        ],
-        [
-          96,
-          false,
-          "decl_doc"
-        ],
-        [
-          169,
-          false,
-          "decl_doc"
-        ],
-        [
-          175,
-          false,
-          "decl_doc"
-        ],
-        [
-          195,
-          false,
-          "decl_doc"
-        ],
-        [
-          201,
-          false,
-          "decl_doc"
-        ],
-        [
-          204,
-          false,
-          "decl_doc"
-        ],
-        [
-          217,
-          false,
-          "decl_doc"
-        ],
-        [
-          222,
-          false,
-          "decl_doc"
-        ],
-        [
-          236,
-          false,
-          "decl_doc"
-        ],
-        [
-          255,
-          false,
-          "decl_doc"
-        ],
-        [
-          265,
-          false,
-          "decl_doc"
-        ],
-        [
-          291,
-          false,
-          "decl_doc"
-        ],
-        [
-          300,
-          false,
-          "decl_doc"
-        ],
-        [
-          306,
-          false,
-          "decl_doc"
-        ],
-        [
-          353,
-          false,
-          "decl_doc"
-        ],
-        [
-          357,
-          false,
-          "decl_doc"
-        ],
-        [
-          367,
-          false,
-          "decl_doc"
-        ],
-        [
-          371,
-          false,
-          "decl_doc"
-        ],
-        [
-          393,
-          false,
-          "decl_doc"
-        ],
-        [
-          395,
-          false,
-          "decl_doc"
-        ],
-        [
-          400,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LychrelBase6/Defs.lean": {
-      "code_sha256": "759d7b5ad6ef28adf66f42e36b2d258c50c211d04552066b0a72ef596e87c06c",
-      "code_lines": 307,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          39,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          45,
-          false,
-          "decl_doc"
-        ],
-        [
-          49,
-          false,
-          "decl_doc"
-        ],
-        [
-          54,
-          false,
-          "decl_doc"
-        ],
-        [
-          60,
-          false,
-          "decl_doc"
-        ],
-        [
-          67,
-          false,
-          "decl_doc"
-        ],
-        [
-          77,
-          false,
-          "decl_doc"
-        ],
-        [
-          92,
-          false,
-          "decl_doc"
-        ],
-        [
-          104,
-          false,
-          "decl_doc"
-        ],
-        [
-          111,
-          false,
-          "decl_doc"
-        ],
-        [
-          124,
-          false,
-          "decl_doc"
-        ],
-        [
-          133,
-          false,
-          "decl_doc"
-        ],
-        [
-          143,
-          false,
-          "decl_doc"
-        ],
-        [
-          158,
-          false,
-          "decl_doc"
-        ],
-        [
-          172,
-          false,
-          "decl_doc"
-        ],
-        [
-          175,
-          false,
-          "decl_doc"
-        ],
-        [
-          177,
-          false,
-          "decl_doc"
-        ],
-        [
-          199,
-          false,
-          "decl_doc"
-        ],
-        [
-          260,
-          false,
-          "decl_doc"
-        ],
-        [
-          263,
-          false,
-          "decl_doc"
-        ],
-        [
-          269,
-          false,
-          "decl_doc"
-        ],
-        [
-          276,
-          false,
-          "decl_doc"
-        ],
-        [
-          281,
-          false,
-          "mod_doc"
-        ],
-        [
-          281,
-          false,
-          "decl_doc"
-        ],
-        [
-          286,
-          false,
-          "decl_doc"
-        ],
-        [
-          291,
-          false,
-          "decl_doc"
-        ],
-        [
-          296,
-          false,
-          "decl_doc"
-        ],
-        [
-          301,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LychrelBase6/DualityAndCounting.lean": {
-      "code_sha256": "ee6a576213da63437b3646913399f02302810e5a719c084925c051472ca34a31",
-      "code_lines": 1732,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          44,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          52,
-          false,
-          "decl_doc"
-        ],
-        [
-          58,
-          false,
-          "decl_doc"
-        ],
-        [
-          84,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          93,
-          false,
-          "decl_doc"
-        ],
-        [
-          95,
-          false,
-          "decl_doc"
-        ],
-        [
-          97,
-          false,
-          "decl_doc"
-        ],
-        [
-          107,
-          false,
-          "decl_doc"
-        ],
-        [
-          157,
-          false,
-          "decl_doc"
-        ],
-        [
-          162,
-          false,
-          "decl_doc"
-        ],
-        [
-          171,
-          false,
-          "decl_doc"
-        ],
-        [
-          208,
-          false,
-          "decl_doc"
-        ],
-        [
-          210,
-          false,
-          "decl_doc"
-        ],
-        [
-          212,
-          false,
-          "decl_doc"
-        ],
-        [
-          214,
-          false,
-          "decl_doc"
-        ],
-        [
-          216,
-          false,
-          "decl_doc"
-        ],
-        [
-          222,
-          false,
-          "decl_doc"
-        ],
-        [
-          228,
-          false,
-          "decl_doc"
-        ],
-        [
-          234,
-          false,
-          "decl_doc"
-        ],
-        [
-          236,
-          false,
-          "decl_doc"
-        ],
-        [
-          238,
-          false,
-          "decl_doc"
-        ],
-        [
-          246,
-          false,
-          "decl_doc"
-        ],
-        [
-          253,
-          false,
-          "mod_doc"
-        ],
-        [
-          253,
-          false,
-          "decl_doc"
-        ],
-        [
-          276,
-          false,
-          "decl_doc"
-        ],
-        [
-          282,
-          false,
-          "decl_doc"
-        ],
-        [
-          284,
-          false,
-          "decl_doc"
-        ],
-        [
-          288,
-          false,
-          "decl_doc"
-        ],
-        [
-          302,
-          false,
-          "decl_doc"
-        ],
-        [
-          304,
-          false,
-          "decl_doc"
-        ],
-        [
-          306,
-          false,
-          "decl_doc"
-        ],
-        [
-          314,
-          false,
-          "decl_doc"
-        ],
-        [
-          318,
-          false,
-          "decl_doc"
-        ],
-        [
-          320,
-          false,
-          "decl_doc"
-        ],
-        [
-          322,
-          false,
-          "decl_doc"
-        ],
-        [
-          325,
-          false,
-          "decl_doc"
-        ],
-        [
-          336,
-          false,
-          "decl_doc"
-        ],
-        [
-          361,
-          false,
-          "decl_doc"
-        ],
-        [
-          363,
-          false,
-          "decl_doc"
-        ],
-        [
-          366,
-          false,
-          "decl_doc"
-        ],
-        [
-          381,
-          false,
-          "decl_doc"
-        ],
-        [
-          404,
-          false,
-          "decl_doc"
-        ],
-        [
-          408,
-          false,
-          "decl_doc"
-        ],
-        [
-          410,
-          false,
-          "decl_doc"
-        ],
-        [
-          425,
-          false,
-          "decl_doc"
-        ],
-        [
-          444,
-          false,
-          "decl_doc"
-        ],
-        [
-          464,
-          false,
-          "decl_doc"
-        ],
-        [
-          474,
-          false,
-          "decl_doc"
-        ],
-        [
-          496,
-          false,
-          "decl_doc"
-        ],
-        [
-          526,
-          false,
-          "decl_doc"
-        ],
-        [
-          529,
-          false,
-          "decl_doc"
-        ],
-        [
-          541,
-          false,
-          "decl_doc"
-        ],
-        [
-          565,
-          false,
-          "decl_doc"
-        ],
-        [
-          572,
-          false,
-          "decl_doc"
-        ],
-        [
-          603,
-          false,
-          "decl_doc"
-        ],
-        [
-          606,
-          false,
-          "decl_doc"
-        ],
-        [
-          610,
-          false,
-          "decl_doc"
-        ],
-        [
-          622,
-          false,
-          "decl_doc"
-        ],
-        [
-          662,
-          false,
-          "decl_doc"
-        ],
-        [
-          668,
-          false,
-          "decl_doc"
-        ],
-        [
-          1011,
-          false,
-          "decl_doc"
-        ],
-        [
-          1040,
-          false,
-          "mod_doc"
-        ],
-        [
-          1040,
-          false,
-          "decl_doc"
-        ],
-        [
-          1057,
-          false,
-          "decl_doc"
-        ],
-        [
-          1061,
-          false,
-          "decl_doc"
-        ],
-        [
-          1067,
-          false,
-          "decl_doc"
-        ],
-        [
-          1072,
-          false,
-          "decl_doc"
-        ],
-        [
-          1077,
-          false,
-          "decl_doc"
-        ],
-        [
-          1081,
-          false,
-          "decl_doc"
-        ],
-        [
-          1085,
-          false,
-          "decl_doc"
-        ],
-        [
-          1096,
-          false,
-          "decl_doc"
-        ],
-        [
-          1107,
-          false,
-          "decl_doc"
-        ],
-        [
-          1109,
-          false,
-          "decl_doc"
-        ],
-        [
-          1111,
-          false,
-          "decl_doc"
-        ],
-        [
-          1118,
-          false,
-          "decl_doc"
-        ],
-        [
-          1125,
-          false,
-          "decl_doc"
-        ],
-        [
-          1129,
-          false,
-          "decl_doc"
-        ],
-        [
-          1133,
-          false,
-          "decl_doc"
-        ],
-        [
-          1135,
-          false,
-          "decl_doc"
-        ],
-        [
-          1137,
-          false,
-          "decl_doc"
-        ],
-        [
-          1165,
-          false,
-          "decl_doc"
-        ],
-        [
-          1173,
-          false,
-          "decl_doc"
-        ],
-        [
-          1225,
-          false,
-          "decl_doc"
-        ],
-        [
-          1234,
-          false,
-          "decl_doc"
-        ],
-        [
-          1243,
-          false,
-          "decl_doc"
-        ],
-        [
-          1263,
-          false,
-          "decl_doc"
-        ],
-        [
-          1440,
-          false,
-          "decl_doc"
-        ],
-        [
-          1470,
-          false,
-          "decl_doc"
-        ],
-        [
-          1500,
-          false,
-          "decl_doc"
-        ],
-        [
-          1523,
-          false,
-          "decl_doc"
-        ],
-        [
-          1529,
-          false,
-          "decl_doc"
-        ],
-        [
-          1535,
-          false,
-          "decl_doc"
-        ],
-        [
-          1541,
-          false,
-          "decl_doc"
-        ],
-        [
-          1548,
-          false,
-          "decl_doc"
-        ],
-        [
-          1555,
-          false,
-          "decl_doc"
-        ],
-        [
-          1557,
-          false,
-          "decl_doc"
-        ],
-        [
-          1567,
-          false,
-          "decl_doc"
-        ],
-        [
-          1578,
-          false,
-          "decl_doc"
-        ],
-        [
-          1617,
-          false,
-          "mod_doc"
-        ],
-        [
-          1617,
-          false,
-          "decl_doc"
-        ],
-        [
-          1619,
-          false,
-          "decl_doc"
-        ],
-        [
-          1623,
-          false,
-          "decl_doc"
-        ],
-        [
-          1625,
-          false,
-          "decl_doc"
-        ],
-        [
-          1640,
-          false,
-          "decl_doc"
-        ],
-        [
-          1661,
-          false,
-          "decl_doc"
-        ],
-        [
-          1672,
-          false,
-          "decl_doc"
-        ],
-        [
-          1681,
-          false,
-          "decl_doc"
-        ],
-        [
-          1688,
-          false,
-          "decl_doc"
-        ],
-        [
-          1700,
-          false,
-          "decl_doc"
-        ],
-        [
-          1707,
-          false,
-          "decl_doc"
-        ],
-        [
-          1724,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LychrelBase6/Families.lean": {
-      "code_sha256": "0f36e96950e48a4d728430b3244ae0dd6fbcd64971930a41c79f344f8cd78599",
-      "code_lines": 315,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "mod_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          102,
-          false,
-          "decl_doc"
-        ],
-        [
-          105,
-          false,
-          "decl_doc"
-        ],
-        [
-          134,
-          false,
-          "decl_doc"
-        ],
-        [
-          145,
-          false,
-          "decl_doc"
-        ],
-        [
-          147,
-          false,
-          "decl_doc"
-        ],
-        [
-          149,
-          false,
-          "decl_doc"
-        ],
-        [
-          151,
-          false,
-          "decl_doc"
-        ],
-        [
-          153,
-          false,
-          "decl_doc"
-        ],
-        [
-          158,
-          false,
-          "decl_doc"
-        ],
-        [
-          161,
-          false,
-          "mod_doc"
-        ],
-        [
-          161,
-          false,
-          "decl_doc"
-        ],
-        [
-          170,
-          false,
-          "decl_doc"
-        ],
-        [
-          177,
-          false,
-          "decl_doc"
-        ],
-        [
-          179,
-          false,
-          "decl_doc"
-        ],
-        [
-          247,
-          false,
-          "decl_doc"
-        ],
-        [
-          250,
-          false,
-          "decl_doc"
-        ],
-        [
-          279,
-          false,
-          "decl_doc"
-        ],
-        [
-          290,
-          false,
-          "decl_doc"
-        ],
-        [
-          292,
-          false,
-          "decl_doc"
-        ],
-        [
-          294,
-          false,
-          "decl_doc"
-        ],
-        [
-          296,
-          false,
-          "decl_doc"
-        ],
-        [
-          298,
-          false,
-          "decl_doc"
-        ],
-        [
-          303,
-          false,
-          "decl_doc"
-        ],
-        [
-          306,
-          false,
-          "mod_doc"
-        ],
-        [
-          306,
-          false,
-          "decl_doc"
-        ],
-        [
-          312,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LychrelBase6/Sanity.lean": {
-      "code_sha256": "a940a18c97dd2f9d498f15d82d7fc1c6bd565f92d2c5b34e543fbbe45941eed8",
-      "code_lines": 140,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          25,
-          false,
-          "mod_doc"
-        ],
-        [
-          45,
-          false,
-          "mod_doc"
-        ],
-        [
-          65,
-          false,
-          "mod_doc"
-        ],
-        [
-          107,
-          false,
-          "mod_doc"
-        ],
-        [
-          125,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LychrelBase6/Verify.lean": {
-      "code_sha256": "2a859a6cc363b340184cc2e76e18776e1b8dcfbe6e8b39695f53eaff94756c18",
-      "code_lines": 157,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "7a4f4a72148ab294521626b5045d45b5faf949a95db865cbec50d22346e0fb0a",
-    "lakefile.toml": "5cb3760ae5732763716536cf37e9ac33adb29bbddcadf1010f8beb3d04bc5f5d"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "LychrelBase6Sanity.rev6_pos",
-      "LychrelBase6Sanity.rev6_neg",
-      "LychrelBase6Sanity.revAdd6_pos",
-      "LychrelBase6Sanity.revAdd6_neg",
-      "LychrelBase6Sanity.isPalindrome6_pos",
-      "LychrelBase6Sanity.isPalindrome6_neg",
-      "LychrelBase6Sanity.isLychrel6_pos",
-      "LychrelBase6Sanity.isLychrel6_neg",
-      "LychrelBase6Sanity.ofDigits6MSB_pos",
-      "LychrelBase6Sanity.ofDigits6MSB_neg",
-      "LychrelBase6Sanity.addLSB6Aux_pos",
-      "LychrelBase6Sanity.addLSB6Aux_neg",
-      "LychrelBase6Sanity.evalForm_pos",
-      "LychrelBase6Sanity.evalForm_neg",
-      "LychrelBase6Sanity.formVal_pos",
-      "LychrelBase6Sanity.formVal_neg",
-      "LychrelBase6Sanity.validForm_pos",
-      "LychrelBase6Sanity.validForm_neg",
-      "LychrelBase6Sanity.finishStepForm_pos",
-      "LychrelBase6Sanity.finishStepForm_neg",
-      "LychrelBase6Sanity.stepForm_pos",
-      "LychrelBase6Sanity.stepForm_neg",
-      "LychrelBase6Sanity.stepFormN_pos",
-      "LychrelBase6Sanity.stepFormN_neg",
-      "LychrelBase6Sanity.xForm0_pos",
-      "LychrelBase6Sanity.xForm0_neg",
-      "LychrelBase6Sanity.xFam_pos",
-      "LychrelBase6Sanity.xFam_neg",
-      "LychrelBase6Sanity.yForm0_pos",
-      "LychrelBase6Sanity.yForm0_neg",
-      "LychrelBase6Sanity.yFam_pos",
-      "LychrelBase6Sanity.yFam_neg",
-      "LychrelBase6Sanity.xDigits_pos",
-      "LychrelBase6Sanity.xDigits_neg",
-      "LychrelBase6Sanity.xValue_pos",
-      "LychrelBase6Sanity.xValue_neg",
-      "LychrelBase6Sanity.yDigits_pos",
-      "LychrelBase6Sanity.yDigits_neg",
-      "LychrelBase6Sanity.yValue_pos",
-      "LychrelBase6Sanity.yValue_neg",
-      "LychrelBase6Sanity.compDigit6_pos",
-      "LychrelBase6Sanity.compDigit6_neg",
-      "LychrelBase6Sanity.compList6_pos",
-      "LychrelBase6Sanity.compList6_neg",
-      "LychrelBase6Sanity.validPhaseState_pos",
-      "LychrelBase6Sanity.validPhaseState_neg",
-      "LychrelBase6Sanity.phiPhase_pos",
-      "LychrelBase6Sanity.phiPhase_neg",
-      "LychrelBase6Sanity.phiState_pos",
-      "LychrelBase6Sanity.phiState_neg",
-      "LychrelBase6Sanity.phiCol_pos",
-      "LychrelBase6Sanity.phiCol_neg",
-      "LychrelBase6Sanity.validStateVec_pos",
-      "LychrelBase6Sanity.validStateVec_neg",
-      "LychrelBase6Sanity.validCenterNode_pos",
-      "LychrelBase6Sanity.validCenterNode_neg",
-      "LychrelBase6Sanity.phiCenterNode_pos",
-      "LychrelBase6Sanity.phiCenterNode_neg",
-      "LychrelBase6Sanity.fullColumn_pos",
-      "LychrelBase6Sanity.fullColumn_neg",
-      "LychrelBase6Sanity.advanceAux_pos",
-      "LychrelBase6Sanity.advanceAux_neg",
-      "LychrelBase6Sanity.centerEdge_pos",
-      "LychrelBase6Sanity.centerEdge_neg",
-      "LychrelBase6Sanity.centerPath_pos",
-      "LychrelBase6Sanity.centerPath_neg",
-      "LychrelBase6Sanity.sixSeed_pos",
-      "LychrelBase6Sanity.sixSeed_neg",
-      "LychrelBase6Sanity.sixSeedBaseLen_pos",
-      "LychrelBase6Sanity.sixSeedBaseLen_neg",
-      "LychrelBase6Sanity.sixSeedMap_pos",
-      "LychrelBase6Sanity.sixSeedMap_neg",
-      "LychrelBase6Sanity.seedCount_pos",
-      "LychrelBase6Sanity.seedCount_neg",
-      "LychrelBase6Sanity.orbitPairsFinset_pos",
-      "LychrelBase6Sanity.orbitPairsFinset_neg",
-      "LychrelBase6Sanity.familyOrbitsFinset_pos",
-      "LychrelBase6Sanity.familyOrbitsFinset_neg",
-      "LychrelBase6Sanity.nonvac_nat",
-      "LychrelBase6Sanity.nonvac_two_nat",
-      "LychrelBase6Sanity.nonvac_seed_pair",
-      "LychrelBase6Sanity.nonvac_stepForm_sound",
-      "LychrelBase6Sanity.nonvac_le_12",
-      "LychrelBase6Sanity.nonvac_centerPath_phi",
-      "LychrelBase6Sanity.nonvac_ge_113"
     ],
-    "nonvacuous_witnesses": 7,
-    "positive_tests": 41,
-    "negative_tests": 37,
-    "errors": []
+    "definition_tests": {
+      "affirmative": [
+        "LychrelBase6Sanity.addLSB6Aux_pos",
+        "LychrelBase6Sanity.advanceAux_pos",
+        "LychrelBase6Sanity.centerEdge_pos",
+        "LychrelBase6Sanity.centerEdge_zeroDelay_pos",
+        "LychrelBase6Sanity.centerPath_pos",
+        "LychrelBase6Sanity.centerPath_zeroDelay_phi_witness",
+        "LychrelBase6Sanity.compDigit6_pos",
+        "LychrelBase6Sanity.compList6_pos",
+        "LychrelBase6Sanity.evalForm_pos",
+        "LychrelBase6Sanity.familyOrbitsFinset_pos",
+        "LychrelBase6Sanity.finishStepForm_pos",
+        "LychrelBase6Sanity.formVal_pos",
+        "LychrelBase6Sanity.fullColumn_pos",
+        "LychrelBase6Sanity.isLychrel6_pos",
+        "LychrelBase6Sanity.isPalindrome6_pos",
+        "LychrelBase6Sanity.ofDigits6MSB_pos",
+        "LychrelBase6Sanity.orbitPairsFinset_pos",
+        "LychrelBase6Sanity.phiCenterNode_pos",
+        "LychrelBase6Sanity.phiCol_pos",
+        "LychrelBase6Sanity.phiPhase_pos",
+        "LychrelBase6Sanity.phiState_pos",
+        "LychrelBase6Sanity.rev6_pos",
+        "LychrelBase6Sanity.revAdd6_pos",
+        "LychrelBase6Sanity.seedCount_pos",
+        "LychrelBase6Sanity.sixSeedBaseLen_pos",
+        "LychrelBase6Sanity.sixSeedMap_pos",
+        "LychrelBase6Sanity.sixSeed_pos",
+        "LychrelBase6Sanity.stepFormN_pos",
+        "LychrelBase6Sanity.stepForm_pos",
+        "LychrelBase6Sanity.validCenterNode_pos",
+        "LychrelBase6Sanity.validForm_pos",
+        "LychrelBase6Sanity.validPhaseState_pos",
+        "LychrelBase6Sanity.validStateVec_pos",
+        "LychrelBase6Sanity.xDigits_pos",
+        "LychrelBase6Sanity.xFam_pos",
+        "LychrelBase6Sanity.xForm0_pos",
+        "LychrelBase6Sanity.xValue_pos",
+        "LychrelBase6Sanity.yDigits_pos",
+        "LychrelBase6Sanity.yFam_pos",
+        "LychrelBase6Sanity.yForm0_pos",
+        "LychrelBase6Sanity.yValue_pos"
+      ],
+      "negative": [
+        "LychrelBase6Sanity.addLSB6Aux_neg",
+        "LychrelBase6Sanity.advanceAux_neg",
+        "LychrelBase6Sanity.centerEdge_neg",
+        "LychrelBase6Sanity.centerPath_neg",
+        "LychrelBase6Sanity.compDigit6_neg",
+        "LychrelBase6Sanity.compList6_neg",
+        "LychrelBase6Sanity.evalForm_neg",
+        "LychrelBase6Sanity.familyOrbitsFinset_neg",
+        "LychrelBase6Sanity.finishStepForm_neg",
+        "LychrelBase6Sanity.formVal_neg",
+        "LychrelBase6Sanity.fullColumn_neg",
+        "LychrelBase6Sanity.isLychrel6_neg",
+        "LychrelBase6Sanity.isPalindrome6_neg",
+        "LychrelBase6Sanity.ofDigits6MSB_neg",
+        "LychrelBase6Sanity.orbitPairsFinset_neg",
+        "LychrelBase6Sanity.phiCenterNode_neg",
+        "LychrelBase6Sanity.phiCol_neg",
+        "LychrelBase6Sanity.phiPhase_neg",
+        "LychrelBase6Sanity.phiState_neg",
+        "LychrelBase6Sanity.rev6_neg",
+        "LychrelBase6Sanity.revAdd6_neg",
+        "LychrelBase6Sanity.seedCount_neg",
+        "LychrelBase6Sanity.sixSeedBaseLen_neg",
+        "LychrelBase6Sanity.sixSeedMap_neg",
+        "LychrelBase6Sanity.sixSeed_neg",
+        "LychrelBase6Sanity.stepFormN_neg",
+        "LychrelBase6Sanity.stepForm_neg",
+        "LychrelBase6Sanity.validCenterNode_neg",
+        "LychrelBase6Sanity.validForm_neg",
+        "LychrelBase6Sanity.validPhaseState_neg",
+        "LychrelBase6Sanity.validStateVec_neg",
+        "LychrelBase6Sanity.xDigits_neg",
+        "LychrelBase6Sanity.xFam_neg",
+        "LychrelBase6Sanity.xForm0_neg",
+        "LychrelBase6Sanity.xValue_neg",
+        "LychrelBase6Sanity.yDigits_neg",
+        "LychrelBase6Sanity.yFam_neg",
+        "LychrelBase6Sanity.yForm0_neg",
+        "LychrelBase6Sanity.yValue_neg"
+      ]
+    }
   },
   "solution_audited_challenge_theorems": {
     "LychrelBase6.xValue_lychrel": [
@@ -3321,9 +3411,6 @@
       "Quot.sound",
       "propext"
     ],
-    "LychrelBase6.xValue_zero_eq": [
-      "propext"
-    ],
     "LychrelBase6.yValue_lychrel": [
       "Classical.choice",
       "Quot.sound",
@@ -3337,9 +3424,6 @@
     "LychrelBase6.yValue_strictMono": [
       "Classical.choice",
       "Quot.sound",
-      "propext"
-    ],
-    "LychrelBase6.yValue_zero_eq": [
       "propext"
     ],
     "LychrelBase6.xValue_disjoint_yValue": [

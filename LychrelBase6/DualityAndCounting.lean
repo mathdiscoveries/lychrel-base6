@@ -8,7 +8,13 @@ module
 public import LychrelBase6.Families
 public import Mathlib.Data.Set.Card
 
-import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Data.Finset.Card
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.SplitIfs
 
 /-!
 # Complement Duality, Six-Seed Orbit Structure, and Counting Bounds (`LychrelBase6`)
@@ -25,7 +31,7 @@ Upgrades the formal theory of `LychrelBase6` across four pillars:
      every interior block satisfies `M₂^{(t)} = compList6 M₁^{(t)}` with opposite carry signals
      `010101010101` and `101010101010`.
 
-2. **General Base-`B` Center-Automaton Complement Isomorphism `φ` (`tworun-1.md` §1)**:
+2. **General Base-`B` Center-Automaton Complement Isomorphism `φ`**:
    - Formalizes the two-run center automaton over any base `B ≥ 2` (`PhaseState`, `CenterNode`,
      `startCenterNode`, `fullColumn`, `advanceAux`, `centerEdge`, `closes`) and proves that `φ`
      maps the start node of `(B, ov, cin)` to `(B, ov, 1 - cin)` (`startCenterNode_phi`),
@@ -388,7 +394,7 @@ theorem stepFormN_carries_duality {t : ℕ} (ht : t < 12) :
 
 /-! ## Section 2: General Base-`B` Center-Automaton Complement Isomorphism `φ` -/
 
-/-- **Step 0 (`tworun-1.md` §1)**: for any base `B ≥ 2` and sum `v < 2 * B`, setting
+/-- **Step 0**: for any base `B ≥ 2` and sum `v < 2 * B`, setting
 `v* = 2 * B - 1 - v` satisfies `v* / B = 1 - v / B` and `v* % B = (B - 1) - v % B`. -/
 theorem sum_complement_div_mod {B v : ℕ} (hB : 2 ≤ B) (hv : v < 2 * B) :
     (2 * B - 1 - v) / B = 1 - v / B ∧ (2 * B - 1 - v) % B = B - 1 - v % B := by
@@ -414,7 +420,7 @@ theorem sum_complement_div_mod {B v : ℕ} (hB : 2 ≤ B) (hv : v < 2 * B) :
     rw [hvstar, Nat.div_eq_of_lt hrem2, Nat.mod_eq_of_lt hrem2, hdiv1, hmod1]
     omega
 
-/-- Per-phase state `(a, r, p)` of the two-run carry automaton (`tworun.py` / `tworun-1.md` §1). -/
+/-- Per-phase state `(a, r, p)` of the two-run carry automaton. -/
 @[ext]
 structure PhaseState where
   a : ℕ
@@ -525,16 +531,16 @@ theorem phiCenterNode_valid_and_involutive {B : ℕ} (hB : 2 ≤ B) {ov : List B
           exact congrArg (κ :: ·) (ih (fun q hq => hl q (List.mem_cons_of_mem _ hq)))
       exact hmap β hβ
 
-/-- Run-boundary state vector `run_state(B, ov, cin)` (`tworun.py` line 111). -/
+/-- Run-boundary state vector `runState B ov cin`. -/
 def runState (B : ℕ) (ov : List Bool) (cin : List ℕ) : List PhaseState :=
   List.zipWith (fun o c => ⟨c, 1 - c, if o then (B - 1) * c else 0⟩) ov cin
 
-/-- Run-boundary column `run_column(B, cin)` (`tworun.py` line 118). -/
+/-- Run-boundary column `runColumn B cin`. -/
 def runColumn (B : ℕ) (cin : List ℕ) : ℕ × ℕ :=
   let u0 := (B - 1) * (1 - cin.getLastD 0)
   (u0, B - 1 - u0)
 
-/-- Start node `S(c)` of the center automaton for `(B, ov, cin)` (`tworun.py` line 239). -/
+/-- Start node `S(c)` of the center automaton for `(B, ov, cin)`. -/
 def startCenterNode (B : ℕ) (ov : List Bool) (cin : List ℕ) : CenterNode where
   σ := runState B ov cin
   β := List.replicate ((ov.count true) / 2) (runColumn B cin)
@@ -552,7 +558,7 @@ private theorem phiState_runState (B : ℕ) :
     have hc01 : c = 0 ∨ c = 1 := by omega
     rcases hc01 with rfl | rfl <;> cases o <;> simp [phiPhase]
 
-/-- **Center-Automaton Complement Isomorphism, Part 1 (`tworun-1.md` §1)**:
+/-- **Center-Automaton Complement Isomorphism, Part 1**:
 `φ` maps the start node `S(cin)` of `(B, ov, cin)` onto the start node `S(1 - cin)` of the
 complementary signal `cin.map (1 - ·)`. -/
 theorem startCenterNode_phi {B : ℕ} (_hB : 2 ≤ B) {ov : List Bool} {cin : List ℕ}
@@ -579,7 +585,7 @@ theorem startCenterNode_phi {B : ℕ} (_hB : 2 ≤ B) {ov : List Bool} {cin : Li
   unfold phiCenterNode startCenterNode
   simp [phiState_runState B ov cin hc, hcol]
 
-/-- Single-phase full-column relation `full_column(B, a, r, lo, hi)` (`tworun.py` line 62). -/
+/-- Single-phase full-column relation `fullColumn B a r lo hi`. -/
 def fullColumn (B a r lo hi : ℕ) : List (ℕ × ℕ × ℕ × ℕ) :=
   let s := lo + hi
   ([0, 1].filter (fun b => (s + b) / B == r)).map
@@ -606,7 +612,7 @@ theorem mem_fullColumn_bounds {B a r lo hi : ℕ} (hB : 2 ≤ B) (ha : a ≤ 1)
   refine ⟨Nat.mod_lt _ hBpos, hdiv, Nat.mod_lt _ hBpos, ?_⟩
   rcases hb with rfl | rfl <;> omega
 
-/-- Forward `φ`-equivariance of `fullColumn` (`tworun-1.md` §1, Step 1). -/
+/-- Forward `φ`-equivariance of `fullColumn` (Step 1). -/
 theorem mem_fullColumn_phi_imp {B a r lo hi : ℕ} (hB : 2 ≤ B) (ha : a ≤ 1) (hr : r ≤ 1)
     (hlo : lo < B) (hhi : hi < B) {q : ℕ × ℕ × ℕ × ℕ}
     (hq : q ∈ fullColumn B a r lo hi) :
@@ -649,7 +655,7 @@ theorem mem_fullColumn_phi {B a r lo hi : ℕ} (hB : 2 ≤ B) (ha : a ≤ 1) (hr
       exact ⟨by omega, by omega, by omega, by omega⟩
     rwa [ha', hr', hlo', hhi', hq'] at h2
 
-/-- Multi-phase column transition `advance(B, ov, σ, (lo, hi))` (`tworun.py` line 72). -/
+/-- Multi-phase column transition `advance B ov σ (lo, hi)`. -/
 def advanceAux (B : ℕ) : List Bool → List PhaseState → ℕ → ℕ →
     List (List PhaseState × (ℕ × ℕ))
   | [], [], lo, hi => [([], (lo, hi))]
@@ -685,7 +691,7 @@ theorem mem_advanceAux_valid {B : ℕ} (hB : 2 ≤ B) :
     refine ⟨hqb.2.1, hqb.2.2.2, ?_⟩
     cases o <;> simp [hqb.2.2.1]
 
-/-- Forward `φ`-equivariance of `advanceAux` (`tworun-1.md` §1, Step 2). -/
+/-- Forward `φ`-equivariance of `advanceAux` (Step 2). -/
 theorem mem_advanceAux_phi_imp {B : ℕ} (hB : 2 ≤ B) :
     ∀ (ov : List Bool) (σ : List PhaseState) (lo hi : ℕ),
       ValidStateVec B ov σ → lo < B → hi < B →
@@ -717,26 +723,43 @@ theorem mem_advanceAux_phi_imp {B : ℕ} (hB : 2 ≤ B) :
       exact ih
     · cases o <;> simp [phiPhase, phiFullOut, phiState]
 
-/-- Transition relation `(σ, β) → (σ', β')` by column `κ` in the center automaton (`tworun-1.md` §1). -/
+/-- Transition relation `(σ, β) → (σ', β')` by column `κ` in the center automaton,
+supporting both zero-delay (`β = []`) and positive-delay (`β = hd :: tl`) buffers. -/
 def centerEdge (B : ℕ) (ov : List Bool) (nd : CenterNode) (κ : ℕ × ℕ) (nd' : CenterNode) : Prop :=
   κ.1 < B ∧ κ.2 < B ∧
-  ∃ hd tl, nd.β = hd :: tl ∧ (nd'.σ, hd) ∈ advanceAux B ov nd.σ κ.1 κ.2 ∧ nd'.β = tl ++ [κ]
+  match nd.β with
+  | [] => (nd'.σ, κ) ∈ advanceAux B ov nd.σ κ.1 κ.2 ∧ nd'.β = []
+  | hd :: tl => (nd'.σ, hd) ∈ advanceAux B ov nd.σ κ.1 κ.2 ∧ nd'.β = tl ++ [κ]
 
 /-- Every `centerEdge` transition from a `ValidCenterNode` produces a `ValidCenterNode`. -/
 theorem centerEdge_valid {B : ℕ} (hB : 2 ≤ B) {ov : List Bool} {nd nd' : CenterNode} {κ : ℕ × ℕ}
     (hnd : ValidCenterNode B ov nd) (hedge : centerEdge B ov nd κ nd') :
     ValidCenterNode B ov nd' := by
-  rcases hedge with ⟨hκ1, hκ2, hd, tl, hβ, hadv, hβ'⟩
-  have hv := mem_advanceAux_valid hB ov nd.σ κ.1 κ.2 hnd.1 hκ1 hκ2 (nd'.σ, hd) hadv
-  refine ⟨hv.1, ?_⟩
-  rw [hβ']
-  intro q hq
-  simp only [List.mem_append, List.mem_singleton] at hq
-  rcases hq with hq | rfl
-  · exact hnd.2 q (by rw [hβ]; exact List.mem_cons_of_mem hd hq)
-  · exact ⟨hκ1, hκ2⟩
+  rcases hedge with ⟨hκ1, hκ2, hstep⟩
+  cases hβ : nd.β with
+  | nil =>
+    rw [hβ] at hstep
+    dsimp only at hstep
+    rcases hstep with ⟨hadv, hβ'⟩
+    have hv := mem_advanceAux_valid hB ov nd.σ κ.1 κ.2 hnd.1 hκ1 hκ2 (nd'.σ, κ) hadv
+    refine ⟨hv.1, ?_⟩
+    rw [hβ']
+    intro q hq
+    nomatch hq
+  | cons hd tl =>
+    rw [hβ] at hstep
+    dsimp only at hstep
+    rcases hstep with ⟨hadv, hβ'⟩
+    have hv := mem_advanceAux_valid hB ov nd.σ κ.1 κ.2 hnd.1 hκ1 hκ2 (nd'.σ, hd) hadv
+    refine ⟨hv.1, ?_⟩
+    rw [hβ']
+    intro q hq
+    simp only [List.mem_append, List.mem_singleton] at hq
+    rcases hq with hq | rfl
+    · exact hnd.2 q (by rw [hβ]; exact List.mem_cons_of_mem hd hq)
+    · exact ⟨hκ1, hκ2⟩
 
-/-- **Center-Automaton Complement Isomorphism, Part 2 (`tworun-1.md` §1)**:
+/-- **Center-Automaton Complement Isomorphism, Part 2**:
 for any valid nodes `nd, nd'` and column `κ` (`κ.1 < B`, `κ.2 < B`), `(nd, κ) → nd'` holds in
 the center automaton iff `(φ(nd), φ(κ)) → φ(nd')` holds. -/
 theorem centerEdge_phi {B : ℕ} (hB : 2 ≤ B) {ov : List Bool} {nd nd' : CenterNode} {κ : ℕ × ℕ}
@@ -748,13 +771,26 @@ theorem centerEdge_phi {B : ℕ} (hB : 2 ≤ B) {ov : List Bool} {nd nd' : Cente
       ValidCenterNode B ov n1 → (k.1 < B ∧ k.2 < B) → centerEdge B ov n1 k n2 →
       centerEdge B ov (phiCenterNode B ov n1) (phiCol B k) (phiCenterNode B ov n2) := by
     intro n1 n2 k hn1 hk he
-    rcases he with ⟨hk1, hk2, hd, tl, hβ, hadv, hβ'⟩
+    rcases he with ⟨hk1, hk2, hstep⟩
     have hk_phi := (phiCol_valid_and_involutive hk).1
-    refine ⟨hk_phi.1, hk_phi.2, phiCol B hd, tl.map (phiCol B), ?_, ?_, ?_⟩
-    · simp [phiCenterNode, hβ]
-    · simpa [phiCenterNode, phiCol] using
+    refine ⟨hk_phi.1, hk_phi.2, ?_⟩
+    cases hβ : n1.β with
+    | nil =>
+      rw [hβ] at hstep
+      dsimp only at hstep
+      rcases hstep with ⟨hadv, hβ'⟩
+      simp only [phiCenterNode, hβ, List.map_nil]
+      refine ⟨?_, by simp [hβ']⟩
+      simpa [phiCol] using
+        mem_advanceAux_phi_imp hB ov n1.σ k.1 k.2 hn1.1 hk1 hk2 (n2.σ, k) hadv
+    | cons hd tl =>
+      rw [hβ] at hstep
+      dsimp only at hstep
+      rcases hstep with ⟨hadv, hβ'⟩
+      simp only [phiCenterNode, hβ, List.map_cons]
+      refine ⟨?_, by simp [hβ']⟩
+      simpa [phiCol] using
         mem_advanceAux_phi_imp hB ov n1.σ k.1 k.2 hn1.1 hk1 hk2 (n2.σ, hd) hadv
-    · simp [phiCenterNode, hβ']
   constructor
   · exact fwd hnd hκ
   · intro he
@@ -807,18 +843,18 @@ theorem centerPath_phi {B : ℕ} (hB : 2 ≤ B) {ov : List Bool} {nd nd' : Cente
     have hback := fwd hnd_p.1 hp
     rwa [hnd_p.2, hnd'_p.2, hcols_inv cols hcols] at hback
 
-/-- Phase role at closing layer `layer` given `half = odd + o_t` (`tworun.py` line 158). -/
+/-- Phase role at closing layer `layer` given `half = odd + o_t`. -/
 inductive PhaseKind where
   | full | mid | close | none
   deriving DecidableEq, Repr
 
-/-- Compute `phase_kind(layer, half)` (`tworun.py` line 158). -/
+/-- Compute `phaseKind layer half`. -/
 def phaseKind (layer half : ℕ) : PhaseKind :=
   if layer < half / 2 then .full
   else if layer = half / 2 then (if half % 2 = 1 then .mid else .close)
   else .none
 
-/-- End-of-layer check `check_xp` (`tworun.py` line 218). -/
+/-- End-of-layer check `checkXp`. -/
 def checkXp (i halfP : ℕ) (lastOv : Bool) (buf : List (ℕ × ℕ)) (middle : ℕ)
     (loPart hiPart : Option ℕ) : Bool :=
   match phaseKind i halfP with
@@ -832,7 +868,7 @@ def checkXp (i halfP : ℕ) (lastOv : Bool) (buf : List (ℕ × ℕ)) (middle : 
     | none => false
   | _ => true
 
-/-- Single-layer phase sweep of `closes` (`tworun.py` line 186), returning all valid updated
+/-- Single-layer phase sweep of `closes`, returning all valid updated
 `(ov, PhaseState)` lists passing `checkXp`. -/
 def closesPhase (B : ℕ) (buf : List (ℕ × ℕ)) (middle i : ℕ) (isFirst prevOv : Bool)
     (curHalf : ℕ) (loPart hiPart : Option ℕ) :
@@ -875,7 +911,7 @@ def closesPhase (B : ℕ) (buf : List (ℕ × ℕ)) (middle i : ℕ) (isFirst pr
             ((o, st') :: ·))
       | _, _ => []
 
-/-- Multi-layer recursion of `closes` (`tworun.py` line 180). -/
+/-- Multi-layer recursion of `closes`. -/
 def closesLayer (B : ℕ) (buf : List (ℕ × ℕ)) (odd middle : ℕ) :
     ℕ → ℕ → List (Bool × PhaseState) → Bool
   | 0, _, _ => true
@@ -883,7 +919,7 @@ def closesLayer (B : ℕ) (buf : List (ℕ × ℕ)) (odd middle : ℕ) :
     (closesPhase B buf middle i true false odd none none pairs).any
       (closesLayer B buf odd middle rem (i + 1))
 
-/-- Center closure test `closes(B, ov, nd, odd, middle)` (`tworun.py` line 167). -/
+/-- Center closure test `closes B ov nd odd middle`. -/
 def closes (B : ℕ) (ov : List Bool) (nd : CenterNode) (odd middle : ℕ) : Bool :=
   closesLayer B nd.β odd middle ((ov.count true) / 2 + 1) 0 (List.zip ov nd.σ)
 
@@ -1237,7 +1273,7 @@ private theorem closesLayer_phi_imp {B : ℕ} (hB : 2 ≤ B) {buf : List (ℕ ×
       (fun _ h => by simp at h) (fun _ h => by simp at h) nxt hnxt
     exact ⟨phiPairs B nxt, hnxt_phi, closesLayer_phi_imp hB hbuf odd hmid rem (i + 1) nxt hnxt_val hrem⟩
 
-/-- **Center-Automaton Complement Isomorphism, Part 3 (`tworun-1.md` §1)**:
+/-- **Center-Automaton Complement Isomorphism, Part 3**:
 for any valid center node `nd` and middle digit `middle < B`, `closes` accepts `(nd, odd, middle)`
 iff it accepts `(φ(nd), odd, B - 1 - middle)`. -/
 theorem closes_phi {B : ℕ} (hB : 2 ≤ B) {ov : List Bool} {nd : CenterNode}

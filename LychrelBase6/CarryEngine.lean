@@ -7,12 +7,14 @@ module
 
 public import LychrelBase6.Defs
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SplitIfs
 
 /-!
 # Carry-Automaton Engine: Lemma C, Lemma S, and Non-Palindrome Invariant
 
-Formalizes the symbolic two-run base-6 carry automaton of `tworun-1.md` §3.2:
+Formalizes the symbolic two-run base-6 carry automaton:
 - `Form`: a parameterized base-6 digit template `A ++ h^k ++ M ++ l^k ++ Z` (MSB-first)
   with `|A| = |Z|`, nonzero leading digit, all digits `< 6`, and `h + l = 5`.
 - **Lemma C (`carry_pair_sum_five`)**: a column summing to `5` passes any carry `c ∈ {0, 1}`
