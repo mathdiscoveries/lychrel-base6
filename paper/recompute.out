@@ -1,0 +1,12 @@
+Symbolic 12-step return and center complement duality: exact.
+x(0) base-10 (86 digits): 10597199767879923759424316990930862796672101123713351165673551415976972661719017382131
+y(0) base-10 (84 digits): 293400065643122906317218502532643307621072769521307830691373332756338351497087823275
+Integer orbits m = 0..120 (121 each, both families): all 12-step checks pass.
+Disjointness witnesses: phase 4 center[1] = (1, 4); phase 8 center[2] = (3, 2); 4th digit 5 vs 4/1.
+Hand checks: 14+41=55, 155540003+300045551=500025554, 4555+5554=14553 (1079+1294=2373), 196=524_6 ->^4 44044_6=6076.
+Six-orbit counts for D = 107..150: exact match with 12(D - 110) for all D >= 113.
+Positive search record: 287670768 states, 49 mirror pairs (peak frontier 18363662 at depth 44), witness exact.
+Positive even-weight necklaces P = 2..12: [1, 1, 3, 3, 7, 9, 19, 29, 55, 93, 179]
+Archived sweep: all 399 inputs (220 for P=2..11, 179 for P=12), 398 exhausted schedules, and both 30000000-state capped signals verified.
+Printed Section 1 Python box executed verbatim: x(0) ->^12 x(3), zero palindromes.
+ALL CHECKS PASSED.
