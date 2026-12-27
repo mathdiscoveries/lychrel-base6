@@ -1,4 +1,0 @@
-hero_lychrel_base6.png generated (6.30x1.50 in = 1:1 print scale, 4.20:1, 300 DPI)
-Panel (a): x(6) (122 digits) -> x(9) (128 digits), 13 rows verified against integer revAdd6
-Panel (b): BFS frontier depths 0..49, peak 18363662 at depth 44, total 287670768
-Panel (c): six-seed count D=107..125, D=113 -> 36, D=125 -> 180 (exact 12(D-110))

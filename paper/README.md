@@ -4,11 +4,9 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/figures/make_figures.py` | Generate print-ready 300-DPI body figures for lychrel-base-6-families. | not named in the text | 3 s |
-| `paper/figures/make_hero.py` | Generate 1:1 print-scale 300-DPI panoramic Page-1 Hero Graphic for lychrel-base-6-families. | not named in the text | 2 s |
+| `paper/compute.py` | Hermetic exact arithmetic and archive verifier for lychrel-base-6-families. | not named in the text | 1 s |
+| `paper/ouropen_emit.py` | Zero-dependency value emitter for hermetic `compute.py` scripts. | not named in the text | used by `compute.py` |
 | `paper/recompute.py` | Exact arithmetic verifier for lychrel-base-6-families Draft 6. | Sections 1, 3, 7 | not run for this page |
-| `paper/search/tworun.py` | Two-run self-similar cycles of reverse-and-add, decided by automata. | not named in the text | not run for this page |
-| `paper/search/tworun_c.c` | tworun_c.c: the outer and center automata of tworun.py, compiled. | not named in the text | not run for this page |
 
 ## What rests on a program
 
@@ -18,13 +16,15 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 ## How to run
 
-Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
+Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
 These records are from earlier runs that were not repeated for this page: `recompute.out`.
-They need Python 3 and matplotlib, numpy.
-The programs in C need a C compiler.
+They need Python 3 and no other package.
 
-These files belong to the edition 2026-12-20-v10 of the paper.
+These files belong to the edition 2026-12-25-v11 of the paper.
 
 ## Checksums
 
-`SHA256SUMS` lists every file here; check with `shasum -a 256 -c SHA256SUMS`. Every file is the original the paper was built with.
+`SHA256SUMS` lists every file here; check with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
+
+- `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `29d272268498d69aedebb7d1f03df006f7a498607b02be4e874993e629784cee`; of this copy: `496478258f63124fb90acec4f393ad2f6d76f79d52f3254dd296ec1c98293b7c`.
+- `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. SHA-256 of the original: `f5a947a8a647e84e2a21dee47c8337de977d36fbbb3e87255c241f7c8753f99d`; of this copy: `941c61859267edf4387ad4a1dba83687dce4241a965b7f071ce4a191ed51f254`.

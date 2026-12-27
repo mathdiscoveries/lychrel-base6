@@ -1,0 +1,369 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "box1_python_verbatim",
+      "ok": true
+    },
+    {
+      "detail": "len=98",
+      "name": "center_len_98",
+      "ok": true
+    },
+    {
+      "detail": "len=86",
+      "name": "x0_dec_digits_86",
+      "ok": true
+    },
+    {
+      "detail": "len=84",
+      "name": "y0_dec_digits_84",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "step1_outer_blocks",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "carry_signals",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "center_duality",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "disjoint_phase4_x",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "disjoint_phase8_x",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "disjoint_phase4_y",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "disjoint_phase8_y",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b6_196",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "pal_196",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hand_carry_sum",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hand_1079",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "seed_lens",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bfs_record",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sweep_archive",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "bfs_mirror_pairs": {
+      "auxiliary": false,
+      "key": "bfs_mirror_pairs",
+      "note": "Closing mirror-pair depth of center M",
+      "ratio": null,
+      "raw": "49",
+      "tex": "49",
+      "word": "forty-nine"
+    },
+    "bfs_peak_depth": {
+      "auxiliary": false,
+      "key": "bfs_peak_depth",
+      "note": "Mirror depth of peak BFS frontier",
+      "ratio": null,
+      "raw": "44",
+      "tex": "44",
+      "word": "forty-four"
+    },
+    "bfs_peak_frontier": {
+      "auxiliary": false,
+      "key": "bfs_peak_frontier",
+      "note": "Peak frontier size in positive BFS run",
+      "ratio": null,
+      "raw": "18363662",
+      "tex": "18{,}363{,}662",
+      "word": null
+    },
+    "bfs_states": {
+      "auxiliary": false,
+      "key": "bfs_states",
+      "note": "Distinct states registered in positive BFS run",
+      "ratio": null,
+      "raw": "287670768",
+      "tex": "287{,}670{,}768",
+      "word": null
+    },
+    "count_at_113": {
+      "auxiliary": false,
+      "key": "count_at_113",
+      "note": "Six-orbit count strictly below 6^113",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "fig1_len_end": {
+      "auxiliary": false,
+      "key": "fig1_len_end",
+      "note": "Base-6 digit length of x(12)",
+      "ratio": null,
+      "raw": "134",
+      "tex": "134",
+      "word": "one hundred thirty-four"
+    },
+    "fig1_len_start": {
+      "auxiliary": false,
+      "key": "fig1_len_start",
+      "note": "Base-6 digit length of x(9)",
+      "ratio": null,
+      "raw": "128",
+      "tex": "128",
+      "word": "one hundred twenty-eight"
+    },
+    "hand_1079_next_b6": {
+      "auxiliary": false,
+      "key": "hand_1079_next_b6",
+      "note": "First base-6 iterate of 4555_6",
+      "ratio": null,
+      "raw": "14553",
+      "tex": "14553",
+      "word": null
+    },
+    "hand_1079_next_dec": {
+      "auxiliary": false,
+      "key": "hand_1079_next_dec",
+      "note": "Decimal value of 14553_6",
+      "ratio": null,
+      "raw": "2373",
+      "tex": "2373",
+      "word": "two thousand three hundred seventy-three"
+    },
+    "hand_196_pal_b6": {
+      "auxiliary": false,
+      "key": "hand_196_pal_b6",
+      "note": "Base-6 palindrome reached from 196 in 4 steps",
+      "ratio": null,
+      "raw": "44044",
+      "tex": "44044",
+      "word": null
+    },
+    "hand_196_pal_dec": {
+      "auxiliary": false,
+      "key": "hand_196_pal_dec",
+      "note": "Decimal value of 44044_6",
+      "ratio": null,
+      "raw": "6076",
+      "tex": "6076",
+      "word": "six thousand seventy-six"
+    },
+    "hand_carry_sum": {
+      "auxiliary": false,
+      "key": "hand_carry_sum",
+      "note": "Carry conveyor example sum 155540003_6 + 300045551_6",
+      "ratio": null,
+      "raw": "500025554",
+      "tex": "500025554",
+      "word": null
+    },
+    "recompute_max_D": {
+      "auxiliary": false,
+      "key": "recompute_max_D",
+      "note": "Maximum digit bound D verified directly",
+      "ratio": null,
+      "raw": "150",
+      "tex": "150",
+      "word": "one hundred fifty"
+    },
+    "recompute_max_m": {
+      "auxiliary": false,
+      "key": "recompute_max_m",
+      "note": "Maximum family index m directly verified by integer arithmetic",
+      "ratio": null,
+      "raw": "120",
+      "tex": "120",
+      "word": "one hundred twenty"
+    },
+    "seed_len_sum": {
+      "auxiliary": false,
+      "key": "seed_len_sum",
+      "note": "Sum of base-6 digit lengths of the six seeds",
+      "ratio": null,
+      "raw": "666",
+      "tex": "666",
+      "word": "six hundred sixty-six"
+    },
+    "sweep_cap": {
+      "auxiliary": false,
+      "key": "sweep_cap",
+      "note": "Per-signal BFS state cap in archived C sweep",
+      "ratio": null,
+      "raw": "30000000",
+      "tex": "30{,}000{,}000",
+      "word": null
+    },
+    "sweep_eq12": {
+      "auxiliary": false,
+      "key": "sweep_eq12",
+      "note": "Overflow necklaces for P = 12",
+      "ratio": null,
+      "raw": "179",
+      "tex": "179",
+      "word": "one hundred seventy-nine"
+    },
+    "sweep_exhausted": {
+      "auxiliary": false,
+      "key": "sweep_exhausted",
+      "note": "Exhausted overflow schedules with zero solutions",
+      "ratio": null,
+      "raw": "398",
+      "tex": "398",
+      "word": "three hundred ninety-eight"
+    },
+    "sweep_le11": {
+      "auxiliary": false,
+      "key": "sweep_le11",
+      "note": "Overflow necklaces for 2 <= P <= 11",
+      "ratio": null,
+      "raw": "220",
+      "tex": "220",
+      "word": "two hundred twenty"
+    },
+    "sweep_total": {
+      "auxiliary": false,
+      "key": "sweep_total",
+      "note": "Positive even-weight binary overflow necklaces for 2 <= P <= 12",
+      "ratio": null,
+      "raw": "399",
+      "tex": "399",
+      "word": "three hundred ninety-nine"
+    },
+    "x0_dec_digits": {
+      "auxiliary": false,
+      "key": "x0_dec_digits",
+      "note": "Base-10 digit length of x(0)",
+      "ratio": null,
+      "raw": "86",
+      "tex": "86",
+      "word": "eighty-six"
+    },
+    "x0_dec_hi": {
+      "auxiliary": false,
+      "key": "x0_dec_hi",
+      "note": "Upper 43 decimal digits of x(0)",
+      "ratio": null,
+      "raw": "1059719976787992375942431699093086279667210",
+      "tex": "1059719976787992375942431699093086279667210",
+      "word": null
+    },
+    "x0_dec_lo": {
+      "auxiliary": false,
+      "key": "x0_dec_lo",
+      "note": "Lower 43 decimal digits of x(0)",
+      "ratio": null,
+      "raw": "1123713351165673551415976972661719017382131",
+      "tex": "1123713351165673551415976972661719017382131",
+      "word": null
+    },
+    "x_step1_A": {
+      "auxiliary": false,
+      "key": "x_step1_A",
+      "note": "Step-1 outer left block of x(m)",
+      "ratio": null,
+      "raw": "522240",
+      "tex": "522240",
+      "word": null
+    },
+    "x_step1_Z": {
+      "auxiliary": false,
+      "key": "x_step1_Z",
+      "note": "Step-1 outer right block of x(m)",
+      "ratio": null,
+      "raw": "543214",
+      "tex": "543214",
+      "word": null
+    },
+    "y0_dec_digits": {
+      "auxiliary": false,
+      "key": "y0_dec_digits",
+      "note": "Base-10 digit length of y(0)",
+      "ratio": null,
+      "raw": "84",
+      "tex": "84",
+      "word": "eighty-four"
+    },
+    "y0_dec_hi": {
+      "auxiliary": false,
+      "key": "y0_dec_hi",
+      "note": "Upper 42 decimal digits of y(0)",
+      "ratio": null,
+      "raw": "293400065643122906317218502532643307621072",
+      "tex": "293400065643122906317218502532643307621072",
+      "word": null
+    },
+    "y0_dec_lo": {
+      "auxiliary": false,
+      "key": "y0_dec_lo",
+      "note": "Lower 42 decimal digits of y(0)",
+      "ratio": null,
+      "raw": "769521307830691373332756338351497087823275",
+      "tex": "769521307830691373332756338351497087823275",
+      "word": null
+    },
+    "y_step1_A": {
+      "auxiliary": false,
+      "key": "y_step1_A",
+      "note": "Step-1 outer left block of y(m)",
+      "ratio": null,
+      "raw": "52212",
+      "tex": "52212",
+      "word": null
+    },
+    "y_step1_Z": {
+      "auxiliary": false,
+      "key": "y_step1_Z",
+      "note": "Step-1 outer right block of y(m)",
+      "ratio": null,
+      "raw": "31214",
+      "tex": "31214",
+      "word": null
+    }
+  }
+}
