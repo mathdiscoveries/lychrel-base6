@@ -6,7 +6,7 @@ These are the programs of the paper, with the files they read and write. The Lea
 | --- | --- | --- | --- |
 | `paper/compute.py` | Hermetic exact arithmetic and archive verifier for lychrel-base-6-families. | not named in the text | 1 s |
 | `paper/ouropen_emit.py` | Record computed values for the paper. | not named in the text | used by `compute.py` |
-| `paper/recompute.py` | Exact arithmetic verifier for lychrel-base-6-families Draft 6. | Sections 1, 3, 7 | 1 s |
+| `paper/recompute.py` | Exact arithmetic verifier for lychrel-base-6-families Draft 7. | Sections 1, 3, 7 | 1 s |
 
 ## What rests on a program
 
@@ -26,9 +26,9 @@ The Python import scan found no third-party imports.
 
 Programs supplied with changes:
 
-- `recompute.py`: a copy; the Python box of Section 1 is written into this copy word for word, because the source of the paper is not in this folder. SHA-256 of the original: `69be1c8a195a0c0cec2fcff44fd43517b3769bcae76dc9d07b6025fb5f2a45af`; of this copy: `c5e96cd476024760b45bc02e5203bdac8d97bb84a27adc6c43a9a2e24c5fd67d`.
+- `recompute.py`: a copy; the Python box of Section 1 is written into this copy word for word, because the source of the paper is not in this folder. SHA-256 of the original: `4b5c5bb5dbef2cc67600fed5813e7e1d453fca8151d849c01e1ca19fa6ab3161`; of this copy: `ba6193530a5be3d42c8296941d822943be4d681ee6a85656b5c9dadb841519d8`.
 
-These files belong to the edition 2026-12-25-v11 of the paper.
+These files belong to the edition 2026-12-29-v12 of the paper.
 
 ## Checksums
 

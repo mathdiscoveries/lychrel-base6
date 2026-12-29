@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact arithmetic verifier for lychrel-base-6-families Draft 6.
+"""Exact arithmetic verifier for lychrel-base-6-families Draft 7.
 
 Executes the printed Section 1 Python box verbatim, verifies both 12-step
 symbolic carry certificates, checks integer orbits for m = 0..120, verifies
@@ -213,7 +213,8 @@ def check(skip_tex=False):
     print('Integer orbits m = 0..120 (121 each, both families): all 12-step checks pass.')
     print('Disjointness witnesses: phase 4 center[1] = (1, 4); phase 8 center[2] = (3, 2); 4th digit 5 vs 4/1.')
 
-    # Hand checks (also proved in lean/LychrelBase6/Defs.lean)
+    # Defs.lean also verifies the 1079 and 196 examples.
+    # The first two sums are checked here.
     assert reverse_add('14') == '55'
     assert reverse_add('155540003') == '500025554'
     assert int('4555', 6) == 1079 and int('5554', 6) == 1294
