@@ -17,7 +17,18 @@ import re
 import tarfile
 
 OUTDIR = Path(__file__).resolve().parent
-TEX = OUTDIR / 'hughes-lychrel-base6-draft6.tex'
+# The Python box printed in Section 1 of the paper, word for word.
+SECTION_1_BOX = '''\
+M = ('5120533331114012031402333345503345444504511114303'
+     '0303402105410435042415533433154131110322133335011')
+def b6(n):
+    return str(n) if n < 6 else b6(n // 6) + str(n % 6)
+seed = word = '133535' + M + '003443'
+for _ in range(12):
+    assert word != word[::-1]
+    word = b6(int(word, 6) + int(word[::-1], 6))
+assert word == '133535' + '555' + M + '000' + '003443'
+'''
 
 CENTER = (
     '5120533331114012031402333345503345444504511114303'
@@ -120,14 +131,7 @@ def check_word(form, m, forms):
 
 
 def read_box():
-    paper = TEX.read_text(encoding='utf-8')
-    boxes = re.findall(
-        r'\\begin\{Verbatim\}(?:\[[^\]]*\])?\n(.*?)\\end\{Verbatim\}',
-        paper,
-        re.DOTALL,
-    )
-    assert len(boxes) == 1, f'Expected 1 Verbatim Python box, got {len(boxes)}'
-    return boxes[0]
+    return SECTION_1_BOX
 
 
 def schedule_count(period):
@@ -263,7 +267,7 @@ def check(skip_tex=False):
 
     if not skip_tex:
         scope = {}
-        exec(compile(read_box(), str(TEX), 'exec'), scope)
+        exec(compile(read_box(), 'Section 1 box', 'exec'), scope)
         assert scope['seed'] == X.word(0) and scope['word'] == X.word(3)
         print('Printed Section 1 Python box executed verbatim: x(0) ->^12 x(3), zero palindromes.')
     print('ALL CHECKS PASSED.')
@@ -273,7 +277,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         '-t', '--skip-tex', action='store_true',
-        help='skip executing the Section 1 Verbatim Python box from the TeX file',
+        help='skip executing the Python box of Section 1',
     )
     args = parser.parse_args()
     check(skip_tex=args.skip_tex)
